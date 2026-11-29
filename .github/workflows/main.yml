@@ -3,9 +3,13 @@ name: Compile Typst to PDF
 
 on:
   push:
-    # Trigger only when .typ files are modified
+    # Rebuild when sources, data, assets, or the workflow change
     paths:
       - '**.typ'
+      - '**.yaml'
+      - '**.csv'
+      - '**.svg'
+      - '.github/workflows/main.yml'
 
 permissions:
   contents: write # Grants GitHub permission to push the PDF files back to your repo
@@ -23,22 +27,22 @@ jobs:
 
       - name: Compile Typst files
         run: |
-          # 1. Finds all .typ files
-          # 2. Excludes folders/filenames containing "template" or "design"
-          # 3. Compiles each into its matching local folder
-          find . -name "*.typ" -not -path "*template*" -not -path "*design*" -print0 | while IFS= read -r -d '' file; do
+          # Exclude templates, shared modules, and cards requiring local inventory data.
+          find . -name "*.typ" -not -path "*template*" -not -path "*design*" \
+            -not -path "./tools/prints/inventory/sections/*" \
+            -not -path "./tools/prints/inventory/tables/*" \
+            -not -path "./tools/prints/inventory/inventory_common.typ" \
+            -not -path "./tools/prints/inventory/inventory_cards.typ" -print0 | while IFS= read -r -d '' file; do
             pdf_file="${file%.typ}.pdf"
             echo "Compiling: $file -> $pdf_file"
             typst compile "$file" "$pdf_file"
+            git add -f -- "$pdf_file"
           done
 
       - name: Commit and push PDFs back to repository
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
-          # Safely stage all newly created PDFs
-          find . -name "*.pdf" -exec git add {} +
           
           # Only commit and push if there are actual changes
           if git diff --staged --quiet; then
