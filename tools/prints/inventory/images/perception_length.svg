@@ -64,6 +64,16 @@
     <text x="1107.5" y="332" text-anchor="middle" font-size="13" class="muted">175</text>
     <text x="1230" y="332" text-anchor="middle" font-size="13" class="muted">200</text>
 
+<!-- Changes:
+  - For "MF 44×33 · 0.79×" make the text normal weight
+  - For "FF 36×24 · 1.00×" keep text and line as heavy weighted as-is
+  - add an appropriate sub-label below "FF 36×24 · 1.00×" for analog film
+  - For "FF 36×24 · 1.00×" mark the intersection with the "50 mm eq" line with the actual focal length with a tiny label with the actual value
+  - For "MFT · 2.00×" add a thin line (less prominent then FF and more prominent than the grid lines) and mark the intersection with the "50 mm eq" line with the actual focal length with a tiny label with the actual value
+  - Add 1/4" sensor mark
+  - the labels for "30 mm eq", "50 mm eq" and "70 mm eq" have been tilted, but need to be tilted more appropriately to the respective lines they label
+  - the sensor labels should be closer to the y-axis (while not spilling into the graph area)
+-->
     <text x="14" y="56" class="format" font-weight="700" fill="#1a365d">MF 44×33 · 0.79×</text>
     <text x="14" y="114" class="format" font-weight="700" fill="#1a365d">FF 36×24 · 1.00×</text>
     <text x="14" y="184" class="format muted">APS-C · 1.54×</text>

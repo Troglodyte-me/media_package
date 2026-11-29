@@ -1,5 +1,5 @@
 // Shared data, localization, styling, and table helpers for the camera inventory print.
-#let print-locale = "de"
+#let print-locale = "en"
 #let include-unavailable = false
 #let project-url = "https://github.com/Troglodyte-me/media_package"
 
@@ -19,6 +19,9 @@
 #let color-text-muted = rgb("637580")
 #let font-body = "Libertinus Serif"
 #let font-ui = "Arial"
+
+// Changes:
+// - the interchangeable lens section should be ontop / directly below the visualisation
 
 #let locale-copy = translations.at(print-locale, default: (:)).at("global", default: (:))
 #let english-copy = translations.at("en", default: (:)).at("global", default: (:))

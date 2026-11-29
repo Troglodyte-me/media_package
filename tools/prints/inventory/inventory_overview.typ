@@ -32,6 +32,29 @@
 #set par(leading: 0.9em, spacing: 0pt)
 #show table.cell: set text(font: font-body, size: 7.1pt, fill: color-text)
 
+// Ideas for improvement:
+// - I have issues with the table head/title-rows.
+//   -- The second line in the table rows (e.g. the serial IDs) should also be labeled consistently in the title row in a second line, including a similar visual style as within the table (smaller font, less prominent color, etc).
+//   -- I don't like to repeat the table head/title-rows for each section.
+//   -- I wonder whether it makes sense to have the table head/title-rows visible at all. It would be good to have a variable to switch them on or off in the -TYP file so I can experiment with different layouts
+// - I like the table sections so far. However, their design could be a bit less prominent. scale them down slightly with a less dark font color (in line with the overall design)
+// - in general I still don't like the vertical spacing: Examples from Page 1 (en)...
+//   -- Between first and second line "Equipment register... --> Cameras & Bodies" should be a full line empty space
+//   -- Between the section title and the its subtitle ("Cameras & Bodies --> Mount or built-in optics, sensor, power, storage and location for quick check") there should also be a half or quarter line empty space
+//   -- Infront of each table should be one empty line and before the first table there should also be at least a half empty line
+// - Overall, I lack for many abbrivations a clear explanation or legend for them, which makes it harder to understand the table and visualiastion at a glance.
+// - the design in /checklist_equipment and here should be aligned. 
+//   -- at the final page should be a link to a given URL for feedback and more information. See original code snippet:
+// #feedback-link(
+//   "https://github.com/Troglodyte-me/media_package",
+//   "Für mehr Informationen und Feedback
+// einfach dem Link folgen.",
+//   alt-url: "" // bereits im Fußbereich angezeigt, daher hier nicht erneut anzeigen
+// )
+//   -- the QR code should be above the footer line
+//   -- color, lines, spaces and overall design should be consistent with /checklist_equipment; while still being able to squeeze the content into the available space (see additional spacing rules above)
+//   -- the footers and headers also need to be consistent with /checklist_equipment in terms of design, spacing, and color.
+
 #render-cameras()
 #pagebreak()
 #render-lenses()
