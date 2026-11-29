@@ -16,16 +16,15 @@
 #import "sections/lenses.typ": render-lenses
 #import "sections/accessories.typ": render-accessories
 
-#set page(paper: "a4", flipped: false, margin: (x: 10mm, y: 18mm), footer: context [
+#set page(paper: "a4", flipped: false, margin: (x: 10mm, y: 18mm), header: align(right)[
+  #text(font: font-ui, size: 7pt, weight: "bold", fill: color-text-muted)[#copy-footer-title]
+], footer: context [
   #line(length: 100%, stroke: 0.45pt + color-border)
-  #v(3pt)
   #grid(
-    columns: (11mm, 1fr, auto),
+    columns: (1fr, auto),
     gutter: 5pt,
-    align: (left, left, right),
-    qrcode(project-url, width: 10mm),
-    text(font: font-ui, size: 6.2pt, fill: color-text-muted)[#copy-footer-title],
-    text(font: font-ui, size: 6.2pt, fill: color-text-muted)[#counter(page).display("1")],
+    text(font: font-ui, size: 6.2pt, fill: color-text-muted)[#link(project-url)[#project-url.replace("https://", "")]],
+    text(font: font-ui, size: 6.2pt, fill: color-text-muted)[#counter(page).display("1 / 1", both: true)],
   )
 ])
 #set text(font: font-body, size: 7.2pt, fill: color-text)
@@ -34,29 +33,40 @@
 
 // Ideas for improvement:
 // - I have issues with the table head/title-rows.
-//   -- The second line in the table rows (e.g. the serial IDs) should also be labeled consistently in the title row in a second line, including a similar visual style as within the table (smaller font, less prominent color, etc).
-//   -- I don't like to repeat the table head/title-rows for each section.
-//   -- I wonder whether it makes sense to have the table head/title-rows visible at all. It would be good to have a variable to switch them on or off in the -TYP file so I can experiment with different layouts
-// - I like the table sections so far. However, their design could be a bit less prominent. scale them down slightly with a less dark font color (in line with the overall design)
+//   -- [x] Label the second line of table rows in a smaller, less prominent heading line.
+//   -- [x] Share headings across compatible groups; repeat them on page breaks.
+//   -- [x] `show-table-headings` in inventory_common.typ switches headings on or off.
+// - [x] Make table section labels slightly smaller and less dark.
 // - in general I still don't like the vertical spacing: Examples from Page 1 (en)...
-//   -- Between first and second line "Equipment register... --> Cameras & Bodies" should be a full line empty space
-//   -- Between the section title and the its subtitle ("Cameras & Bodies --> Mount or built-in optics, sensor, power, storage and location for quick check") there should also be a half or quarter line empty space
-//   -- Infront of each table should be one empty line and before the first table there should also be at least a half empty line
-// - Overall, I lack for many abbrivations a clear explanation or legend for them, which makes it harder to understand the table and visualiastion at a glance.
-// - the design in /checklist_equipment and here should be aligned. 
-//   -- at the final page should be a link to a given URL for feedback and more information. See original code snippet:
+//   -- [x] Add a full line between the equipment register and the section title.
+//   -- [x] Add space between section title and subtitle.
+//   -- [x] Add space before tables and groups.
+// - [~] Added bilingual legends for common chart and inventory abbreviations; further terms may need user review.
+// - [x] Align the structure with /checklist_equipment while retaining the inventory palette.
+//   -- [x] Add a final-page feedback link and QR code. Original code snippet:
 // #feedback-link(
 //   "https://github.com/Troglodyte-me/media_package",
 //   "Für mehr Informationen und Feedback
 // einfach dem Link folgen.",
 //   alt-url: "" // bereits im Fußbereich angezeigt, daher hier nicht erneut anzeigen
 // )
-//   -- the QR code should be above the footer line
-//   -- color, lines, spaces and overall design should be consistent with /checklist_equipment; while still being able to squeeze the content into the available space (see additional spacing rules above)
-//   -- the footers and headers also need to be consistent with /checklist_equipment in terms of design, spacing, and color.
+//   -- [x] Place the QR code above the footer line.
+//   -- [x] Align the header, footer, rule and feedback block with the checklist's structure.
+//   -- [~] Review the resulting spacing, colors and QR scan quality on a printed copy.
 
 #render-cameras()
 #pagebreak()
 #render-lenses()
 #pagebreak()
 #render-accessories()
+#v(10pt)
+#text(font: font-ui, size: 6.5pt, fill: color-text-muted)[#copy("inventory-legend")]
+#v(1fr)
+#block(breakable: false, width: 100%)[
+  #grid(
+    columns: (auto, 1fr),
+    gutter: 1em,
+    qrcode(project-url, width: (12mm + project-url.len() * 0.085mm) * 1.1),
+    text(font: font-ui, size: 8pt, fill: color-text-muted)[#link(project-url)[#copy("feedback-text")]],
+  )
+]

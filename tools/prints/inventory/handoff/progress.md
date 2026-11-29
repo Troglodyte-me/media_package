@@ -1,5 +1,71 @@
 # Camera Inventory Print: Progress
 
+## Current review: 2026-11-29
+
+Status: `[x]` done, `[~]` partially done or awaiting verification, `[ ]` open.
+The original change comments remain in their files; this list tracks their
+intent and decisions without treating a proposal as an implemented change.
+
+### Baseline
+
+- [x] Current English overview compiled to three pages with Typst 0.14.2.
+  `pdfinfo` emitted its existing `Suspects object is wrong type` warning.
+- [x] The overview loads both images from `images/`; new-format IDs render
+  and legacy per-item translation keys remain supported.
+- [~] The source YAML is ignored by Git's dated-file rule. Changes to it will
+  persist locally but are not automatically included in a commit.
+- [x] Rebuilt both languages with headings enabled and disabled; each current
+  variant is three pages. Inspected English pages, all German pages, and the
+  English heading-off camera page. A stress fixture verified repeated camera
+  headings across two pages; a localization fixture checked precedence,
+  explicit null, legacy IDs, English fallback, and source fallback.
+- [~] Review the final design and QR scan quality on a printed copy; automated
+  compilation and screen inspection do not establish print readability.
+
+### Requested changes and design options
+
+- [x] Two-level column headings: distinguish main and detail fields in the
+  same way as table cells; avoid labels for fields that are not rendered.
+- [x] Added a Typst switch for headings, shared across compatible groups and
+  repeated on page breaks. Different table layouts retain their own headings.
+- [x] Soften and slightly reduce subgroup titles; increase spacing between
+  register label, title, subtitle, and tables. Extra whitespace may increase
+  page count as the inventory grows.
+- [x] Camera bodies now precede fixed-lens cameras below the assembly visual.
+- [~] Added concise bilingual legends for common chart and inventory
+  abbreviations; user review may identify additional terms.
+- [x] Aligned header, footer rule, URL, page count, and final-page feedback
+  block with the checklist's structure, while retaining the inventory palette.
+  The QR uses the checklist's sizing formula locally; importing the checklist
+  helper would require changing the Typst compilation root.
+- [x] Migrated 37 German translation records into per-item locale/field maps
+  in the local YAML, checking every migrated value against the original.
+  Existing top-level ID keys, including legacy IDs, remain supported.
+- [x] Replaced the three indicated em-dash translations with null; explicit
+  null suppresses fallback, whereas a missing field still falls back. Absent
+  detail lines are omitted; missing primary values retain the placeholder.
+- [x] Chart: normal-weight MF label; retain FF emphasis; label 35 mm film;
+  emphasize MFT less than FF; mark FF/50 mm and MFT/25 mm intersections; add a
+  representative 1/4-type sensor (approximately 4 mm diagonal); align line
+  labels and move sensor labels toward the axis. The user chose to retain the
+  existing 35 mm reference rather than the comment's 30 mm.
+- [~] Battery-capacity filtering remains deferred pending a defined rule.
+
+### Completed waves
+
+1. Migrated localization and verified the retained values and fallback rules.
+2. Updated the chart and legends; positioned intersections using the existing
+   50 mm equivalent line at 50 mm for FF and 25 mm for MFT.
+3. Updated headings, grouping, order, spacing and feedback. Visual inspection
+   caught overlapping legend text and a German orphan page; both were fixed.
+4. Documented configuration and remaining print review in the README and here.
+
+The local YAML is Git-ignored, including the migrated translations and new
+legend/feedback strings. A fresh checkout without that data cannot build this
+inventory; do not assume these local changes are part of a commit.
+
+## Historical snapshot
+
 Status snapshot: 2026-11-18. This records the existing implementation and
 previous session's validation report; it does not claim that builds were
 rerun while adding these notes.
@@ -27,8 +93,7 @@ independently rechecked in this handoff task.
 
 - Battery-capacity filtering remains deferred; generic gear is counted in the
   PDF.
-- Verify the intended default locale: the previous session reported English,
-  but the current `camera_inventory_common.typ` sets `print-locale` to `"de"`.
+- Locale selection has since changed; see the current review above.
 - Keep inventory availability values explicit; the renderer treats a missing
   value as available.
 - Recompile and visually review both locales after future changes to data,

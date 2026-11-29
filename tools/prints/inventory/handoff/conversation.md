@@ -70,3 +70,22 @@ The user wrote:
 
 These handoff notes were added under `handoff/` and linked from the inventory
 README.
+
+## Review and redesign request: 2026-11-29
+
+The user asked to review the new change comments in the overview and its
+dependencies, brainstorm solutions before redesigning, keep the handoff files
+up to date with comments, completed work and blockers, document changes, and
+improve the output in successive intervals. They welcomed feedback and
+clarifying questions.
+
+Current requests are preserved in `inventory_overview.typ`,
+`inventory_common.typ`, `images/perception_length.svg`, and the local
+`cameras_inventory_20261110.yaml`. The actionable checklist, alternatives,
+baseline, and open decisions are recorded in `progress.md`.
+
+The user chose camera bodies first, one heading per compatible group with
+page-break repetition, the existing inventory palette, migration of item
+translations into the local YAML, explicit-null suppression, and the existing
+35 mm chart reference. Implementation and verification are recorded in
+`progress.md`; battery filtering and printed-output review remain open.

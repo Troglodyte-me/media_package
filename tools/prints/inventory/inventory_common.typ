@@ -1,6 +1,7 @@
 // Shared data, localization, styling, and table helpers for the camera inventory print.
 #let print-locale = "en"
 #let include-unavailable = false
+#let show-table-headings = true
 #let project-url = "https://github.com/Troglodyte-me/media_package"
 
 #let inventory = yaml("cameras_inventory_20261110.yaml")
@@ -21,7 +22,12 @@
 #let font-ui = "Arial"
 
 // Changes:
-// - the interchangeable lens section should be ontop / directly below the visualisation
+// [x] The interchangeable-lens camera bodies are directly below the visualization.
+// - the accessories are currently listing two different types of items: those directly attached to the camera via filter threads on one hand and everything else on the other hand. 
+//   -- The filter-thread accessories should be grouped separately from the other accessories and split into distinct sections.
+//   -- The non-filter-thread accessories should be listed separately after the filter-thread accessories. Sub-groups should be avoided. Especially if there are no sub-groups each table should have one fitting title, so audience knows what they are looking at, when the columns are distinct from other tables.
+//   -- If space is an issue after the filter-thread accessories, consider adding a page break before listing the non-filter-thread accessories.
+//   -- Ensure that in the threaded accessories section, the actual filters are on top and other filter-threaded accessories follow below them.
 
 #let locale-copy = translations.at(print-locale, default: (:)).at("global", default: (:))
 #let english-copy = translations.at("en", default: (:)).at("global", default: (:))
@@ -35,15 +41,14 @@
   let legacy-id = if id.match(regex("^[A-Z]{3}[0-9]+$")) != none {
     lower(id.slice(0, 3)) + "-" + id.slice(3)
   } else { id }
-  let translated(locale) = {
+  for locale in (print-locale, "en") {
+    let local = item.at("translations", default: (:)).at(locale, default: (:))
     let items = translations.at(locale, default: (:)).at("gear", default: (:))
-    items.at(id, default: (:)).at(key, default: items.at(legacy-id, default: (:)).at(key, default: none))
+    for fields in (local, items.at(id, default: (:)), items.at(legacy-id, default: (:))) {
+      if key in fields { return fields.at(key) }
+    }
   }
-  let selected = translated(print-locale)
-  let english = translated("en")
-  if selected != none { selected }
-  else if english != none { english }
-  else { item.at(key, default: none) }
+  item.at(key, default: none)
 }
 #let display-field(item, key) = {
   let value = localized-field(item, key)
@@ -142,21 +147,37 @@
   [#text(weight: "medium")[#main] #linebreak() #subline(detail)]
 }
 #let id-cell(item) = cell(field(item, "id"), detail: if available(item) { none } else { copy("unavailable") })
-#let heading(label) = text(font: font-ui, size: 7pt, weight: "bold", fill: color-background)[#label]
+#let heading((main, detail)) = [
+  #text(font: font-ui, size: 7pt, weight: "bold", fill: color-background)[#main]
+  #if detail != none and detail != "" [
+    #linebreak()#text(font: font-ui, size: 6.2pt, fill: rgb("cbd8e1"))[#detail]
+  ]
+]
 #let section(title, strap, count) = [
   #text(font: font-ui, size: 7pt, weight: "bold", fill: color-secondary)[#copy-section-label #count #copy-item-label]
-  #v(2pt)
-  #text(font: font-ui, size: 18pt, weight: "bold", fill: color-primary)[#title]
-  #v(1pt)
-  #text(font: font-ui, size: 7.5pt, fill: color-text-muted)[#strap]
   #v(8pt)
+  #text(font: font-ui, size: 18pt, weight: "bold", fill: color-primary)[#title]
+  #v(4pt)
+  #text(font: font-ui, size: 7.5pt, fill: color-text-muted)[#strap]
+  #v(10pt)
 ]
-#let draw-table(widths, labels, rows) = table(
+#let table-group(title, rows, columns) = if rows.len() == 0 { () } else {
+  (
+    (table.cell(
+      colspan: columns,
+      fill: color-background,
+      stroke: none,
+      inset: (x: 4pt, top: 9pt, bottom: 4pt),
+      text(font: font-ui, size: 9pt, weight: "medium", fill: color-text-muted)[#title],
+    ),),
+  ) + rows
+}
+#let draw-table(widths, labels, rows, row-inset: 3.5pt) = table(
   columns: widths,
-  inset: (x, y) => if y == 0 { (x: 4pt, y: 4.5pt) } else { (x: 4pt, y: 3.5pt) },
+  inset: (x, y) => if show-table-headings and y == 0 { (x: 4pt, y: 4.5pt) } else { (x: 4pt, y: row-inset) },
   align: left,
-  stroke: (x, y) => if y == 0 { (bottom: 1pt + color-accent) } else { (bottom: 0.35pt + color-border) },
-  fill: (x, y) => if y == 0 { color-primary } else if calc.even(y) { color-background-alt } else { color-background },
-  table.header(..labels.map(heading)),
+  stroke: (x, y) => if show-table-headings and y == 0 { (bottom: 1pt + color-accent) } else { (bottom: 0.35pt + color-border) },
+  fill: (x, y) => if show-table-headings and y == 0 { color-primary } else if calc.even(y) { color-background-alt } else { color-background },
+  ..if show-table-headings { (table.header(repeat: true, ..labels.map(heading)),) } else { () },
   ..rows.flatten(),
 )
