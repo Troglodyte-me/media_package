@@ -79,14 +79,11 @@
   clean(value)
 }
 #let resolution-text(item) = {
-  let pixel = display-field(item, "pixel")
-  if pixel != none {
-    clean(pixel)
-  } else if field(item, "megapixels") != none {
-    clean(field(item, "megapixels")) + " MP"
-  } else {
-    copy-empty-value
+  let source = item
+  if field(source, "pixel") == none and field(source, "megapixels") != none {
+    source.insert("pixel", clean(field(source, "megapixels")) + " MP")
   }
+  display-field(source, "pixel")
 }
 #let id-suffix(item) = {
   let parts = str(field(item, "id")).split("-")
