@@ -3,19 +3,38 @@
 ## Current review: 2026-11-29
 
 Status: `[x]` done, `[~]` partially done or awaiting verification, `[ ]` open.
-The original change comments remain in their files; this list tracks their
-intent and decisions without treating a proposal as an implemented change.
+Change requests and decisions are tracked here and in `conversation.md`, not
+in source-code progress comments.
+
+### New follow-up
+
+- [x] Separated threaded accessories from other accessories, with filters
+  first. The other section has individually titled tables for the different
+  column layouts and no redundant subgroup rows.
+- [x] Added seven ticks outside the y-axis at the sensor diagonal positions;
+  aligned the MF and FF labels and retained the 35 mm film sub-label.
+- [x] Compiled both locales with headings on and off, verified every visible ID
+  and accessory order, checked empty category combinations, and checked tick
+  positions against the documented sensor diagonals. Inspected both final
+  accessory sections and the chart. The current variants are four pages.
+- [x] Added a page break before other accessories when both sections are
+  present: without it, the feedback QR was left alone on an extra page.
+- [x] Moved change/progress comments into the handoff and removed them from
+  source code; documentation comments remain.
+- [~] The localized section labels added to the local dated YAML are Git-ignored
+  like the other inventory data. Printed QR readability still needs review.
 
 ### Baseline
 
-- [x] Current English overview compiled to three pages with Typst 0.14.2.
+- [x] At the earlier review, the English overview compiled to three pages with
+  Typst 0.14.2.
   `pdfinfo` emitted its existing `Suspects object is wrong type` warning.
 - [x] The overview loads both images from `images/`; new-format IDs render
   and legacy per-item translation keys remain supported.
 - [~] The source YAML is ignored by Git's dated-file rule. Changes to it will
   persist locally but are not automatically included in a commit.
-- [x] Rebuilt both languages with headings enabled and disabled; each current
-  variant is three pages. Inspected English pages, all German pages, and the
+- [x] At the earlier review, rebuilt both languages with headings enabled and
+  disabled; each variant was three pages. Inspected English pages, all German pages, and the
   English heading-off camera page. A stress fixture verified repeated camera
   headings across two pages; a localization fixture checked precedence,
   explicit null, legacy IDs, English fallback, and source fallback.

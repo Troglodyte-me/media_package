@@ -21,14 +21,6 @@
 #let font-body = "Libertinus Serif"
 #let font-ui = "Arial"
 
-// Changes:
-// [x] The interchangeable-lens camera bodies are directly below the visualization.
-// - the accessories are currently listing two different types of items: those directly attached to the camera via filter threads on one hand and everything else on the other hand. 
-//   -- The filter-thread accessories should be grouped separately from the other accessories and split into distinct sections.
-//   -- The non-filter-thread accessories should be listed separately after the filter-thread accessories. Sub-groups should be avoided. Especially if there are no sub-groups each table should have one fitting title, so audience knows what they are looking at, when the columns are distinct from other tables.
-//   -- If space is an issue after the filter-thread accessories, consider adding a page break before listing the non-filter-thread accessories.
-//   -- Ensure that in the threaded accessories section, the actual filters are on top and other filter-threaded accessories follow below them.
-
 #let locale-copy = translations.at(print-locale, default: (:)).at("global", default: (:))
 #let english-copy = translations.at("en", default: (:)).at("global", default: (:))
 #let copy(key) = {
@@ -72,7 +64,6 @@
 #let copy-assembly-caption = copy("assembly-caption")
 #let copy-lens-title = copy("lens-title")
 #let copy-lens-description = copy("lens-description")
-#let copy-accessories-title = copy("accessories-title")
 #let copy-accessories-description = copy("accessories-description")
 #let copy-hood-included = copy("hood-included")
 #let copy-no-hood = copy("no-hood")

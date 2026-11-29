@@ -79,13 +79,44 @@ up to date with comments, completed work and blockers, document changes, and
 improve the output in successive intervals. They welcomed feedback and
 clarifying questions.
 
-Current requests are preserved in `inventory_overview.typ`,
-`inventory_common.typ`, `images/perception_length.svg`, and the local
-`cameras_inventory_20261110.yaml`. The actionable checklist, alternatives,
-baseline, and open decisions are recorded in `progress.md`.
+Those requests were recorded in `progress.md` along with the alternatives,
+baseline, and open decisions.
 
 The user chose camera bodies first, one heading per compatible group with
 page-break repetition, the existing inventory palette, migration of item
 translations into the local YAML, explicit-null suppression, and the existing
 35 mm chart reference. Implementation and verification are recorded in
 `progress.md`; battery filtering and printed-output review remain open.
+
+## Follow-up request: 2026-11-29
+
+The user liked the previous changes and asked to continue with the newer
+comments, move change requests into the handoff, and leave only documentation
+comments in the code.
+
+From `inventory_common.typ`:
+
+> the accessories are currently listing two different types of items: those
+> directly attached to the camera via filter threads on one hand and
+> everything else on the other hand.
+>
+> The filter-thread accessories should be grouped separately from the other
+> accessories and split into distinct sections.
+>
+> The non-filter-thread accessories should be listed separately after the
+> filter-thread accessories. Sub-groups should be avoided. Especially if
+> there are no sub-groups each table should have one fitting title, so audience
+> knows what they are looking at, when the columns are distinct from other
+> tables.
+>
+> If space is an issue after the filter-thread accessories, consider adding a
+> page break before listing the non-filter-thread accessories.
+>
+> Ensure that in the threaded accessories section, the actual filters are on
+> top and other filter-threaded accessories follow below them.
+
+From `images/perception_length.svg`:
+
+> in addition to selected reference lines, add tick-marks outside the graph
+> area for each sensor where it intersects with the y-axiss (you can thereby
+> correct any placement issue due to font size)

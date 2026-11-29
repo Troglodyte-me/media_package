@@ -41,6 +41,9 @@ the camera, lens, and accessory sections are in `sections/`.
   table continues on another page.
 - `project-url` in the same file controls the footer link and the final-page
   feedback link and QR code. Camera bodies precede fixed-lens cameras.
+- Filters and other thread-mounted accessories form their own section, with
+  filters first. Other accessories follow in separately titled tables, starting
+  on a new page when both sections contain items.
 
 ## Build and review
 

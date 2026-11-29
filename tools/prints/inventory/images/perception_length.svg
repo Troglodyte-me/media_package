@@ -70,24 +70,22 @@
     <text x="1107.5" y="332" text-anchor="middle" font-size="13" class="muted">175</text>
     <text x="1230" y="332" text-anchor="middle" font-size="13" class="muted">200</text>
 
-<!-- Changes:
-  - [x] For "MF 44×33 · 0.79×" make the text normal weight
-  - [x] For "FF 36×24 · 1.00×" keep text and line as heavy weighted as-is
-  - [x] add an appropriate sub-label below "FF 36×24 · 1.00×" for analog film
-  - [x] For "FF 36×24 · 1.00×" mark the intersection with the "50 mm eq" line with the actual focal length with a tiny label with the actual value
-  - [x] For "MFT · 2.00×" add a thin line (less prominent then FF and more prominent than the grid lines) and mark the intersection with the "50 mm eq" line with the actual focal length with a tiny label with the actual value
-  - [x] Add 1/4" sensor mark
-  - [x] Align the equivalent-focal-length labels with their lines; 35 mm retained per user decision.
-  - [x] the sensor labels should be closer to the y-axis (while not spilling into the graph area)
--->
-    <text x="240" y="56" text-anchor="end" class="format muted">MF 44×33 · 0.79×</text>
-    <text x="240" y="110" text-anchor="end" class="format" font-weight="700" fill="#1a365d">FF 36×24 · 1.00×</text>
-    <text x="240" y="125" text-anchor="end" font-size="11" class="muted">35 mm film</text>
+    <text x="240" y="60" text-anchor="end" class="format muted">MF 44×33 · 0.79×</text>
+    <text x="240" y="114" text-anchor="end" class="format" font-weight="700" fill="#1a365d">FF 36×24 · 1.00×</text>
+    <text x="240" y="129" text-anchor="end" font-size="11" class="muted">35 mm film</text>
     <text x="240" y="184" text-anchor="end" class="format muted">APS-C · 1.54×</text>
     <text x="240" y="214" text-anchor="end" class="format muted">MFT · 2.00×</text>
     <text x="240" y="256" text-anchor="end" class="format muted">1/1.3-type · 3.44×</text>
     <text x="240" y="278" text-anchor="end" class="format muted">1/2.3-type · 5.62×</text>
     <text x="240" y="296" text-anchor="end" class="format muted">1/4-type · ~10.8×</text>
-    <line x1="245" y1="291.5" x2="250" y2="291.5" class="axis"/>
+    <g class="axis">
+      <line x1="245" y1="56" x2="250" y2="56"/>
+      <line x1="245" y1="110" x2="250" y2="110"/>
+      <line x1="245" y1="180" x2="250" y2="180"/>
+      <line x1="245" y1="210" x2="250" y2="210"/>
+      <line x1="245" y1="251.8" x2="250" y2="251.8"/>
+      <line x1="245" y1="274.4" x2="250" y2="274.4"/>
+      <line x1="245" y1="291.5" x2="250" y2="291.5"/>
+    </g>
   </g>
 </svg>

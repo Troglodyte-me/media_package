@@ -70,34 +70,44 @@
       cell(clean(display-field(item, "location")), detail: display-field(item, "notes")),
     )
   })
+  let accessory-table(title, widths, labels, rows) = [
+    #block(sticky: true, width: 100%)[
+      #text(font: font-ui, size: 9pt, weight: "medium", fill: color-text-muted)[#title]
+      #v(4pt)
+    ]
+    #draw-table(widths, labels, rows)
+  ]
   [
-    #section(
-      copy-accessories-title,
-      copy-accessories-description,
-      accessories.len() + mount-adapters.len() + microphones.len(),
-    )
     #if accessories.len() > 0 [
+      #section(copy("filter-group-title"), copy-accessories-description, accessories.len())
       #draw-table(
         (0.62fr, 1.0fr, 2.22fr, 1.0fr, 0.82fr, 1.85fr),
         accessory-columns,
-        table-group(copy("filter-group-title"), accessory-rows(filters), 6)
+        table-group(copy("filters-title"), accessory-rows(filters), 6)
           + table-group(copy("thread-group-title"), accessory-rows(thread-accessories), 6),
       )
     ]
+    #if mount-adapters.len() + microphones.len() > 0 [
+      #if accessories.len() > 0 { pagebreak() }
+      #block(sticky: true)[
+        #section(copy("other-accessories-title"), copy("other-accessories-description"), mount-adapters.len() + microphones.len())
+      ]
+    ]
     #if mount-adapters.len() > 0 [
-      #v(10pt)
-      #draw-table(
+      #accessory-table(
+        copy("mount-adapter-title"),
         (0.62fr, 2.2fr, 0.9fr, 2fr),
         ((copy("id"), none), (copy("item"), copy("description")), (copy("location-label"), none), (copy("notes-label"), none)),
-        table-group(copy("mount-adapter-title"), mount-adapter-rows, 4),
+        mount-adapter-rows,
       )
     ]
     #if microphones.len() > 0 [
       #v(10pt)
-      #draw-table(
+      #accessory-table(
+        copy("microphone-title"),
         (0.62fr, 2.4fr, 1.65fr, 2fr),
         ((copy("id"), none), (copy("description"), copy("brand") + symbol-middle-dot + copy("model")), (copy("connector"), none), (copy("location-label"), copy("notes-label"))),
-        table-group(copy("microphone-title"), microphone-rows, 4),
+        microphone-rows,
       )
     ]
   ]
