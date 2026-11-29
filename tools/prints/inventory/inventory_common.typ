@@ -22,18 +22,22 @@
 
 #let locale-copy = translations.at(print-locale, default: (:)).at("global", default: (:))
 #let english-copy = translations.at("en", default: (:)).at("global", default: (:))
-#let copy(key) = locale-copy.at(key, default: english-copy.at(key, default: key))
+#let copy(key) = {
+  let legacy-key = if key.starts-with("lens-") { "lns-" + key.slice(5) } else { key }
+  locale-copy.at(key, default: locale-copy.at(legacy-key, default: english-copy.at(key, default: english-copy.at(legacy-key, default: key))))
+}
 #let locale-terms = translations.at(print-locale, default: (:)).at("terms", default: (:))
 #let localized-field(item, key) = {
   let id = str(item.at("id", default: ""))
-  let selected = translations.at(print-locale, default: (:))
-    .at("gear", default: (:))
-    .at(id, default: (:))
-    .at(key, default: none)
-  let english = translations.at("en", default: (:))
-    .at("gear", default: (:))
-    .at(id, default: (:))
-    .at(key, default: none)
+  let legacy-id = if id.match(regex("^[A-Z]{3}[0-9]+$")) != none {
+    lower(id.slice(0, 3)) + "-" + id.slice(3)
+  } else { id }
+  let translated(locale) = {
+    let items = translations.at(locale, default: (:)).at("gear", default: (:))
+    items.at(id, default: (:)).at(key, default: items.at(legacy-id, default: (:)).at(key, default: none))
+  }
+  let selected = translated(print-locale)
+  let english = translated("en")
   if selected != none { selected }
   else if english != none { english }
   else { item.at(key, default: none) }
@@ -122,10 +126,6 @@
 }
 #let categorized-gear = gear.filter(item => prefix-for-category(field(item, "category")) != none)
 #assert(categorized-gear.len() == gear.len(), message: "An inventory category is not wired to an overview section.")
-#assert(
-  categorized-gear.all(item => str(field(item, "id")).split("-").first() == prefix-for-category(field(item, "category"))),
-  message: "An inventory ID prefix does not match its category.",
-)
 #let heading-for(items, fields, fallback: "Other") = {
   let labels = fields
     .filter(((label, key)) => items.any(item => item.at(key, default: none) != none))

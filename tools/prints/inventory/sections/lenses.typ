@@ -56,7 +56,7 @@
   )
   [
     #section(copy-lens-title, copy-lens-description, lenses.len())
-    #align(center)[#image("../perception_length.svg", width: 100%)]
+    #align(center)[#image("../images/perception_length.svg", width: 100%)]
     #align(center)[#text(font: font-ui, size: 7pt, fill: color-text-muted)[#copy("lens-chart-caption")]]
     #linebreak()
     #align(right)[#text(font: font-ui, size: 6.5pt, fill: color-text-muted)[#copy("lens-chart-formula")]]
