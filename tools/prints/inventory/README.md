@@ -6,8 +6,11 @@ the camera, lens, and accessory sections are in `sections/`.
 
 ## Data and localization
 
-- `cameras_inventory_20261110.yaml` is the source of truth. Keep its top-level
-  `schema_version` at `1` unless the Typst renderers are updated for a new schema.
+- `cameras_inventory.yaml` is the input selected by `inventory_common.typ`.
+  It contains fictional, copyable examples for each supported category.
+  Replace the examples with your own data or select another YAML file in
+  `inventory_common.typ`. Keep `schema_version` at `1` unless the Typst
+  renderers are updated for a new schema.
 - Each gear record has a stable, unique ID, a category, and an `availability`
   boolean. Missing availability is treated as available. By default, unavailable
   items are omitted; change `include-unavailable` in
@@ -31,8 +34,9 @@ the camera, lens, and accessory sections are in `sections/`.
 - IDs use uppercase category prefixes followed by digits, without a hyphen.
   The renderer checks schema version, category coverage, ID uniqueness, and
   availability types during compilation.
-- The dated YAML is currently ignored by Git. Keep it available locally when
-  building and decide separately how to share or track it.
+- The dated personal inventory is ignored by Git. To render it instead of the
+  examples, change the input filename in `inventory_common.typ` to
+  `cameras_inventory_20261110.yaml`; keep that file available locally.
 
 ## Layout
 

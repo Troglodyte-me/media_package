@@ -8,8 +8,10 @@ localization, layout, and inventory sections maintainable and reusable.
 
 ## Requirements and guardrails
 
-- Keep `cameras_inventory_20261110.yaml` at schema version 1 unless the
-  renderers are deliberately updated with it.
+- Keep the selected inventory YAML at schema version 1 unless the renderers
+  are deliberately updated with it. `cameras_inventory.yaml` is the
+  non-ignored example input; the dated local inventory is separate and
+  Git-ignored.
 - Keep English as the source language; support German output and English
   fallback for missing translations.
 - Preserve stable, unique gear IDs in the current uppercase, unhyphenated
@@ -39,7 +41,6 @@ localization, layout, and inventory sections maintainable and reusable.
 ## Sources
 
 - `README.md` in this directory documents the current data and build workflow.
-- `inventory_overview.typ`, `inventory_common.typ`, the inventory YAML, and
-  `images/perception_length.svg` contain the current change comments.
-- `inventory_common.typ` contains locale and availability defaults.
+- `cameras_inventory.yaml` contains fictional examples for all rendered
+  categories; `inventory_common.typ` selects the input, locale and defaults.
 - `conversation.md` preserves the relevant user requests and prior feedback.

@@ -6,6 +6,22 @@ Status: `[x]` done, `[~]` partially done or awaiting verification, `[ ]` open.
 Change requests and decisions are tracked here and in `conversation.md`, not
 in source-code progress comments.
 
+### Example inventory
+
+- [x] Created `cameras_inventory.yaml` with the dated inventory's schema and
+  global translations unchanged and 11 fictional, copyable examples covering
+  every supported gear category, including fixed-lens/body cameras and both
+  direct and wireless microphone outputs.
+- [x] Preserved the user's change selecting `cameras_inventory.yaml` in
+  `inventory_common.typ`; documented how to select the dated local inventory.
+- [x] Verified the global header matches the dated source exactly and the
+  examples cover all nine categories with unique IDs. In an isolated copy
+  without the dated YAML, both locales compiled with headings on and off;
+  all 11 IDs and example translations appeared. The dated inventory also
+  compiled when explicitly selected. Inspected the rendered example pages.
+- [~] The dated inventory remains Git-ignored. Template examples are not real
+  inventory and should be replaced or an actual data file selected.
+
 ### New follow-up
 
 - [x] Separated threaded accessories from other accessories, with filters
@@ -79,9 +95,9 @@ in source-code progress comments.
    caught overlapping legend text and a German orphan page; both were fixed.
 4. Documented configuration and remaining print review in the README and here.
 
-The local YAML is Git-ignored, including the migrated translations and new
-legend/feedback strings. A fresh checkout without that data cannot build this
-inventory; do not assume these local changes are part of a commit.
+The dated local YAML is Git-ignored, including its migrated translations and
+legend/feedback strings. The non-ignored example YAML now supplies these
+global strings and can be used without the dated data once included in Git.
 
 ## Historical snapshot
 

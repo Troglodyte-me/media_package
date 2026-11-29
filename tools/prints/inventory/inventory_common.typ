@@ -4,7 +4,7 @@
 #let show-table-headings = true
 #let project-url = "https://github.com/Troglodyte-me/media_package"
 
-#let inventory = yaml("cameras_inventory_20261110.yaml")
+#let inventory = yaml("cameras_inventory.yaml")
 #assert(inventory.at("schema_version", default: none) == 1, message: "Unsupported camera inventory schema version.")
 #let translations = inventory.at("translations")
 #assert(translations.at(print-locale, default: none) != none, message: "The selected print locale has no translation entry.")

@@ -120,3 +120,10 @@ From `images/perception_length.svg`:
 > in addition to selected reference lines, add tick-marks outside the graph
 > area for each sensor where it intersects with the y-axiss (you can thereby
 > correct any placement issue due to font size)
+
+## Example inventory request: 2026-11-29
+
+The user requested a lean `cameras_inventory.yaml` distilled from the dated
+inventory, with global values unchanged and a simple development example for
+each gear subgroup, based on the existing commented templates. The overview
+should compile with it, and the work should be recorded in the handoff.
