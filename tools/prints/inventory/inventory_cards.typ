@@ -17,7 +17,28 @@
 )
 
 // Read CSV rows as dictionaries (safely referencing columns by name)
-#let cards = csv(read("cameras_inventory_20260630.csv", encoding: "utf8"), row-type: dictionary)
+// Change: 
+// - I've changed the source. Previously it was a CSV file, now it's a YAML file.
+//   -- Align the design with the new YAML structure, ensuring fields like "image_path", "icon_path", and "manual_url" are correctly referenced.
+//   -- Ensure that the YAML structure is correctly parsed and that any missing or optional fields are handled gracefully.
+//   -- pay attention to multi-lingual setup, ensuring that the text fields can accommodate different languages and character sets (if required) without breaking the layout.
+// - Align card design with the inventory_overview.typ and /checklist_equipment/ in font, color and any other visual aspects does not stand out from the document purpose.
+//   -- The background for this design is to find and identify equipment quickly, so clarity and readability are prioritized. The cards are meant to resemble collectible trading cards, with a clear front image for identification and a back containing key information and QR code leading to a corresponding usage manual.
+//   -- the card design should resemble collectible trading cards, quarted games or similar, with a clear distinction between the front and back, ensuring that key information is easily accessible and visually organized.
+//   -- The front of the card displays the main image for quick visual identification, as well as model and make in a prominent position. Furthermore the ID (inventory number, like XXX01) is shown for easy reference on the front of the card in a less pronounced manner.
+//   -- The back of the card is reserved for the QR code linking to the manual. It should take centre stage and be prominently displayed, so that even more detailed QR codes are easily scannable. Everything else, such as the brand icon and additional notes, should be secondary and not distract from the QR code.
+//   -- the data for the back will differ from various gear types. For now concentrate on a generic layout that can accommodate different types of equipment, with the QR code as the focal point. Then treat different types of gear with different layouts adding useful information arranged above or below it. For now only accommodate for cameras, lenses and filters; leaving everything else generic. Use the inventory_overview.typ for orientation. Do not include location or notes.
+//   -- The design should ensure that the front and back are visually consistent, and consistent in style with the overall project (see other  documents), maintaining a cohesive look and feel across all inventory cards (to be enhanced on in later stages).
+// - The form factor of the cards should be rather small. Ideally they should fit comfortably in a hand, similar to standard trading cards, allowing for easy handling and quick reference. Preferably use a standard printable size as used for small photos (ratio ; 2:3 or 3:4; or DIN-A7 or similar).
+//   -- give an option on top of the script to change the card size or aspect ratio as needed.
+//   -- give a reasonable default size, to start with
+//   -- use relative font sizes, spaces and measures (e.g. for padding, margins, and text sizes, image and QR-code dimensions) to keep the design scalable and adaptable to different card sizes.
+//   -- ensure that the layout remains clear and readable even when the card size is adjusted.
+// - the cards should be printed with odd pages as fronts and even pages as backs, ensuring that the front and back of each card are correctly aligned when printed double-sided.
+// - the script should be documented and maintainable, with clear explanations for each section and configurable parameters for easy adjustments in the future.
+//   -- keep in mind not everybody will be familiar with the script or scripting in general, so clarity and maintainability are important (like setting important parameters at the top, using clear variable names, and providing comments for each section)
+// - The script should also handle potential errors gracefully, such as missing fields or invalid data, providing meaningful messages to the user rather than failing silently or crashing.
+#let cards = csv(read("cameras_inventory_20261110.yaml", encoding: "utf8"), row-type: dictionary)
 
 // Some CSV exports include leading spaces in header/value cells.
 #let field(card, key) = {
