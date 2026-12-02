@@ -1,15 +1,18 @@
 name: Compile Typst to PDF
-# thanks @ Mammouth.AI / Gemini 3.5 Flash for support
 
 on:
   push:
-    # Trigger only when .typ files are modified
     paths:
-      - '**.typ'
+      - 'tools/prints/**'
+      - '.github/workflows/main.yml'
+  pull_request:
+    paths:
+      - 'tools/prints/**'
+      - '.github/workflows/main.yml'
+  workflow_dispatch:
 
 permissions:
-  contents: write # Grants GitHub permission to push the PDF files back to your repo
-
+  contents: read
 
 jobs:
   build:
@@ -20,30 +23,31 @@ jobs:
 
       - name: Setup Typst
         uses: typst-community/setup-typst@v5
+        with:
+          typst-version: '0.14.2'
 
-      - name: Compile Typst files
+      - name: Compile print documents
+        shell: bash
         run: |
-          # 1. Finds all .typ files
-          # 2. Excludes folders/filenames containing "template" or "design"
-          # 3. Compiles each into its matching local folder
-          find . -name "*.typ" -not -path "*template*" -not -path "*design*" -print0 | while IFS= read -r -d '' file; do
-            pdf_file="${file%.typ}.pdf"
-            echo "Compiling: $file -> $pdf_file"
-            typst compile "$file" "$pdf_file"
+          set -euo pipefail
+          mkdir -p build
+          find tools/prints -type f -name '*.typ' ! -path '*/support/*' -print0 | sort -z > build/sources.list
+          mapfile -d '' -t sources < build/sources.list
+          rm -- build/sources.list
+          if ((${#sources[@]} == 0)); then
+            echo "No print documents found." >&2
+            exit 1
+          fi
+          for source in "${sources[@]}"; do
+            output="build/${source%.typ}.pdf"
+            mkdir -p "$(dirname "$output")"
+            echo "Compiling $source -> $output"
+            typst compile "$source" "$output"
           done
 
-      - name: Commit and push PDFs back to repository
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
-          # Safely stage all newly created PDFs
-          find . -name "*.pdf" -exec git add {} +
-          
-          # Only commit and push if there are actual changes
-          if git diff --staged --quiet; then
-            echo "No PDF changes to commit."
-          else
-            git commit -m "Auto-compile Typst to PDF [skip ci]"
-            git push
-          fi
+      - name: Upload printable PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: print-pdfs
+          path: build/
+          if-no-files-found: error
