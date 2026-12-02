@@ -1,3 +1,4 @@
+// Legacy table helper; not a standalone print document.
 #import "_styles.typ": table_fill, table_stroke, table_align
 
 #let lens_field(row, key) = {

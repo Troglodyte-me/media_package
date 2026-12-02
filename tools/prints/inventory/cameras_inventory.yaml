@@ -183,7 +183,8 @@ translations:
 gear:
   # These fictional examples are also copyable templates. Give each item a
   # unique uppercase ID and remove or replace the examples for your inventory.
-  # Optional fields include serial_id, notes, image_path, manual_url and icon_path.
+  # Optional fields include serial_id, notes, image_path, image_credit,
+  # manual_url, icon_path and icon_credit. Credits are required for local images.
   # Put item translations under translations.<locale>; explicit null suppresses
   # a field, while an omitted translation falls back to English/source data.
 

@@ -127,3 +127,63 @@ The user requested a lean `cameras_inventory.yaml` distilled from the dated
 inventory, with global values unchanged and a simple development example for
 each gear subgroup, based on the existing commented templates. The overview
 should compile with it, and the work should be recorded in the handoff.
+
+## Card-print follow-up: 2026-12-02
+
+The user requested YAML-based duplex trading cards, readable front image and
+identity, a prominent manual QR on the back, category-specific camera/lens/
+filter details, scalable dimensions, useful errors, and a consistent
+per-item translation order. Location and notes are excluded from card backs.
+They also requested authorship, usage, image-credit, and AI-assistance notices.
+
+The user selected a switchable notice sheet with a blank reverse and localized
+text, local assets with explicit placeholders for missing/remote images and
+manuals, and notice coverage for inventory overview and equipment checklists.
+No AI model version was supplied; do not invent one. Use the existing
+per-item locale-to-field translation structure, consistently ordered.
+
+The card comments also requested a handheld standard-size starting point,
+relative measures, a grid that stays aligned for partial sheets, shared visual
+styling, explicit handling of invalid or absent data, and maintainable settings
+for non-specialists. The chosen design computes an A4 grid from card size and
+margins, mirrors backs row by row for long-edge printing, and checks for
+overflow rather than silently clipping long text.
+
+To avoid assuming third-party rights, local assets need an explicit credit
+before embedding, with that credit printed on the card. Remote assets are not
+retrieved. The optional localized notice describes project authorship, reuse,
+third-party rights, and the known AI assistance; the blank reverse keeps
+duplex sheets aligned. The README records the settings and asset schema.
+Physical printer alignment, actual QR scans, manual destinations, and asset
+permissions still need user review.
+
+## Card presentation follow-up: 2026-12-02
+
+The user asked for clearly dynamic YAML data, a switch between card layouts,
+more project-consistent color, a more pleasant notice page, and a commented
+source preamble covering attribution and usage. They chose the template as the
+portable default and clarified that the alternative layout is one card per
+page, each front followed by its back. Both layouts use A4 for duplex printing.
+The dated file can be selected explicitly at compile time; it remains local
+and Git-ignored.
+
+## Print organization and automation: 2026-12-02
+
+The user asked for document-appropriate source preambles, a clear separation
+between printable documents and support files, and a working Typst-to-PDF
+GitHub Action. They clarified that support changes should trigger builds
+without producing standalone support PDFs, and that the checklist template
+should not be compiled by the Action.
+
+The user preferred downloadable workflow artifacts provided they are easy
+to find, with a stable README link. The print guide links to the workflow
+run list and explains artifact download and expiry. The actual Actions run
+will need verification once the changes are pushed.
+
+## Documentation handoff: 2026-12-02
+
+The user asked for a complete handoff for future assistants, technical
+maintainers and non-technical users. The print guide now explains how to
+download and test-print PDFs; the inventory guide covers local data, builds
+and common problems; the mission and progress notes preserve the architecture,
+decisions, validation and outstanding checks.

@@ -1,15 +1,20 @@
-// checklist_equipment_DE.typ
-// Simple Rental / Return Checklist
-// designed with Mammouth.AI and Gemini 3.5 Flash
-// by Konrad Keck, 2026
+// EQUIPMENT CHECKLIST (DE) | media_package | Updated 2026-12-02
+// Project: https://github.com/Troglodyte-me/media_package
+// Project authors: Konrad Keck and contributors.
+// AI-assisted design: Mammouth.AI and Gemini 3.5 Flash; subsequent assistance:
+// AI assistant using Copilot SDK in VS Code; its model/version was not supplied.
+// Licensing: see the repository LICENSE; third-party assets retain their own rights.
+// Equipment rental and return reference: verify details and follow relevant manuals.
 
-#import "checklist_equipment_design.typ": *
+#import "support/checklist_equipment_design.typ": *
 
 #let title = "Ausrüstungs-Checkliste"
 #let title_header = upper(title) + " | GERÄTE-LEIHE"
 #let sub_title = "Schnellstart-Anleitung für die Geräteausleihe & Einsatz"
+#let show-notice = true
+#let ai-model-version = none
 
-#show: doc => setup-page(title_header, doc)
+#show: doc => setup-page(title_header, doc, locale: "de", show-notice: show-notice, ai-model-version: ai-model-version)
 #show: doc => setup-text(doc)
 
 // ---- DOCUMENT CONTENT ----

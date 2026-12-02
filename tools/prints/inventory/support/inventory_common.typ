@@ -1,10 +1,11 @@
-// Shared data, localization, styling, and table helpers for the camera inventory print.
+// Support module: shared inventory data, localization, styling, and table helpers.
 #let print-locale = "en"
 #let include-unavailable = false
 #let show-table-headings = true
 #let project-url = "https://github.com/Troglodyte-me/media_package"
 
-#let inventory = yaml("cameras_inventory.yaml")
+#let inventory-file = "../" + sys.inputs.at("inventory", default: "cameras_inventory.yaml")
+#let inventory = yaml(inventory-file)
 #assert(inventory.at("schema_version", default: none) == 1, message: "Unsupported camera inventory schema version.")
 #let translations = inventory.at("translations")
 #assert(translations.at(print-locale, default: none) != none, message: "The selected print locale has no translation entry.")

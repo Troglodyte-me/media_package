@@ -1,8 +1,9 @@
-// checklist_equipment_design.typ
+// Support module: checklist_equipment_design.typ
 // Centralized design system for the Gear Rental Checklist
 // designed with Mammouth.AI and Gemini 3.5 Flash
 // by Konrad Keck, 2026
 #import "@preview/tiaoma:0.3.0": qrcode
+#import "print_notice.typ": print-notice
 
 #let brand-red = rgb("#b22222")     // Primary accent (Fire Service Red)
 #let brand-dark = rgb("#1a252f")    // Text and headers
@@ -14,17 +15,17 @@
 #let sub_title = "a subtitle can be defined here if needed"
 
 // page setup component
-#let setup-page(title, body) = {
+#let setup-page(title, body, locale: "en", show-notice: true, ai-model-version: none) = {
   set page(
     paper: "a4", // paper size
     margin: (x: 2cm, y: 2.2cm), // page margins
     fill: brand-bg,
     // page header 
-    header: align(right)[
-      #text(8pt, fill: muted-gray, weight: "bold")[#title]
-    ],
+    header: context if not show-notice or counter(page).get().first() > 2 {
+      align(right)[#text(8pt, fill: muted-gray, weight: "bold")[#title]]
+    },
     // page footer
-    footer: [
+    footer: context if not show-notice or counter(page).get().first() > 2 [
       #line(length: 100%, stroke: 0.5pt + muted-gray)
       #grid(
         columns: (1fr, 1fr),
@@ -33,6 +34,13 @@
       )
     ]
   )
+  if show-notice [
+    #print-notice(locale, "https://github.com/Troglodyte-me/media_package", ai-model-version: ai-model-version)
+    #pagebreak()
+    #set page(fill: white)
+    #box(width: 1pt, height: 1pt)
+    #pagebreak()
+  ]
   body
 }
 

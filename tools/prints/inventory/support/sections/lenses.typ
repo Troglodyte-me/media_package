@@ -1,3 +1,4 @@
+// Support module: render the lens section of the inventory overview.
 #import "../inventory_common.typ": *
 
 #let render-lenses() = {
@@ -54,7 +55,7 @@
   )
   [
     #section(copy-lens-title, copy-lens-description, lenses.len())
-    #align(center)[#image("../images/perception_length.svg", width: 100%)]
+    #align(center)[#image("../../images/perception_length.svg", width: 100%)]
     #stack(
       dir: ttb,
       spacing: 3pt,

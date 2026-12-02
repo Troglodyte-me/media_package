@@ -1,3 +1,10 @@
+// PHOTOGRAPHY RIGHTS CARD (DE) | media_package | Updated 2026-12-02
+// Project: https://github.com/Troglodyte-me/media_package
+// Project authors: Konrad Keck and contributors.
+// Preamble updated with AI assistance: AI assistant using Copilot SDK in VS Code;
+// model/version not supplied.
+// Licensing: see the repository LICENSE; third-party assets retain their own rights.
+// Reference only: verify legal requirements and current local guidance before use.
 #import "@preview/cetz:0.2.2": canvas, draw
 
 #set page(

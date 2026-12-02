@@ -6,6 +6,125 @@ Status: `[x]` done, `[~]` partially done or awaiting verification, `[ ]` open.
 Change requests and decisions are tracked here and in `conversation.md`, not
 in source-code progress comments.
 
+## Documentation handoff: 2026-12-02
+
+- [x] Added a non-technical download and first-sheet printing guide, including
+  the distinction between example PDFs and the user's local inventory.
+- [x] Expanded the technician guide with copyable local-build commands for
+  both YAML inputs, privacy and Typst-root cautions, and troubleshooting for
+  placeholders, missing files, overflowing cards and duplex alignment.
+- [x] Recorded the current document/support boundaries, YAML selection,
+  duplex invariant, duplicated notice modules and Action behavior in the
+  mission handoff. Retained the verification and open physical/GitHub checks
+  below; these documentation changes do not constitute a hosted Action run.
+
+## Print organization and automation: 2026-12-02
+
+- [x] Align document-specific source preambles while retaining known author,
+  licensing and AI-assistance information without inventing model details.
+- [x] Keep standalone documents outside `support/`; put inventory and
+  checklist helper modules and the checklist template inside `support/`.
+- [x] Run the Typst action for print input or workflow changes, compile only
+  standalone documents, and upload PDFs as an Actions artifact. The user
+  chose artifacts provided the download is discoverable via a stable README
+  link; artifact links themselves expire.
+- [x] Executed the workflow's exact Bash build step in a clean local copy
+  without the ignored dated YAML. All five standalone documents compiled,
+  helpers and template produced no workflow PDFs, source paths were preserved,
+  and invalid input made the build fail. Tested both inventory inputs and
+  languages, and compiled the relocated checklist template independently.
+- [~] The actual GitHub-hosted run and artifact download can only be verified
+  after these changes are pushed. Artifacts expire under repository settings;
+  the print README links to the stable workflow page and explains retrieval.
+
+## Card presentation follow-up: 2026-12-02
+
+- [x] Make the shared YAML input selection visible and easy to switch between
+  the portable template and the local dated inventory; the user chose the
+  template as the default.
+- [x] Add a switch between the existing duplex grid and one card per page,
+  with each front followed by its back. The single-card option uses centered
+  cards on A4 sheets for ordinary duplex printing.
+- [x] Apply the overview's colors to the cards, redesign the localized notice,
+  and add a readable attribution/usage preamble to the card source.
+- [x] Tested both inputs, both modes, English/German, and notice on/off.
+  Verified every ID on its expected front/back, matching rows and mirrored
+  columns in grids, centered single cards, partial sheets, notice page counts
+  and white reverse pages. A modified YAML fixture appeared in both cards and
+  overview; missing input fails explicitly. Tested credited local assets,
+  manual links and 50 × 75 mm cards, and inspected the rendered design.
+- [~] Physical printer alignment, paper handling, image permissions and QR
+  scanning still require user checks. The single-card option uses one A4 sheet
+  per item and is consequently less paper-efficient.
+
+## Card and inventory follow-up: 2026-12-02
+
+- [x] Reviewed the card and dated-inventory change comments. The existing card
+  build fails because it passes YAML content to the CSV loader as a file path.
+- [x] Choose a consistent per-item translation layout, migrate both inventory
+  files without losing data or comments, and keep Typst consumers compatible.
+  The existing locale-to-field map beside each item is the simplest option:
+  it already supports fallback and avoids repeating unchanged values.
+- [x] Build YAML-based, localized, configurable duplex cards, using the
+  overview styling and distinct front/back layouts. Fronts need image, brand,
+  model and ID; backs prioritize the manual QR and concise category-specific
+  camera/lens/filter information, excluding location and notes.
+- [x] Handle optional assets and invalid data explicitly, and test geometry,
+  imposition, missing values, both languages and card-size changes. The example
+  inventory has no images or manual URLs; the dated inventory also has many
+  missing values and mostly remote image/icon URLs.
+- [x] Add visible authorship, repository and appropriate usage/attribution
+  information without disrupting duplex card sheets. Image permissions and
+  reliable AI model/version information cannot be inferred from filenames.
+- [x] User chose an optional notice sheet with blank reverse, localized text,
+  local images with explicit placeholders, and notice coverage for inventory
+  overview and equipment checklist prints. AI model/version was not supplied;
+  identify the assistant without inventing a model version.
+- [~] Printed QR scan quality and image attribution/rights still require
+  review with the actual printer and user-supplied licensed assets. No QR
+  decoder was available for an automated scan; URLs were verified in the PDFs.
+- [x] Move the change comments here, document configuration and validation,
+  and preserve outstanding physical-print and asset-rights reviews.
+
+### Card design and validation decisions
+
+- [x] Reused the overview's loader, locale, availability filtering, palette,
+  and item fields instead of creating a second inventory schema. Both YAML
+  files keep their per-item locale/field translation maps last; the ignored
+  dated inventory was checked for semantic equivalence after reordering.
+- [x] Compared fixed and automatically computed grids. The latter preserves
+  the old trading-card dimensions while fitting three columns within A4:
+  the horizontal margin is now 8 mm instead of 10 mm. The user can set
+  dimensions and margins; too-small cards or content overflow fail explicitly.
+- [x] Chose long-edge portrait duplex: reverse every row of back positions,
+  including padding on incomplete sheets. A two-page notice leaves the first
+  sheet's reverse blank and all card fronts on odd pages.
+- [x] Plain URLs and locale-mapped `manual_url` values are supported; missing
+  and non-HTTP(S) URLs have localized placeholders. URLs are not fetched or
+  fully validated. The QR has a conservative four-module quiet zone.
+- [x] Embedded local images/icons require an `image_credit`/`icon_credit`,
+  printed on the corresponding card even when the notice is off. Missing
+  credits and remote images/icons show placeholders rather than assuming
+  rights; a missing icon needs no placeholder. Missing credited local files
+  fail compilation. The example inventory intentionally has no real images
+  or manuals.
+- [x] Added localized, individually switchable notice sheets to both inventory
+  documents and all three checklist entry points. The duplicated notice
+  modules allow direct builds without changing the Typst project root; keep
+  their text synchronized. The existing checklist source identifies its
+  earlier AI assistance; the current assistant's model/version is not known.
+- [x] Tested English/German fixture cards at 63.5 × 88.9 and 50 × 75 mm, and
+  English at 85 × 120 mm, with notice on/off and local, remote, missing and
+  invalid assets/manuals. Checked every front/back ID's mirrored column and
+  matching row, including incomplete sheets, and locale-specific PDF links.
+  The dated inventory compiled in both languages; the example overview and
+  both checklists compiled in both languages with notices on/off. Checklist
+  reverse pages were also raster-checked as entirely white. Reviewed rendered
+  card fronts and backs; missing credited files and undersized cards fail.
+- [~] URLs require human confirmation that they resolve to the correct manual;
+  long/dense QR codes require physical scan testing. The dated inventory
+  remains Git-ignored, so its translation reordering is local only.
+
 ### Example inventory
 
 - [x] Created `cameras_inventory.yaml` with the dated inventory's schema and

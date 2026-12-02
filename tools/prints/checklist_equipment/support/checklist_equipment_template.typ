@@ -1,17 +1,22 @@
-// checklist_equipment_template.typ
-// Template for equipment checklist printouts
-// designed with Mammouth.AI and Gemini 3.5 Flash
-// by Konrad Keck, 2026
-// 
-// Use to create new language versions of the equipment checklist printout or make your own custom version.
+// EQUIPMENT CHECKLIST TEMPLATE | media_package | Updated 2026-12-02
+// Project: https://github.com/Troglodyte-me/media_package
+// Project authors: Konrad Keck and contributors.
+// AI-assisted checklist design: Mammouth.AI and Gemini 3.5 Flash.
+// Preamble updated with AI assistance: AI assistant using Copilot SDK in VS Code;
+// model/version not supplied.
+// Licensing: see the repository LICENSE; third-party assets retain their own rights.
+// Intended as a starting point for an equipment checklist; review before use.
+// Use to create new language versions or a custom checklist.
 
 #import "checklist_equipment_design.typ": *
 
 #let title = "Equipment Checklist Template"
 #let title_header = upper(title) + " | RENTAL"
 #let sub_title = "Barebone template for creating your own checklist printout"
+#let show-notice = true
+#let ai-model-version = none
 
-#show: doc => setup-page(title_header, doc)
+#show: doc => setup-page(title_header, doc, locale: "en", show-notice: show-notice, ai-model-version: ai-model-version)
 #show: doc => setup-text(doc)
 
 // ---- DOCUMENT CONTENT ----

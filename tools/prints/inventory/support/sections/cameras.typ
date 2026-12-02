@@ -1,3 +1,4 @@
+// Support module: render the camera section of the inventory overview.
 #import "../inventory_common.typ": *
 
 #let render-cameras() = {
@@ -60,7 +61,7 @@
     #section(copy-camera-title, copy-camera-description, cameras.len())
     #align(center)[
       #block(stroke: 0.4pt + color-border, radius: 2pt, inset: 5pt)[
-        #image("../images/camera_gear_assembly.svg", width: 68%)
+        #image("../../images/camera_gear_assembly.svg", width: 68%)
         #v(2pt)
         #align(center)[#text(font: font-ui, size: 7pt, weight: "medium", fill: color-primary)[#copy-assembly-caption]]
       ]

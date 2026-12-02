@@ -1,3 +1,4 @@
+// Support module: render the accessory sections of the inventory overview.
 #import "../inventory_common.typ": *
 
 #let render-accessories() = {

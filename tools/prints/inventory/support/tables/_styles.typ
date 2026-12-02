@@ -1,3 +1,4 @@
+// Support module for the legacy table helpers.
 #let inventory_table_theme = (
   header_fill: rgb("#2b6cb0"),
   header_text_fill: white,
