@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Missing content mark</title>
+  <desc id="description">A translucent red cross used to mark missing or unusable content.</desc>
+  <metadata>media_package; AI assistant using Copilot SDK in VS Code; model/version not supplied.</metadata>
+  <path d="M22 22 106 106M106 22 22 106" fill="none" stroke="#b42318" stroke-linecap="round" stroke-width="13" opacity=".72"/>
+</svg>

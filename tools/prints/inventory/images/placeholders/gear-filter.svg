@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Generic lens filter</title>
+  <desc id="description">A round threaded lens filter, used when an inventory image is missing.</desc>
+  <metadata>media_package original placeholder artwork; AI assistant using Copilot SDK in VS Code; model/version not supplied.</metadata>
+  <circle cx="64" cy="64" r="49" fill="#f2f6f7" stroke="#1a365d" stroke-width="7"/>
+  <circle cx="64" cy="64" r="36" fill="#fff" stroke="#e97132" stroke-width="5"/>
+  <circle cx="64" cy="64" r="23" fill="#cbd8e1" fill-opacity=".72" stroke="#1a365d" stroke-width="3"/>
+  <path d="M31 32 41 42M87 86l10 10M32 96l10-10M86 42l10-10" stroke="#1a365d" stroke-linecap="round" stroke-width="4"/>
+</svg>

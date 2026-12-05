@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Generic camera lens</title>
+  <desc id="description">A stylized interchangeable lens, used when an inventory image is missing.</desc>
+  <metadata>media_package original placeholder artwork; AI assistant using Copilot SDK in VS Code; model/version not supplied.</metadata>
+  <path d="M41 16h46l12 15v66l-12 15H41L29 97V31z" fill="#f2f6f7" stroke="#1a365d" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M31 42h66M29 85h70" stroke="#e97132" stroke-width="7"/>
+  <circle cx="64" cy="64" r="23" fill="#fff" stroke="#1a365d" stroke-width="6"/>
+  <circle cx="64" cy="64" r="11" fill="#cbd8e1"/>
+</svg>

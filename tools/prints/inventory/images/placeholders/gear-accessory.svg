@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Generic photography accessory</title>
+  <desc id="description">A compact equipment case with a lens-shaped detail, used when an inventory image is missing.</desc>
+  <metadata>media_package original placeholder artwork; AI assistant using Copilot SDK in VS Code; model/version not supplied.</metadata>
+  <path d="M18 45h92v61H18z" fill="#f2f6f7" stroke="#1a365d" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M42 45V31h44v14M18 64h92" fill="none" stroke="#1a365d" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="64" cy="82" r="13" fill="#fff" stroke="#e97132" stroke-width="5"/>
+  <path d="M26 106 38 94M102 106 90 94" stroke="#1a365d" stroke-linecap="round" stroke-width="5"/>
+</svg>

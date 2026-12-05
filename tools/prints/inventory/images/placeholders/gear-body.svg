@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Generic camera body</title>
+  <desc id="description">A camera body with an open lens mount, used when an inventory image is missing.</desc>
+  <metadata>media_package original placeholder artwork; AI assistant using Copilot SDK in VS Code; model/version not supplied.</metadata>
+  <path d="M13 40h20l10-15h38l10 15h24v66H13z" fill="#f2f6f7" stroke="#1a365d" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="64" cy="72" r="27" fill="#fff" stroke="#1a365d" stroke-width="6"/>
+  <circle cx="64" cy="72" r="15" fill="#cbd8e1" stroke="#e97132" stroke-width="5"/>
+  <circle cx="101" cy="52" r="5" fill="#e97132"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Generic equipment item</title>
+  <desc id="description">A neutral equipment box, used when an inventory item has no dedicated illustration.</desc>
+  <metadata>media_package original placeholder artwork; AI assistant using Copilot SDK in VS Code; model/version not supplied.</metadata>
+  <path d="m18 39 46-24 46 24v51l-46 23-46-23z" fill="#f2f6f7" stroke="#1a365d" stroke-linejoin="round" stroke-width="6"/>
+  <path d="m18 39 46 25 46-25M64 64v49" fill="none" stroke="#1a365d" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M47 29 92 53v17L47 46z" fill="#e97132" fill-opacity=".78"/>
+</svg>
