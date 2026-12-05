@@ -25,12 +25,19 @@ blank reverse. Keep them together when printing double-sided.
   Replace the examples with your own data or select another YAML file with
   `--input inventory=FILENAME`. Keep `schema_version` at `1` unless the Typst
   renderers are updated for a new schema.
+- Card-only labels for missing, remote and uncredited assets live in
+  `support/inventory_cards_copy.yaml`, separate from gear records. The broader
+  inventory YAML remains a single file so the existing input selector and
+  schema continue to work; overview translations and terms remain under its
+  `translations` key.
 - Each gear record has a stable, unique ID, a category, and an `availability`
   boolean. Missing availability is treated as available. By default, unavailable
   items are omitted; change `include-unavailable` in
   `support/inventory_common.typ` to include them.
-- Set `print-locale` in `support/inventory_common.typ` to `en` or `de`. UI strings
-  and shared terms are under the top-level `translations` map. Store item
+- The default locale is English. Set `print-locale` in
+  `support/inventory_common.typ` to `en` or `de`, or override it for one build
+  with `--input locale=de`. UI strings and shared terms are under the
+  top-level `translations` map. Store item
   prose beside each item, for example:
 
   ```yaml
@@ -60,6 +67,11 @@ blank reverse. Keep them together when printing double-sided.
   table continues on another page.
 - `project-url` in the same file controls the footer link and the final-page
   feedback link and QR code. Camera bodies precede fixed-lens cameras.
+- Shared fonts and design colors for all print documents are maintained in
+  `../support/design_tokens.typ`. It defines navy/orange brand colors,
+  readable neutrals, a reserved warning red, and font fallbacks for Windows
+  and Linux. New card placeholder SVGs use the corresponding palette values
+  directly; existing diagrams retain their own artwork colors.
 - Filters and other thread-mounted accessories form their own section, with
   filters first. Other accessories follow in separately titled tables, starting
   on a new page when both sections contain items.
@@ -70,6 +82,13 @@ blank reverse. Keep them together when printing double-sided.
   the overview. The front identifies the item; the back has its manual QR
   and selected camera, lens or filter specifications. Location and notes are
   not printed on the cards.
+- `only-cards-with-image-or-manual` defaults to `false`, preserving all
+  available inventory cards. Change its default in the source or pass
+  `--input only-cards-with-image-or-manual=true` to keep
+  only items with a syntactically valid manual URL or a credited local image.
+  Remote images are not embedded and do not qualify; icons alone do not
+  qualify. The filter does not verify that URLs resolve or that local assets
+  exist (missing credited files still fail compilation).
 - At the top of `inventory_cards.typ`, adjust `card-width`, `card-height`,
   `page-margin-x` and `page-margin-y`. The defaults are 63.5 × 88.9 mm on A4;
   the grid is computed to fit. Cards must be at least 50 × 75 mm, and long
@@ -94,22 +113,36 @@ blank reverse. Keep them together when printing double-sided.
   directory. Add `image_credit` and `icon_credit` respectively, containing
   the attribution required by the asset's license. A local asset without a
   credit is not embedded; the card displays a credit-required placeholder.
-  Remote paths are not downloaded and show a placeholder. Missing images
-  show a placeholder; missing icons are omitted. An invalid local file causes
-  an explicit compile error. Confirm permission and license requirements
-  yourself: a credit alone does not grant permission.
+  Remote paths are not downloaded. Missing, remote or uncredited images and
+  icons show original generic SVG placeholders for cameras, bodies, lenses,
+  filters, accessories and other gear. The localized warning explains why the
+  real asset was not used. Three fictional camera/optics/field-gear icon marks
+  stand in for unavailable brand icons and do not imitate real companies. An
+  invalid local file causes an explicit compile error. Confirm permission and
+  license requirements yourself: a credit alone does not grant permission.
+- Missing or syntactically invalid manual URLs show a localized warning with
+  a red X in the QR area; no dummy QR code is generated.
 - Credits appear on the corresponding card even when the notice is disabled.
 
 ## Notice sheets
 
-`show-notice` at the top of each inventory entry point and each equipment
-checklist entry point controls a localized project, usage and attribution
-notice. It defaults to `true`: the notice is followed by a completely blank
-reverse, preserving duplex alignment. Set it to `false` to omit both pages.
+`show-notice` in each inventory entry point (or `--input notice=false`) and
+the setting in each equipment checklist entry point control a localized
+project, usage and attribution notice. They default to `true`: the notice is
+followed by a completely blank reverse, preserving duplex alignment. Set the
+checklist setting to `false` or pass `--input notice=false` for inventory to
+omit both pages.
+The inventory overview's page labels begin at 1 on its first content page and
+exclude the two notice pages.
 Set `ai-model-version` only when the model/version is known; otherwise the
 notice says it was not supplied. The project has different licenses for
 documentation/media and software; consult the repository `LICENSE` and each
 third-party asset's terms.
+
+The shared design tokens are in `tools/prints/support/design_tokens.typ`.
+Recent shared-design, placeholder and documentation changes were made with an
+AI assistant using Copilot SDK in VS Code; the model/version was not supplied.
+Earlier checklist design assistance used Mammouth.AI and Gemini 3.5 Flash.
 
 The inventory and checklist `support/` directories each contain a copy of
 `print_notice.typ`, so they can be compiled directly without a special Typst
@@ -119,13 +152,14 @@ root. Keep the two copies synchronized when updating the notice.
 
 Install Typst (the automated workflow uses version 0.14.2). The first build
 may need internet access to obtain the Typst packages used by the documents.
-In PowerShell, from the repository root:
+The shared design module is at the `tools/prints/` root, so compile with that
+directory as the project root. In PowerShell, from the repository root:
 
 ```powershell
 Set-Location tools\prints\inventory
 typst --version
-typst compile inventory_overview.typ inventory_overview.pdf
-typst compile inventory_cards.typ inventory_cards.pdf
+typst compile --root .. inventory_overview.typ inventory_overview.pdf
+typst compile --root .. inventory_cards.typ inventory_cards.pdf
 ```
 
 The commands above use `cameras_inventory.yaml`, the example template. To
@@ -133,8 +167,8 @@ use the actual inventory instead, keep `cameras_inventory_20261110.yaml` in
 this directory and run:
 
 ```powershell
-typst compile --input inventory=cameras_inventory_20261110.yaml inventory_overview.typ inventory_overview.pdf
-typst compile --input inventory=cameras_inventory_20261110.yaml inventory_cards.typ inventory_cards.pdf
+typst compile --root .. --input inventory=cameras_inventory_20261110.yaml inventory_overview.typ inventory_overview.pdf
+typst compile --root .. --input inventory=cameras_inventory_20261110.yaml inventory_cards.typ inventory_cards.pdf
 ```
 
 These commands overwrite the named PDFs with the selected data. Check their
@@ -143,7 +177,8 @@ Git-ignored. Input filenames are relative to the inventory directory and must
 be accessible within the Typst project root. Do not upload personal inventory
 data or private PDFs to a public repository.
 
-Review the resulting PDF in both locales after changing translations or layout.
+Review the resulting PDF in both locales after changing translations or layout;
+use `--input locale=de` for a German build.
 The overview uses the `tiaoma` Typst package for its feedback QR code. Its
 perception chart is conceptual, spans actual focal lengths from 0 to 200 mm,
 and deliberately omits longer lenses. Sensor-type labels are nominal; the
@@ -158,8 +193,10 @@ fictional template, not the ignored local dated inventory.
 - **Examples instead of real equipment:** pass the dated filename with
   `--input inventory=...` as shown above and rebuild both PDFs.
 - **File not found:** check that the YAML or credited local image exists at
-  the documented location. Typst resolves inventory assets within the
-  inventory directory; remote images are not fetched.
+  the documented location. Use `--root ..` from this directory so Typst can
+  also load the shared design module under `tools/prints/support/`; assets
+  remain referenced relative to their source document. Remote images are not
+  fetched.
 - **Image or icon credit required:** supply the required attribution and
   permission for the local asset, or leave it out. A remote asset remains a
   placeholder even if credited.

@@ -39,6 +39,13 @@ localization, layout, and inventory sections maintainable and reusable.
   relative to the inventory directory, loads the YAML once, and supplies
   localization, visible items and the shared palette. Both use the example
   YAML by default. Keep the dated ignored input local.
+- `tools/prints/support/design_tokens.typ` is the shared source for print
+  colors and font fallbacks. Inventory, checklist, notice and rights-card
+  modules import it. Static SVGs mirror its palette in their own source.
+- `support/inventory_cards_copy.yaml` contains the cards' localized
+  missing-asset labels. Gear records and overview translations remain in the
+  selected inventory YAML to preserve schema version 1 and the existing
+  `--input inventory=...` contract.
 - Cards use either a duplex sheet grid or one card per A4 page. Grid backs
   reverse each padded row; the single-card layout centers matching sides.
   The optional two-page notice leaves a blank reverse and keeps fronts on odd
@@ -50,19 +57,32 @@ localization, layout, and inventory sections maintainable and reusable.
   and preserve the checklist's blank, white notice reverse.
 - `.github/workflows/main.yml` runs for changes under `tools/prints/` or to
   itself, on pushes and pull requests, and can be started manually. It uses
-  Typst 0.14.2, builds standalone documents, and uploads `print-pdfs` rather
-  than committing PDFs. It checks imported dependencies through compilation;
-  unused support files and templates are not compiled independently.
+  Typst 0.14.2, sets the Typst project root to `tools/prints` for shared imports,
+  builds standalone documents, and uploads `print-pdfs` rather than committing
+  PDFs. It checks imported dependencies through compilation; unused support
+  files and templates are not compiled independently.
 
 ## Scope decisions still needing care
 
 - Battery-capacity filtering is deferred; do not introduce a threshold or
   change how generic gear is counted without confirming the desired rule.
-- The current `support/inventory_common.typ` sets `print-locale` to `"en"`; preserve
-  the user's selection when implementing layout changes.
+- `support/inventory_common.typ` defaults `print-locale` to `"en"` and accepts
+  `--input locale=de`; preserve the selected locale when implementing layout
+  changes.
 - Missing availability currently defaults to `true`. A prior report said all
   40 records had explicit values; preserve that invariant or make any new
   fallback/validation behavior explicit.
+- `only-cards-with-image-or-manual` defaults to `false`. When enabled, it
+  retains an item only if it has a valid-format manual URL or a credited local
+  image. Remote images and icons alone do not qualify; URL reachability and
+  local-file existence are not checked by the filter. Override it with the
+  same-named `--input` flag.
+- Missing, remote or uncredited image/icon assets use crossed generic SVG
+  placeholders. The three brand-style icon variations are original fictional
+  camera, optics and field-gear marks, not real logos. Missing/invalid manual
+  URLs show a warning and crossed mark without emitting a QR code.
+- The overview's page count omits its optional two-page notice sheet. Check
+  both notice-on and notice-off output after Typst compilation.
 
 ## Sources
 

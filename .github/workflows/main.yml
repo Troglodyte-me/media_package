@@ -42,7 +42,7 @@ jobs:
             output="build/${source%.typ}.pdf"
             mkdir -p "$(dirname "$output")"
             echo "Compiling $source -> $output"
-            typst compile "$source" "$output"
+            typst compile --root tools/prints "$source" "$output"
           done
 
       - name: Upload printable PDFs

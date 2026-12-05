@@ -187,3 +187,28 @@ maintainers and non-technical users. The print guide now explains how to
 download and test-print PDFs; the inventory guide covers local data, builds
 and common problems; the mission and progress notes preserve the architecture,
 decisions, validation and outstanding checks.
+
+## Shared design, YAML and placeholders: 2026-12-05
+
+The user asked for feedback on the newest change-comments in `tools/prints/`,
+especially design centralization, YAML organization, generic SVG fallbacks and
+AI attribution. Before editing, feedback identified three risks: replacing
+the checklist's distinct fire-service palette without permission, breaking
+the single-file inventory input contract during a broad YAML split, and
+silently excluding valid inventory items that lack images/manuals.
+
+The user chose:
+
+- Apply one shared design system to all print documents and move the checklist
+  to the existing inventory navy/orange palette.
+- Keep each inventory input YAML intact; move static card UI copy to its own
+  YAML file rather than introducing a general YAML merge layer.
+- Keep all cards by default; make the image/manual filter a documented,
+  optional setting.
+- Create six neutral gear illustrations and three distinct fictional,
+  photography/field-equipment-themed brand-style icons. Do not copy real marks.
+
+Implementation and verification status is in `progress.md`. AI assistance for
+this wave: AI assistant using Copilot SDK in VS Code; model/version not
+supplied. Existing checklist design attribution to Mammouth.AI and Gemini 3.5
+Flash remains documented separately.

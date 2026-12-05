@@ -23,6 +23,32 @@ workflow again from the Actions page or build locally.
 Inventory PDFs from the workflow use fictional example data. For your own
 inventory and local builds, see the [inventory guide](inventory/README.md).
 
+## Shared design and localization
+
+Printable Typst documents use the shared tokens in
+[`support/design_tokens.typ`](support/design_tokens.typ) for the navy/orange
+palette, neutral colors, and Windows/Linux font fallbacks. Static SVG artwork
+for the new card placeholders uses the corresponding palette values directly,
+since SVGs cannot import Typst tokens. Existing diagrams retain their own
+artwork colors. Keep safety/error red reserved for warnings and missing-content
+marks.
+Local builds started inside a document folder must set the Typst project root
+to `tools/prints` (`--root ..` for inventory/checklist folders) so imports of
+the shared module are allowed; the GitHub workflow sets the same root with
+`--root tools/prints`.
+
+The inventory card's small UI vocabulary is in
+[`inventory/support/inventory_cards_copy.yaml`](inventory/support/inventory_cards_copy.yaml).
+The selected inventory YAML remains the source for gear records and the
+overview's shared translations; this preserves the existing
+`--input inventory=...` interface. A larger inventory/terminology split is
+deferred until there is a tested merge/loading design.
+
+AI assistance for the shared design, card copy and placeholder artwork:
+AI assistant using Copilot SDK in VS Code; model/version not supplied. Earlier
+checklist design assistance by Mammouth.AI and Gemini 3.5 Flash is retained in
+the checklist source preambles.
+
 ## Before printing
 
 - Check that the PDF is the right language and contains your equipment. The
@@ -32,6 +58,7 @@ inventory and local builds, see the [inventory guide](inventory/README.md).
   fit-to-page or scaling. Other printouts may have different page sizes.
 - The optional first sheet is a notice with a deliberately blank reverse.
   Leave it in place so the card fronts remain on odd pages.
+- For inventory documents, `--input notice=false` omits both notice pages.
 - First print one front/back sheet: pages 3–4 if the notice is present, or
   pages 1–2 if it is not. Check that the IDs on each card's two sides match,
   that nothing is cut off, and that QR codes scan before printing the rest.
@@ -39,6 +66,10 @@ inventory and local builds, see the [inventory guide](inventory/README.md).
   the two sides do not match.
 - A missing picture or manual is shown as a placeholder. It does not mean
   the equipment or a working manual link has been supplied.
+- Missing, remote or uncredited card images/icons use original generic SVG
+  placeholders without an overlaid cross. The generic brand-style icons are
+  fictional “Example” artwork, not company logos. Missing/invalid manual URLs
+  produce a warning and crossed mark in the QR area, never a generated QR code.
 
 ## Editing and automated builds
 

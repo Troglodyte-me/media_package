@@ -6,6 +6,43 @@ Status: `[x]` done, `[~]` partially done or awaiting verification, `[ ]` open.
 Change requests and decisions are tracked here and in `conversation.md`, not
 in source-code progress comments.
 
+## Shared design, localization and fallbacks: 2026-12-05
+
+- [x] Centralize print colors and font fallbacks in
+  `tools/prints/support/design_tokens.typ`; apply the navy/orange system to
+  inventory documents, checklists, notice sheets and the rights card.
+- [x] Preserve inventory YAML/schema version 1 and the existing
+  `--input inventory=...` contract. Move the card-specific English/German
+  warning vocabulary into `support/inventory_cards_copy.yaml`; leave
+  inventory and overview translations in their selected source YAML.
+- [x] Add six original equipment SVGs (fixed-lens camera, camera body, lens,
+  filter, accessory and other) and three fictional camera/optics/field-gear
+  icon variants. Fallback illustrations do not reproduce external assets or
+  real brand marks and have no cross overlay.
+- [x] Add localized warnings for missing, remote or uncredited images/icons.
+  Missing/invalid manual URLs display a warning and red cross in the QR area
+  but never a generated QR code.
+- [x] Add an opt-in card filter: default output remains unchanged; when
+  enabled, only a valid-format manual URL or a credited local image qualifies.
+- [x] Rework the overview page display so its optional notice and blank
+  reverse do not count as content pages; add focused settings guidance and
+  update print READMEs and mission/conversation handoffs.
+- [x] With Typst 0.14.2, compile all five workflow-discovered documents using
+  `--root tools/prints`, plus the checklist template. Compile the inventory
+  in English and German, notice on/off, and the dated local inventory with
+  its card filter enabled. The template's empty filtered selection and invalid
+  boolean inputs fail explicitly. Confirmed overview page labels run 1/4 to
+  4/4 even though the notice adds two physical PDF pages; rendered card sheets
+  show category-specific illustrations without cross overlays and localized
+  warnings; the cross remains in the QR area for missing/invalid manual URLs.
+- [~] Remote URLs are not fetched or checked for destination correctness;
+  image permissions and QR scanning, physical print alignment, and actual
+  paper/duplex behavior still need user review.
+
+AI assistance for this wave: AI assistant using Copilot SDK in VS Code;
+model/version not supplied. Existing checklist-design attribution to
+Mammouth.AI and Gemini 3.5 Flash was retained.
+
 ## Documentation handoff: 2026-12-02
 
 - [x] Added a non-technical download and first-sheet printing guide, including
