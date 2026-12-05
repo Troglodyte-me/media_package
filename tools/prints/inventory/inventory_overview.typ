@@ -5,6 +5,7 @@
 // Licensing: see the repository LICENSE; third-party assets retain their own rights.
 // Intended for equipment reference: verify details and consult the relevant manual.
 // Data: support/inventory_common.typ loads the template YAML by default.
+// Change: exclude the disclaimer page from the page count.
 #import "@preview/tiaoma:0.3.0": qrcode
 #import "support/inventory_common.typ": *
 #import "support/print_notice.typ": print-notice

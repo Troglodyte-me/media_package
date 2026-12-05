@@ -20,6 +20,8 @@
 #let show-notice = true
 #let ai-model-version = none
 
+// Change: 
+// - move "words" variable for localization into YAML translations cameras_inventory.yaml
 #let words = (
   en: (
     no-image: "No image supplied",
@@ -126,6 +128,8 @@
       #asset(item, "image_path", "image_credit", 100%, 100%, words.no-image, words.remote-image, words.image-credit)
     ]
     #v(card-height * 0.025)
+    // Change:
+    // - Image links provided in cameras_inventory_20261110.yaml not included successfully - neither local nor remote images were displayed
     #text(size: calc.max(10pt, card-width * 0.065), weight: "bold", fill: color-primary)[#name(item)]
     #let source = credit(item, "image_path", "image_credit", words.image-source)
     #if source != none [

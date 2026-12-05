@@ -2,6 +2,24 @@ schema_version: 1
 
 # Copy is keyed by locale; gear prose is keyed by stable inventory ID and field.
 # Missing translations fall back to English, then to the source value.
+
+# Change: 
+# - enhance translation: 
+#   -- add German translations for all global copy keys
+#   -- ensure consistency with English copy and terminology
+#   -- maintain the same structure for terms and gear sections
+# - enhance maintainability:
+#   -- keep translation keys consistent and well-structured
+#   -- ensure that new gear types or fields are added in both English and German (and allow for further languages in the future) sections
+#   -- provide clear documentation for translation contributors
+# - split the YAML into separate files
+#   -- the file has become large and complex, making it harder to maintain as a single file
+#   -- separate files into gear inventory, global terminology (if applicable), and separate print-specific terminologies (currently checklist, cards, inventory overview)
+#   -- Apply this change according to the new file structure and maintain consistency across all print files
+#   -- structure the files in a logical and consistent manner to facilitate easy navigation and maintenance --> structure the files sections as seen in the print, then translate accordingly
+# - move all YAML-like code from the TYP files into the appropriate YAML files for better maintainability and consistency (as described above)
+#   -- if necessary rearrange the content to fit the new file structure and maintain logical grouping of related items
+
 translations:
   en:
     global:
