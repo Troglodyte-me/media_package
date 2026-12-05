@@ -1,11 +1,11 @@
-// CAMERA INVENTORY OVERVIEW | media_package | Updated 2026-12-02
+// CAMERA INVENTORY OVERVIEW | media_package | Updated 2026-12-05
 // Project: https://github.com/Troglodyte-me/media_package
 // Project authors: Konrad Keck and contributors.
 // AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied.
 // Licensing: see the repository LICENSE; third-party assets retain their own rights.
 // Intended for equipment reference: verify details and consult the relevant manual.
 // Data: support/inventory_common.typ loads the template YAML by default.
-// Change: exclude the disclaimer page from the page count.
+
 #import "@preview/tiaoma:0.3.0": qrcode
 #import "support/inventory_common.typ": *
 #import "support/print_notice.typ": print-notice
@@ -13,8 +13,17 @@
 #import "support/sections/lenses.typ": render-lenses
 #import "support/sections/accessories.typ": render-accessories
 
-#let show-notice = true
+// User setting: override with --input notice=false to omit the notice and blank reverse.
+#let notice-input = sys.inputs.at("notice", default: "true")
+#assert(notice-input in ("true", "false"), message: "Input notice must be true or false.")
+#let show-notice = notice-input == "true"
 #let ai-model-version = none
+#let content-page-display() = {
+  let notice-pages = if show-notice { 2 } else { 0 }
+  let current = counter(page).get().first() - notice-pages
+  let total = counter(page).final().first() - notice-pages
+  str(current) + " / " + str(total)
+}
 
 #set page(paper: "a4", flipped: false, margin: (x: 10mm, y: 18mm), header: context {
   if not show-notice or counter(page).get().first() > 2 {
@@ -27,7 +36,7 @@
       columns: (1fr, auto),
       gutter: 5pt,
       text(font: font-ui, size: 6.2pt, fill: color-text-muted)[#link(project-url)[#project-url.replace("https://", "")]],
-      text(font: font-ui, size: 6.2pt, fill: color-text-muted)[#counter(page).display("1 / 1", both: true)],
+      text(font: font-ui, size: 6.2pt, fill: color-text-muted)[#content-page-display()],
     )
   ]
 })

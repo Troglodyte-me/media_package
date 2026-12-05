@@ -1,4 +1,7 @@
 // Support module: keep in sync with checklist_equipment/support/print_notice.typ.
+// Shared palette migration: AI assistant using Copilot SDK in VS Code; model/version not supplied.
+#import "../../support/design_tokens.typ": *
+
 #let notice-text = (
   en: (
     title: "Project and usage notice",
@@ -41,31 +44,28 @@
 #let print-notice(locale, project-url, ai-model-version: none) = {
   let words = notice-text.at(locale)
   let version = if ai-model-version == none { words.unknown } else { ai-model-version }
-  let navy = rgb("1a365d")
-  let accent = rgb("e97132")
-  let muted = rgb("637580")
   let panel(title, body) = block(
     width: 100%,
     inset: (x: 12pt, y: 11pt),
-    fill: rgb("f2f6f7"),
-    stroke: 0.4pt + rgb("d9e2e5"),
+    fill: color-background-alt,
+    stroke: 0.4pt + color-border,
     [
-      #text(size: 9pt, weight: "bold", fill: navy)[#title]
+      #text(size: 9pt, weight: "bold", fill: color-primary)[#title]
       #v(6pt)
-      #text(size: 9pt, fill: rgb("1c2933"))[#body]
+      #text(size: 9pt, fill: color-text)[#body]
     ],
   )
-  set text(font: "Arial", size: 9pt)
+  set text(font: font-ui, size: 9pt)
   set par(leading: 0.55em, spacing: 7pt)
   [
-    #block(width: 100%, inset: (x: 17pt, y: 15pt), fill: navy)[
-      #text(size: 8pt, weight: "bold", fill: rgb("cbd8e1"))[#words.eyebrow]
+    #block(width: 100%, inset: (x: 17pt, y: 15pt), fill: color-primary)[
+      #text(size: 8pt, weight: "bold", fill: color-white-soft)[#words.eyebrow]
       #v(7pt)
       #text(size: 19pt, weight: "bold", fill: white)[#words.title]
       #v(5pt)
-      #text(size: 9pt, fill: rgb("cbd8e1"))[#words.subtitle]
+      #text(size: 9pt, fill: color-white-soft)[#words.subtitle]
       #v(10pt)
-      #block(width: 35pt, height: 2pt, fill: accent)
+      #block(width: 35pt, height: 2pt, fill: color-accent)
     ]
     #v(16pt)
     #grid(
@@ -88,7 +88,7 @@
         #parbreak()
         #words.earlier-ai
         #parbreak()
-        #text(fill: muted)[#words.version #version]
+        #text(fill: color-text-muted)[#words.version #version]
       ]),
     )
   ]

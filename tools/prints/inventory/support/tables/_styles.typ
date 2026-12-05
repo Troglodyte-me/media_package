@@ -1,10 +1,12 @@
 // Support module for the legacy table helpers.
+#import "../../../support/design_tokens.typ": *
+
 #let inventory_table_theme = (
-  header_fill: rgb("#2b6cb0"),
+  header_fill: color-primary,
   header_text_fill: white,
-  row_even_fill: rgb("#f1f5f9"),
-  row_odd_fill: white,
-  body_stroke: 0.4pt + rgb("#cbd5e1"),
+  row_even_fill: color-background-alt,
+  row_odd_fill: color-background,
+  body_stroke: 0.4pt + color-border,
 )
 
 #let inventory_table_font_sizes = (

@@ -1,4 +1,4 @@
-// EQUIPMENT CHECKLIST TEMPLATE | media_package | Updated 2026-12-02
+// EQUIPMENT CHECKLIST TEMPLATE | media_package | Updated 2026-12-05
 // Project: https://github.com/Troglodyte-me/media_package
 // Project authors: Konrad Keck and contributors.
 // AI-assisted checklist design: Mammouth.AI and Gemini 3.5 Flash.
@@ -10,6 +10,7 @@
 
 #import "checklist_equipment_design.typ": *
 
+// User settings: replace the example title, subtitle, locale, and checklist content.
 #let title = "Equipment Checklist Template"
 #let title_header = upper(title) + " | RENTAL"
 #let sub_title = "Barebone template for creating your own checklist printout"
@@ -22,8 +23,8 @@
 // ---- DOCUMENT CONTENT ----
 
 #align(center)[
-  #text(size: 20pt, weight: "bold", fill: brand-dark)[#title] \
-  #text(size: 10pt, fill: muted-gray)[#sub_title]
+  #text(size: 20pt, weight: "bold", fill: color-text)[#title] \
+  #text(size: 10pt, fill: color-text-muted)[#sub_title]
 ]
 
 #v(10pt)

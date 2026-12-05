@@ -1,4 +1,4 @@
-// CAMERA INVENTORY CARDS | media_package | Updated 2026-12-02
+// CAMERA INVENTORY CARDS | media_package | Updated 2026-12-05
 // Project: https://github.com/Troglodyte-me/media_package
 // Project authors: Konrad Keck and contributors.
 // AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied.
@@ -7,47 +7,27 @@
 // Intended for equipment reference: verify details and consult the relevant manual.
 // Data: support/inventory_common.typ loads the template YAML by default. To use the local
 // inventory, compile with --input inventory=cameras_inventory_20261110.yaml.
-// Edit the print settings below to suit the printer.
+// User settings: card size, page margins, layout, notice, and optional resource filter are below.
 #import "@preview/tiaoma:0.3.0": qrcode
 #import "support/inventory_common.typ": *
 #import "support/print_notice.typ": print-notice
 
+// Adjust these settings for the intended printer and paper stock.
 #let card-width = 63.5mm
 #let card-height = 88.9mm
 #let page-margin-x = 8mm
 #let page-margin-y = 15mm
 #let card-layout = "sheet" // "sheet": duplex grid; "single": one card per A4 page
-#let show-notice = true
+#let notice-input = sys.inputs.at("notice", default: "true")
+#assert(notice-input in ("true", "false"), message: "Input notice must be true or false.")
+#let show-notice = notice-input == "true"
 #let ai-model-version = none
 
-// Change: 
-// - move "words" variable for localization into YAML translations cameras_inventory.yaml
-#let words = (
-  en: (
-    no-image: "No image supplied",
-    remote-image: "Remote image not embedded",
-    image-credit: "Image credit required",
-    icon-credit: "Icon credit required",
-    remote-icon: "Remote icon not embedded",
-    manual: "Manual",
-    no-manual: "No manual URL supplied",
-    invalid-manual: "Manual URL must be an HTTP(S) link",
-    image-source: "Image",
-    icon-source: "Icon",
-  ),
-  de: (
-    no-image: "Kein Bild angegeben",
-    remote-image: "Externes Bild nicht eingebettet",
-    image-credit: "Bildnachweis erforderlich",
-    icon-credit: "Icon-Nachweis erforderlich",
-    remote-icon: "Externes Icon nicht eingebettet",
-    manual: "Anleitung",
-    no-manual: "Keine Anleitungs-URL angegeben",
-    invalid-manual: "Anleitungs-URL muss ein HTTP(S)-Link sein",
-    image-source: "Bild",
-    icon-source: "Icon",
-  ),
-).at(print-locale)
+#let words = yaml("support/inventory_cards_copy.yaml").at(print-locale)
+// Enable only to keep cards with a valid manual URL or a credited local image.
+#let filter-input = sys.inputs.at("only-cards-with-image-or-manual", default: "false")
+#assert(filter-input in ("true", "false"), message: "Input only-cards-with-image-or-manual must be true or false.")
+#let only-cards-with-image-or-manual = filter-input == "true"
 
 // Calculate the sheet grid from the printable area, rather than assuming 3x3.
 #assert(card-width >= 50mm and card-height >= 75mm, message: "Cards must be at least 50 x 75 mm for readable content.")
@@ -57,8 +37,6 @@
 #let rows = calc.floor((297mm - 2 * page-margin-y) / card-height)
 #assert(cols >= 1 and rows >= 1, message: "The card and margins must fit on an A4 sheet.")
 #let cards-per-sheet = cols * rows
-#assert(visible-gear.len() > 0, message: "There are no visible inventory items to print.")
-
 #set page(paper: "a4", margin: (x: page-margin-x, y: page-margin-y))
 #set text(font: font-ui, fill: color-text)
 #set par(leading: 0.9em, spacing: 0pt)
@@ -77,6 +55,21 @@
 }
 #let remote(path) = path.starts-with("http://") or path.starts-with("https://")
 #let valid-url(url) = url.match(regex("^https?://[^\\s/?#]+([/?#][^\\s]*)?$")) != none
+#let has-card-image(item) = {
+  let path = optional-string(item, "image_path")
+  let credit = optional-string(item, "image_credit")
+  path != none and not remote(path) and credit != none
+}
+#let has-card-manual(item) = {
+  let url = manual-url(item)
+  url != none and valid-url(url)
+}
+#let card-gear = if only-cards-with-image-or-manual {
+  visible-gear.filter(item => has-card-image(item) or has-card-manual(item))
+} else {
+  visible-gear
+}
+#assert(card-gear.len() > 0, message: "There are no visible inventory items to print with the current card filter.")
 #let name(item) = {
   let parts = (display-field(item, "brand"), display-field(item, "model"))
     .filter(value => value != none and str(value).trim() != "")
@@ -84,18 +77,45 @@
   if parts.len() == 0 { copy-empty-value } else { parts.join(" ") }
 }
 
+#let gear-placeholder(item) = {
+  let category = field(item, "category")
+  let filename = if category == "camera" { "gear-camera.svg" }
+  else if category in ("camera-body", "body") { "gear-body.svg" }
+  else if category == "lens" { "gear-lens.svg" }
+  else if category == "filter" { "gear-filter.svg" }
+  else if category in ("thread-adapter", "iris", "hood") { "gear-accessory.svg" }
+  else if category in ("mount-adapter", "microphone") { "gear-other.svg" }
+  else { "gear-other.svg" }
+  "images/placeholders/" + filename
+}
+#let brand-placeholder(item) = {
+  let category = field(item, "category")
+  let filename = if category in ("camera", "camera-body", "body") { "brand-camera.svg" }
+  else if category in ("lens", "filter") { "brand-optics.svg" }
+  else { "brand-field.svg" }
+  "images/placeholders/" + filename
+}
+
 // Local assets are reproduced only when their attribution is supplied.
-#let asset(item, path-key, credit-key, width, height, missing-label, remote-label, credit-label) = {
+#let asset(item, path-key, credit-key, width, height, placeholder, missing-label: none, remote-label: none, credit-label: none) = {
   let path = optional-string(item, path-key)
   let credit = optional-string(item, credit-key)
-  if path == none {
-    if missing-label != none { align(center + horizon, text(fill: color-text-muted, size: calc.max(7pt, card-width * 0.035))[#missing-label]) }
-  } else if remote(path) {
-    align(center + horizon, text(fill: color-text-muted, size: calc.max(7pt, card-width * 0.035))[#remote-label])
-  } else if credit == none {
-    align(center + horizon, text(fill: color-text-muted, size: calc.max(7pt, card-width * 0.035))[#credit-label])
-  } else {
+  let usable = path != none and not remote(path) and credit != none
+  let warning = if path == none { missing-label }
+    else if remote(path) { remote-label }
+    else if credit == none { credit-label }
+    else { none }
+  if usable {
     image(path, width: width, height: height, fit: "contain")
+  } else {
+    block(width: width, height: height, clip: true)[
+      #image(placeholder, width: 100%, height: 82%, fit: "contain")
+      #if warning != none [
+        #place(bottom + center, box(fill: white, inset: 1pt)[
+          #text(fill: color-text-muted, size: calc.max(6pt, card-width * 0.03))[#warning]
+        ])
+      ]
+    ]
   }
 }
 #let credit(item, path-key, credit-key, label) = {
@@ -125,11 +145,15 @@
     #block(width: card-width * 0.22, height: 1.3pt, fill: color-accent)
     #v(card-height * 0.025)
     #block(width: 100%, height: card-height * 0.57, fill: white)[
-      #asset(item, "image_path", "image_credit", 100%, 100%, words.no-image, words.remote-image, words.image-credit)
+      #asset(
+        item, "image_path", "image_credit", 100%, 100%,
+        gear-placeholder(item),
+        missing-label: words.no-image,
+        remote-label: words.remote-image,
+        credit-label: words.image-credit,
+      )
     ]
     #v(card-height * 0.025)
-    // Change:
-    // - Image links provided in cameras_inventory_20261110.yaml not included successfully - neither local nor remote images were displayed
     #text(size: calc.max(10pt, card-width * 0.065), weight: "bold", fill: color-primary)[#name(item)]
     #let source = credit(item, "image_path", "image_credit", words.image-source)
     #if source != none [
@@ -177,11 +201,9 @@
   let icon-credit = optional-string(item, "icon_credit")
   fitted-card(item, "back", [
     #text(size: calc.max(6pt, card-width * 0.038), fill: color-text-muted)[#field(item, "id")]
-    #if icon-path != none and not remote(icon-path) and icon-credit != none {
-      place(top + right, box(width: card-width * 0.18, height: card-width * 0.12)[
-        #asset(item, "icon_path", "icon_credit", 100%, 100%, none, words.remote-icon, words.icon-credit)
-      ])
-    }
+    #place(top + right, box(width: card-width * 0.18, height: card-width * 0.12)[
+      #asset(item, "icon_path", "icon_credit", 100%, 100%, brand-placeholder(item))
+    ])
     #v(card-height * 0.02)
     #align(center)[#text(size: calc.max(8.5pt, card-width * 0.055), weight: "bold", fill: color-primary)[#words.manual]]
     #v(card-height * 0.01)
@@ -189,10 +211,12 @@
     #v(card-height * 0.02)
     #align(center)[
       #box(width: qr-size + 2 * qr-quiet, height: qr-size + 2 * qr-quiet, inset: qr-quiet, fill: white)[
-        #if url == none {
-          align(center + horizon, text(size: calc.max(7pt, card-width * 0.04), fill: color-text-muted)[#words.no-manual])
-        } else if not valid-url(url) {
-          align(center + horizon, text(size: calc.max(7pt, card-width * 0.04), fill: color-text-muted)[#words.invalid-manual])
+        #if url == none or not valid-url(url) {
+          let warning = if url == none { words.no-manual } else { words.invalid-manual }
+          place(center, image("images/placeholders/missing-cross.svg", width: 68%, height: 68%, fit: "contain"))
+          place(bottom + center, box(fill: white, inset: 1pt,
+            text(size: calc.max(7pt, card-width * 0.04), fill: color-text-muted, warning),
+          ))
         } else {
           link(url, qrcode(url, width: qr-size))
         }
@@ -201,7 +225,7 @@
     #v(card-height * 0.025)
     #text(size: calc.max(6pt, card-width * 0.034))[#details(item)]
     #let icon-note = {
-      if icon-path == none { none }
+      if icon-path == none { words.no-icon }
       else if remote(icon-path) { words.remote-icon }
       else if icon-credit == none { words.icon-credit }
       else { credit(item, "icon_path", "icon_credit", words.icon-source) }
@@ -223,18 +247,18 @@
 
 // Both layouts use portrait A4 and long-edge duplex printing.
 #if card-layout == "single" {
-  for (index, item) in visible-gear.enumerate() [
+  for (index, item) in card-gear.enumerate() [
     #align(center + horizon, front(item))
     #pagebreak()
     #align(center + horizon, back(item))
-    #if index + 1 < visible-gear.len() { pagebreak() }
+    #if index + 1 < card-gear.len() { pagebreak() }
   ]
 } else {
   // Mirror each row of backs, including empty positions on the last sheet.
-  let sheets = calc.ceil(visible-gear.len() / cards-per-sheet)
+  let sheets = calc.ceil(card-gear.len() / cards-per-sheet)
   for sheet in range(sheets) [
     #let first = sheet * cards-per-sheet
-    #let chunk = visible-gear.slice(first, calc.min(first + cards-per-sheet, visible-gear.len()))
+    #let chunk = card-gear.slice(first, calc.min(first + cards-per-sheet, card-gear.len()))
     #let padded = chunk + (none,) * (cards-per-sheet - chunk.len())
     #align(center + horizon, grid(columns: (card-width,) * cols, rows: (card-height,) * rows, gutter: 0mm, ..padded.map(front)))
     #pagebreak()

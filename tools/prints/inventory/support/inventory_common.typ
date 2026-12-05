@@ -1,63 +1,18 @@
 // Support module: shared inventory data, localization, styling, and table helpers.
-#let print-locale = "en"
+// Design centralization: AI assistant using Copilot SDK in VS Code; model/version not supplied.
+// User settings: select locale (or use --input locale=de), availability, and table-heading visibility here.
+#import "../../support/design_tokens.typ": *
+
+#let print-locale = sys.inputs.at("locale", default: "en")
 #let include-unavailable = false
 #let show-table-headings = true
 #let project-url = "https://github.com/Troglodyte-me/media_package"
-
-// Change:
-// - make this file the design hub for the inventory overview, cards and checklist (and potentially more later) design decisions.
-// - centralize color, font, and localization settings for consistent design across inventory prints
-//   -- keep as much of the current design decisions and structure intact as possible while centralizing and standardizing them
-//   -- ensure that any new design decisions are documented and easily accessible for future updates
-//   -- provide clear documentation for contributors and maintainers
-// - provide a single source of truth for inventory-related design decisions
-//   -- if necessary, rearrange the file structure to maintain logical grouping of design decisions
-// --> Color scheme
-//   -- re-evaluate the color scheme across all prints for consistency
-//   -- ensure color contrast and readability across different print mediums
-//   -- choose a cohesive color palette that aligns with the overall design language of the inventory prints, keep the following thoughts in mind:
-//      --- primary color for main elements and headings
-//      --- a text color for primary content
-//      --- secondary color for accents and highlights
-//      --- tertiary color for additional accents and subtle highlights
-//      --- background and alternate background colors for contrast
-//      --- border and text colors for readability
-//   -- the color scheme should be friendly to color-blind users and maintain sufficient contrast for readability
-//      --- the project aims at photography-related topics, so the color scheme should complement photographic content and not distract from it
-//      --- the aimed audience for the inventory prints should find the color scheme visually appealing and easy to read; they are also fire fighters so fire-red and smoke black, anthracite, dark/Navi blue and other high-contrast colors should be considered. 
-//      --- From personal experience is the Tableau color palette (blues, oranges, greys) a good reference for high-contrast and visually appealing color combinations - but it should be avoided to use it in a copyrighted or trademark infringing manner.
-// --> Font scheme
-//   -- define primary and secondary fonts for body and UI elements
-//   -- ensure font readability and consistency across prints
-//   -- consider font sizes, weights, and styles for hierarchy and emphasis
-//   -- choose fonts that complement the overall design and are legible in various print sizes and throughout different print mediums
-//   -- ensure font choices are consistent with the overall visual identity of the inventory prints
-//   -- consider fonts that are widely available and compatible with different print mediums (as I develop on Win11 on ARM, but through github-Actions the prints might be automatically render in Linux)
-//   -- ensure fallback fonts are specified in case the primary fonts are not available on the rendering system
-// - define fall-backs for missing elements: 
-//   -- set placeholders or default images for missing pictures or icon.
-//   -- generate generic images for each gear type (camera, body, lens, filter, accessory and other) as individual SVG file(s). Write the SVG files as code. Utilise a style like ./tools\prints\inventory\images\camera_gear_assembly.svg for consistency. Add these images to the appropriate directory for use. When used as fallback (no image available), these generic images should be displayed with a red cross overlay.
-//   -- do the same with the icons, generating generic SVG files for at least three example companies/brands/products and displaying them with a red cross overlay when used as fallback.
-//   -- for missing URLs, instead of a fallback graphic, display an appropriate warning (like "URL not available") and when a QR code is expected, do not display a code, but the red cross overlay should be shown together with a warning message.
-//   -- the red cross overlay should be used consistently in all relevant cases. It should be clearly visible and not obstruct important content, ensuring that users can easily identify missing elements without being distracted. Therefore having the red color a bit transparent or semi-opaque can help maintain visibility without overwhelming the underlying content.
-// 
 #let inventory-file = "../" + sys.inputs.at("inventory", default: "cameras_inventory.yaml")
 #let inventory = yaml(inventory-file)
 #assert(inventory.at("schema_version", default: none) == 1, message: "Unsupported camera inventory schema version.")
 #let translations = inventory.at("translations")
 #assert(translations.at(print-locale, default: none) != none, message: "The selected print locale has no translation entry.")
 #let gear = inventory.at("gear")
-
-#let color-primary = rgb("1a365d")
-#let color-secondary = color-primary
-#let color-accent = rgb("e97132")
-#let color-background = white
-#let color-background-alt = rgb("f2f6f7")
-#let color-border = rgb("d9e2e5")
-#let color-text = rgb("1c2933")
-#let color-text-muted = rgb("637580")
-#let font-body = "Libertinus Serif"
-#let font-ui = "Arial"
 
 #let locale-copy = translations.at(print-locale, default: (:)).at("global", default: (:))
 #let english-copy = translations.at("en", default: (:)).at("global", default: (:))
@@ -179,7 +134,7 @@
 #let heading((main, detail)) = [
   #text(font: font-ui, size: 7pt, weight: "bold", fill: color-background)[#main]
   #if detail != none and detail != "" [
-    #linebreak()#text(font: font-ui, size: 6.2pt, fill: rgb("cbd8e1"))[#detail]
+    #linebreak()#text(font: font-ui, size: 6.2pt, fill: color-white-soft)[#detail]
   ]
 ]
 #let section(title, strap, count) = [

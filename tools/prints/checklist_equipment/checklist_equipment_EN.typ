@@ -1,4 +1,4 @@
-// EQUIPMENT CHECKLIST (EN) | media_package | Updated 2026-12-02
+// EQUIPMENT CHECKLIST (EN) | media_package | Updated 2026-12-05
 // Project: https://github.com/Troglodyte-me/media_package
 // Project authors: Konrad Keck and contributors.
 // AI-assisted design: Mammouth.AI and Gemini 3.5 Flash; subsequent assistance:
@@ -7,6 +7,7 @@
 // Equipment rental and return reference: verify details and follow relevant manuals.
 #import "support/checklist_equipment_design.typ": *
 
+// User settings: adjust the document title, subtitle, and notice flag as needed.
 #let title = "Equipment Checklist"
 #let title_header = upper(title) + " | RENTAL"
 #let sub_title = "Quick Start Guide for Gear Rental & Operations"
@@ -19,8 +20,8 @@
 // ---- DOCUMENT CONTENT ----
 
 #align(center)[
-  #text(size: 20pt, weight: "bold", fill: brand-dark)[#title] \
-  #text(size: 10pt, fill: muted-gray)[#sub_title]
+  #text(size: 20pt, weight: "bold", fill: color-text)[#title] \
+  #text(size: 10pt, fill: color-text-muted)[#sub_title]
 ]
 
 #v(10pt)
@@ -58,7 +59,9 @@ This minimizes the risk of damage and makes handling easier during operations.
 Always ensure a safe stance, do not put yourself or your subject in danger, and do not obstruct emergency personnel.
 Wearing adequate protective equipment (e.g. PPE) is mandatory on active scenes.
 
-
+#v(1fr)
+#align(right)[*Turn page → *]
+#pagebreak()
 #section-heading("3. Return (After Operation)")
 
 #check_item("Perform Basic Cleaning", "Detach all components. Gently wipe off dust, dirt, or moisture especially from the camera body and lenses. Never pack gear while damp or dirty.")

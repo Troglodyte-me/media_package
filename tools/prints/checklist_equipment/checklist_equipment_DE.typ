@@ -1,4 +1,4 @@
-// EQUIPMENT CHECKLIST (DE) | media_package | Updated 2026-12-02
+// EQUIPMENT CHECKLIST (DE) | media_package | Updated 2026-12-05
 // Project: https://github.com/Troglodyte-me/media_package
 // Project authors: Konrad Keck and contributors.
 // AI-assisted design: Mammouth.AI and Gemini 3.5 Flash; subsequent assistance:
@@ -8,6 +8,7 @@
 
 #import "support/checklist_equipment_design.typ": *
 
+// User settings: adjust the document title, subtitle, and notice flag as needed.
 #let title = "Ausrüstungs-Checkliste"
 #let title_header = upper(title) + " | GERÄTE-LEIHE"
 #let sub_title = "Schnellstart-Anleitung für die Geräteausleihe & Einsatz"
@@ -20,8 +21,8 @@
 // ---- DOCUMENT CONTENT ----
 
 #align(center)[
-  #text(size: 20pt, weight: "bold", fill: brand-dark)[#title] \
-  #text(size: 10pt, fill: muted-gray)[#sub_title]
+  #text(size: 20pt, weight: "bold", fill: color-text)[#title] \
+  #text(size: 10pt, fill: color-text-muted)[#sub_title]
 ]
 
 #v(10pt)
@@ -59,7 +60,9 @@ Das minimiert das Risiko von Schäden und erleichtert die Handhabung im Einsatz.
 Immer auf sicheren Stand achten, nicht in Gefahr begeben und keine Einsatzkräfte behindern.
 In Einsatzsituationen ist adequate Schutzausrüstung (z.B. PSA) zu tragen.
 
-
+#v(1fr)
+#align(right)[*Nächste Seite → *]
+#pagebreak()
 #section-heading("3. Rückgabe (Nach dem Einsatz)")
 
 #check_item("Grobe Reinigung durchführen", "Alles wieder in Einzelkomponenten zerlegen. Insbesondere Kameragehäuse und Objektive vorsichtig von Staub, Schmutz oder Feuchtigkeit befreien. Niemals feucht oder dreckig wieder einpacken.")
@@ -70,7 +73,7 @@ In Einsatzsituationen ist adequate Schutzausrüstung (z.B. PSA) zu tragen.
 
 #check_item("Akkus laden", "Leere Einwegbatterien entfernen und ordnungsgemäß entsorgen. Wiederaufladbare Akkus aufladen.")
 
-#check_item("Material zurückgeben", "Alle ausgeliehenen Geräte und Zubehörteile zeitnah nach dem Einsatz zurückgeben. ")
+#check_item("Material zurückgeben", "Alle ausgeliehenen Geräte und Zubehörteile zeitnah nach dem Einsatz zurückgeben.")
 
 
 #v(2em)
