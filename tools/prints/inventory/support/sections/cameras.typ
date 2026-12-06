@@ -1,6 +1,9 @@
 // Support module: render the camera section of the inventory overview.
 #import "../inventory_common.typ": *
 
+// Change: 
+// - when rendering the image, show only the top and bottom frame lines, not the sides.
+
 #let render-cameras() = {
   let cameras = {
     visible-gear

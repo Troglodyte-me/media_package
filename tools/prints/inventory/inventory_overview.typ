@@ -25,6 +25,14 @@
   str(current) + " / " + str(total)
 }
 
+// Change: 
+// - enhance usability:
+//   -- independent on the table, make the table entries naming the item (e.g. Brand Model) clickable when opened digitally. The style should not indicate it is a link visually (so it does not appear when printed). The URL should point to the manual_url entry in the YAML file (if available in the current language; if not ignore).
+//   -- currently there is some optical space between the ID and the item name in the table, which could be used to place an icon. 
+//     --> If available use the icon_path entry in the YAML file
+//     --> If available, set it as a square shape and do not cut it
+//     --> align it at the top of the cell; two lines high (so the current layout is not disturbed); align them horizontally centered within the cell so they appear visually balanced like a Döner kebab.
+//     --> If there is no icon_path available, leave the space empty to maintain the layout consistency.
 #set page(paper: "a4", flipped: false, margin: (x: 10mm, y: 18mm), header: context {
   if not show-notice or counter(page).get().first() > 2 {
     align(right)[#text(font: font-ui, size: 7pt, weight: "bold", fill: color-text-muted)[#copy-footer-title]]
