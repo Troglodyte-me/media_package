@@ -1,7 +1,16 @@
 // Support module: shared inventory data, localization, styling, and table helpers.
 // Design centralization: AI assistant using Copilot SDK in VS Code; model/version not supplied.
 // User settings: select locale (or use --input locale=de), availability, and table-heading visibility here.
-#import "../../support/design_tokens.typ": *
+#import "../../support/design_tokens.typ": * // Change: maybe push that somewhere more central for all inventory-related scripts, like a YAML, or here, or a dedicated configuration file for inventory design tokens --> evaluate options before setting anything permanently
+
+// ##############################################
+// ###  Inventory Common                      ###
+// ##############################################
+
+// Change: 
+// - enhance the in-script documentation for better maintainability and readability
+// - explain to non-tech users how the inventory system works
+// - provide a clear structure for handling translations and localized terms, filters and any other (future) inventory attributes
 
 #let print-locale = sys.inputs.at("locale", default: "en")
 #let include-unavailable = false
@@ -13,6 +22,8 @@
 #let translations = inventory.at("translations")
 #assert(translations.at(print-locale, default: none) != none, message: "The selected print locale has no translation entry.")
 #let gear = inventory.at("gear")
+
+// ##############################################
 
 #let locale-copy = translations.at(print-locale, default: (:)).at("global", default: (:))
 #let english-copy = translations.at("en", default: (:)).at("global", default: (:))

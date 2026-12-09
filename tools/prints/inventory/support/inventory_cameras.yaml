@@ -1,0 +1,53 @@
+# These fictional examples are also copyable templates. Give each item a
+# unique uppercase ID and remove or replace the examples for your inventory.
+# Optional fields include serial_id, notes, image_path, image_credit,
+# manual_url, icon_path and icon_credit. Credits are required for local images.
+# Put item translations under translations.<locale>; explicit null suppresses
+# a field, while an omitted translation falls back to English/source data.
+
+# Interchangeable-lens camera body; "body" is also accepted as a category.
+- id: "CAM01"
+  category: "camera-body"
+  availability: true
+  brand: "Example"
+  model: "Body"
+  serial_id: "EXAMPLE01"
+  sensor: "CMOS (MFT)"
+  megapixels: 20
+  mount: "M4/3"
+  battery: "Example battery"
+  storage: "SD"
+  translations:
+    en:
+      camera_type: "Mirrorless"
+      notes: "Example camera body."
+      location: "Case"
+    de:
+      camera_type: "Spiegellos"
+      notes: "Beispiel für ein Kameragehäuse."
+      location: "Koffer"
+
+# Fixed-lens camera; use lens_specs instead of a detachable-lens mount.
+- id: "CAM02"
+  category: "camera"
+  availability: true
+  brand: "Example"
+  model: "Compact"
+  sensor:
+    type: "CMOS"
+    size: '1/2.3"'
+  megapixels: 12
+  lens_specs:
+    focal_length_actual: "5-15mm"
+    focal_length_equivalent_35mm: "28-84mm"
+    aperture_range: "f/3.5-5.6"
+    zoom_optical: "3x"
+  battery: "built-in"
+  storage: "SD"
+  translations:
+    en:
+      camera_type: "Compact"
+      location: "Box"
+    de:
+      camera_type: "Kompakt"
+      location: "Koffer"

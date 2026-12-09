@@ -1,0 +1,271 @@
+# Static text for camera equipment inventory, including labels, descriptions, and terms.
+
+# change: 
+# - I've rebuild the static text from "cameras_inventory.yaml"
+#   -- entries have been restructured into sections, grouped by context, before broken down into languages, and then individual items to be used in the application.
+#   -- the setup is to be considered intermediate and provisional as well as requiring refinement and completion
+#   -- as the application evolves, the static text setup may evolve as the well
+#   -- Added static text for camera equipment inventory, including labels, descriptions, and terms.
+#   -- the static text has been separated from the actual application logic and mechanisms for better maintainability
+#   -- furthermore, the static text is separated from the actual inventory data for better clarity and maintainability.
+# - You should update translations for new static text entries.
+#   -- complete the translation entries for all supported languages and sections.
+#   -- ensure consistency in terminology across all sections and languages.
+#   -- review and update existing static text entries for accuracy and clarity.
+#   -- transfer any relevant static text from the old structure/YAML-files/TYP-script to the new structure, in order to finalize the new design
+#   -- fix any inconsistencies or errors in the static text I may have caused.
+# - maintain a clear structure for all static text entries, grouping them by context and language.
+#   -- this includes checking location of static text here (in YAML) in comparison to its usage in the application.
+#   -- brainstorm and document any new static text requirements as the application evolves.
+#   -- human users should be able to easily understand and navigate the static text entries - especially when comparing to the application interface.
+#   -- ensure that any new static text entries are added in a consistent format and location within the YAML structure.
+#   -- entries should be atomic to ensure clarity and ease of maintenance.
+#   -- keys should be short and descriptive to facilitate easy identification and usage within the application.
+#   -- it should be avoided to translate keys or use dynamic values within keys, unless necessary for specific use cases.
+#   -- ensure that any new terminology clusters are clearly defined and documented for future reference and document any changes to terminology clusters for future reference and consistency.
+#   -- don't use elsewhere values as keys to translate, always use descriptive and consistent keys.
+# - check on meaningful clusters within the terminology used throughout the static text entries.
+#   -- review the terminology as well as technical clusters for consistency and clarity and regroup if necessary, more effectively, more logically or otherwise opportune.
+#   -- if necessary, outsource sections to external files or modules for better maintainability and organization.
+# - apply/update the new files and YAML structure in the application as needed.
+#   -- ensure that the application correctly references the updated static text entries.
+#   -- verify that all static text entries are correctly displayed in the application interface.
+#   -- if necessary, update application as well as YAML to reflect on the interdependencies between static text and application logic.
+# - ensure that all non-english static text entries provide accurate and contextually appropriate translations.
+#   -- also include at an appropriate position within the final display, a "lingua franca" version of the text for broader comprehension (e.g. "Kameragehäuse (aka Body)")
+#   -- ensure that the "lingua franca" version is clearly distinguishable from the native language text and used consistently across all relevant static text entries.
+#   -- review and update the "lingua franca" versions as the native language text evolves to maintain accuracy and relevance.
+# - be short and to the point in all static text entries to safe space and be memorable
+#   -- avoid unnecessary verbosity and focus on conveying essential information clearly.
+#   -- I prefer a bullet point / staccato style of text, with concise and impactful phrasing, avoiding redundancy, filler words and unnecessary elaboration.
+#   -- use abbreviations consistently and provide explanations where necessary, similar to the "lingua franca" approach.
+#   -- ensure that abbreviations are clearly defined and consistently applied across all static text entries.
+# - these rules on "lingua franca"; abbreviations and concise language apply to all text in the application - this includes static text (here), inventory/gear entries and any dynamically generated text within the application.
+
+global:
+  en: 
+    inventory-legend: "SLR: single-lens reflex · MP: megapixels · RAW: minimally processed image data · SD/SDHC/SDXC: Secure Digital card formats."
+    feedback-text: "For more information and feedback, follow the link."
+    symbol-middle-dot: " · "
+    unit-millimeter: "mm"
+    symbol-thread-step: " → "
+    camera-type-label: "type"
+    notes-label: "notes"
+    location-label: "location"
+    id: "ID"
+    brand: "Brand"
+    model: "Model"
+    serial-no: "serial no."
+    sensor: "Sensor"
+    resolution: "Resolution"
+    megapixels: "megapixels"
+    mount: "Mount"
+    built-in-lens: "built-in lens"
+    battery: "Battery"
+    storage: "storage"
+    focal-length: "Focal length"
+    aperture: "aperture"
+    lns-type: "type"
+    focus: "Focus"
+    system: "system"
+    filter-diameter: "Filter (Ø)"
+    hood: "hood"
+    description: "description"
+    threads-diameter: "Threads (Ø)"
+    outer-thread: "outer thread"
+    item: "Item"
+    connector: "connector"
+    actual: "actual"
+    equivalent: "eq."
+    optical-zoom: "optical zoom"
+    item-label: "items"
+    empty-value: "—"
+    terms:
+      location: #change: locations do not require translation and should be used verbatim as stated
+        "Box": "Box"
+        "Case": "Case"
+        "By request": "By request"
+      camera_type: {}
+      lens_type: {}
+      filter_type: {}
+      focus: {}
+      mount_connector: {}
+      battery: {}
+      storage: {}
+      pixel: {}
+    unavailable: "unavailable"
+  de:
+    inventory-legend: "SLR: Spiegelreflexkamera · MP: Megapixel · RAW: weitgehend unbearbeitete Bilddaten · SD/SDHC/SDXC: Secure-Digital-Kartenformate."
+    feedback-text: "Für mehr Informationen und Feedback einfach dem Link folgen."
+    item-label: "Einträge"
+    empty-value: "—"
+    unavailable: "nicht verfügbar"
+    symbol-middle-dot: " · "
+    unit-millimeter: "mm"
+    symbol-thread-step: " → "
+    camera-type-label: "Typ"
+    notes-label: "Hinweise"
+    location-label: "Standort"
+    id: "ID"
+    brand: "Marke"
+    model: "Modell"
+    serial-no: "Seriennr."
+    sensor: "Sensor"
+    resolution: "Auflösung"
+    megapixels: "Megapixel"
+    mount: "Bajonett"
+    built-in-lens: "Festobjektiv"
+    battery: "Akku"
+    storage: "Speicher"
+    focal-length: "Brennweite"
+    aperture: "Blende"
+    lns-type: "Typ"
+    focus: "Fokus"
+    system: "System"
+    filter-diameter: "Filter (Ø)"
+    hood: "Gegenlichtblende"
+    description: "Beschreibung"
+    threads-diameter: "Gewinde (Ø)"
+    outer-thread: "Außengewinde"
+    item: "Gegenstand"
+    connector: "Anschluss"
+    actual: "tatsächlich"
+    equivalent: "äquiv."
+    optical-zoom: "optischer Zoom"
+    terms: #Change: this way of translating terms is to be considered bad style, ideally terms should be translated contextually rather than as a flat list
+      location:
+        "Box": "Box"
+        "Case": "Koffer"
+        "By request": "Auf Anfrage"
+      camera_type:
+        "Ultra-compact": "Ultrakompaktkamera"
+        "Compact": "Kompaktkamera"
+        "Mirrorless": "Spiegellose Systemkamera"
+        "Bridge": "Bridgekamera"
+        "Trail Camera": "Wildkamera"
+      lens_type:
+        "normal": "Normalobjektiv"
+        "wide": "Weitwinkelobjektiv"
+        "telephoto": "Teleobjektiv"
+        "zoom": "Zoomobjektiv"
+        "prime": "Festbrennweite"
+      focus:
+        "auto": "Autofokus"
+        "autofocus": "Autofokus"
+        "manual": "Manuell"
+        "fixed": "Fix"
+      filter_type:
+        "trick": "Effektfilter"
+        "adapter": "Adapter"
+        "Iris": "Irisblende"
+        "Hood": "Gegenlichtblende"
+        "zoom": "Tele-Vorsatzlinse"
+      mount_connector:
+        "analog": "analog"
+        "digital": "digital"
+      battery:
+        "built-in": "integriert"
+      storage:
+        "35mm Film": "35-mm-Film"
+      pixel:
+        "analog film": "Analogfilm"
+
+overview:
+  en:
+    footer-title: "Camera equipment inventory"
+    section-label: "Equipment register /"
+  de:
+    footer-title: "Kameraausrüstungs-Inventar"
+    section-label: "Inventar /"
+
+cameras: 
+  en:
+    camera-title: "Cameras & bodies"
+    camera-description: "Mount or built-in optics, sensor, power, storage and location for quick checks."
+    fixed-camera-title: "Fixed-lens cameras"
+    camera-body-title: "Interchangeable-lens camera bodies"
+    assembly-caption: "Body → mount → lens → optional front-thread accessory"
+  de:
+    camera-title: "Kameras & Gehäuse"
+    camera-description: "Bajonett oder integrierte Optik, Sensor, Stromversorgung, Speicher und Standort für schnelle Prüfungen."
+    fixed-camera-title: "Kameras mit festem Objektiv"
+    camera-body-title: "Kameragehäuse mit Wechselobjektiv"
+    assembly-caption: "Gehäuse → Bajonett → Objektiv → optionales Zubehör am Frontgewinde"
+
+lenses:
+  en:
+    lns-title: "Lenses"
+    lns-description: "Check mount and filter-thread compatibility, then compare focal range and aperture."
+    lns-chart-caption: "actual focal length (mm) by sensor diagonal"
+    lns-chart-formula: "Equivalent focal length = actual focal length × crop factor."
+    chart-legend: "MF: medium format · FF: full frame · APS-C: Advanced Photo System type C · MFT: Micro Four Thirds · eq: full-frame equivalent · ×: crop factor. Sensor types are nominal."
+  de:
+    lns-title: "Objektive"
+    lns-description: "Bajonett- und Filtergewinde-Kompatibilität prüfen, dann Brennweitenbereich und Blende vergleichen."
+    lns-chart-caption: "x: tatsächliche Brennweite (mm); y: Sensordiagonale. Linien: 35/50/70 mm äquiv."
+    lns-chart-formula: "Kleinbildäquivalente Brennweite = tatsächliche Brennweite × Crop-Faktor."
+    chart-legend: "MF: Mittelformat · FF: Vollformat · APS-C: Advanced Photo System Typ C · MFT: Micro Four Thirds · eq: kleinbildäquivalent · ×: Crop-Faktor. Sensortypen sind Nennbezeichnungen."
+
+filters:
+  en:
+    accessories-title: "Filters & accessories"
+    accessories-description: "Thread sizes, locations and short usage notes."
+    filter-group-title: "Filters & thread accessories"
+    filters-title: "Filters"
+    thread-group-title: "Thread adapters, iris & hoods"
+  de:
+    accessories-title: "Filter & Zubehör"
+    accessories-description: "Gewindegrößen, Standorte und kurze Hinweise zur Nutzung."
+    filter-group-title: "Filter & Gewindezubehör"
+    filters-title: "Filter"
+    thread-group-title: "Gewindeadapter, Irisblenden & Gegenlichtblenden"
+
+accessories: 
+  en: {}
+  de: {}
+
+other:
+  en:
+    other-accessories-title: "Other accessories"
+    other-accessories-description: "Equipment details, connections and locations."
+    mount-adapter-title: "Mount adapters"
+    microphone-title: "Audio"
+    hood-included: "hood included"
+    no-hood: "no hood"
+  de:
+    other-accessories-title: "Weiteres Zubehör"
+    other-accessories-description: "Ausrüstungsdetails, Anschlüsse und Standorte."
+    mount-adapter-title: "Bajonettadapter"
+    microphone-title: "Audio"
+    hood-included: "Gegenlichtblende enthalten"
+    no-hood: "keine Gegenlichtblende"
+
+cards:
+  # User-facing card labels. Keep every supported locale in the same key structure.
+  # AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied.
+
+  # Change: These terms appear pretty universal usage and could be included in the global context / static text translations --> to be evaluated for potential relocation
+  en:
+    no-image: "No image supplied"
+    remote-image: "Remote image not embedded"
+    image-credit: "Image credit required"
+    no-icon: "No icon supplied"
+    remote-icon: "Remote icon not embedded"
+    icon-credit: "Icon credit required"
+    manual: "Manual"
+    no-manual: "No manual URL supplied"
+    invalid-manual: "Manual URL must be an HTTP(S) link"
+    image-source: "Image"
+    icon-source: "Icon"
+  de:
+    no-image: "Kein Bild angegeben"
+    remote-image: "Externes Bild nicht eingebettet"
+    image-credit: "Bildnachweis erforderlich"
+    no-icon: "Kein Icon angegeben"
+    remote-icon: "Externes Icon nicht eingebettet"
+    icon-credit: "Icon-Nachweis erforderlich"
+    manual: "Anleitung"
+    no-manual: "Keine Anleitungs-URL angegeben"
+    invalid-manual: "Anleitungs-URL muss ein HTTP(S)-Link sein"
+    image-source: "Bild"
+    icon-source: "Icon"
