@@ -44,14 +44,16 @@
   model: "Wireless microphone"
   specs:
     rx_output: "3.5mm TRS"
+  image_path: ##
   translations:
     en:
       description: "Wireless microphone set"
       location: "Case"
+      manual_url: ##
     de:
       description: "Funkmikrofon-Set"
       location: "Koffer"
-
+      manual_url: ##
 
 # Change:
 # - consider adding an MVP (Minimum Viable Product) item class to quickly identify essential items that fall under a "other" accessory category:
