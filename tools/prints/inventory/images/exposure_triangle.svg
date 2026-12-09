@@ -1,0 +1,130 @@
+<!-- Change: not yet complete! ignore for now -->
+
+<!-- 
+Change: 
+    Overall goal: draw an exposure triangle diagram 
+
+Step 0: style
+    - use a clean and minimalistic style
+    - use consistent line thickness
+    - use a limited color palette for clarity:
+        -> black as primary color
+        -> white for outlines
+        -> use alpha transparency / no background
+        -> avoid any other colors, unless absolutely necessary. In those cases refer to the standard colors specified in the style guide (see "design_tokens.typ")
+    - keep the overall design simple and uncluttered
+        -> refer to camera_gear_assembly.svg as primary reference for a visual and graphic style
+        -> refer to perception_length.svg as secondary reference for a clean and minimalistic style
+    - the szenes should be composed of icon- or emoticon-like elements (smilies, persons, trees, buildings) 
+        -> reinterpreted and stylized to fit the minimalistic and clean visual style of the overall project 
+        -> maintain copyright/trademark compliance by using open source base elements, and then reinterpreting and stylizing them to fit the needs of the project
+        -> try to stick to the theme of the project (photography, camera equipment, fire fighting)
+
+Step 1a: Aperture -> lenses
+    draw 5 times a lens with a different aperture setting / iris in different closure/openness positions
+        - each lens should be saved as a separate SVG file with a descriptive name indicating its aperture setting
+        - each lens should have a different aperture setting, stepped in standard f-stop increments resulting in (roughly) regular differences
+        - each lens should have a 7 blades iris
+        - each lens should be drawn from the front view, in a stylized manner
+        - each lens should look visually distinct in terms of its aperture opening but otherwise the same from the other 6 lenses -> the audience should gain the idea, its the same lens in different setting and be able to easily assume the aperture settings across the different representations
+
+Step 1b: Aperture -> final composition
+    draw 5 times the final composition showing the effect of different aperture settings
+        - the composition should be saved as a separate SVG file with a descriptive name indicating its aperture setting
+        - the composition should include the same lens drawn in Step 1a, with its aperture setting clearly visible
+        - the composition should be drawn from the same viewpoint, in a stylized manner
+        - the composition should look visually distinct in terms of depth of field but otherwise the same from the other compositions -> the audience should gain the idea, its the same scene in different settings and be able to easily assume the aperture settings across the different representations
+        - the composition consist of the same elements, arranged in the same way, with only the aperture affecting the visual outcome
+          - something too close to be in focus, like a fence or grass
+          - something in focus -> like a person (or fire fighter in this case)
+          - something out of focus -> like a background element such as trees or buildings
+
+Step 1c: Aparture put together:
+    - draw a triangle lying flat (like a volume meter), growing from zero on one side to full on the other as a flat axis -> representing the rising aperture setting
+    - on the flat side of the triangle, indicate the high aperture with the respective high f-stop value below and the high aperture composition on top; then move along the axis to set the medium and low aperture settings accordingly, with their respective f-stop values and compositions till the low aperture at the end of the axis.
+    - the triangle should clearly show the progression of aperture settings from high to low along the flat axis, with the corresponding compositions visually represented above each point on the axis
+    - the audience should be able to easily understand the relationship between aperture settings and the resulting compositions, gaining a clear visual representation of how aperture affects the scene
+
+Step 2a: Speed -> shutter speed
+    draw 5 times the shutter speed representation showing the effect of different shutter speed settings
+        - each shutter speed should be saved as a separate SVG file with a descriptive name indicating its shutter speed
+        - each shutter speed should have a different setting, stepped in standard increments resulting in (roughly) regular differences
+        - each shutter speed should be drawn from the same viewpoint, in a stylized manner
+        - each shutter speed should look visually distinct 
+        - each shutter speed representation consist of the same elements, arranged in the same way, with only the shutter speed affecting the visual outcome
+          - a stopwatch or something indicating time
+          - a pointer on the watchface indicating the shutter speed, followed by a line or angle coloration following the time on the stopwatch from the top to the pointer finger
+          - the finger pointing close to the top indicating a fast shutter speed; the finger pointing close to the bottom indicating a slow shutter speed
+
+Step 2b: Speed -> final composition
+    draw 5 szenes under different shutter speed settings
+        - each scene should be saved as a separate SVG file with a descriptive name indicating its shutter speed
+        - each scene should have a different shutter speed, stepped in standard increments resulting in (roughly) regular differences
+        - each scene should be drawn from the same viewpoint, in a stylized manner
+        - each scene should look visually distinct in terms of motion blur or exposure but otherwise the same from the other 4 scenes -> the audience should gain the idea, its the same scene in different settings and be able to easily assume the shutter speed across the different representations
+        - each scene consist of the same elements, arranged in the same way, with only the shutter speed affecting the visual outcome
+          - something moving, like an animal or a person -> will show motion blur depending on shutter speed
+          - something still, like a tree or a building -> will remain sharp regardless of shutter speed
+          - something glowing, like a lamp or a fire -> will show varying intensity depending on shutter speed
+
+Step 2c: Speed put together:
+    - draw a triangle lying flat (like a volume meter), growing from zero on one side to full on the other as a flat axis -> representing the rising waiting time
+    - on the flat side of the triangle, indicate the high shutter speed with the respective low time value below and the high sharp composition on top; then move along the axis to set the medium and low shutter speed settings accordingly, with their respective time values and compositions till the low shutter speed at the end of the axis.
+    - the triangle should clearly show the progression of shutter speed settings from high to low along the flat axis, with the corresponding compositions visually represented above each point on the axis
+    - the audience should be able to easily understand the relationship between shutter speed settings and the resulting compositions, gaining a clear visual representation of how shutter speed affects the scene
+
+Step 3a: ISO -> visual representation
+    draw a visual representation of ISO
+        - each ISO setting should be represented by a different level of noise or grain
+        - the representation should be stylized and consistent in viewpoint
+        - the representation should clearly indicate the difference in ISO settings through visual noise/grain
+        - the elements in the representation should remain the same, with only the ISO affecting the visual outcome
+            - draw a computer chip or sensor as the main element to represent ISO visually
+            - draw it more detailed (aka more intricate lines and components) to represent a higher sensitivity/ISO setting
+
+Step 3b: ISO -> final composition
+    draw 5 szenes under different ISO settings
+        - each scene should be saved as a separate SVG file with a descriptive name indicating its ISO setting
+        - each scene should have a different ISO setting, stepped in standard increments resulting in (roughly) regular differences
+        - each scene should be drawn from the same viewpoint, in a stylized manner
+        - each scene should look visually distinct in terms of noise/grain but otherwise the same from the other 4 scenes -> the audience should gain the idea, its the same scene in different settings and be able to easily assume the ISO across the different representations
+        - each scene consist of the same elements, arranged in the same way, with only the ISO affecting the visual outcome
+          - some simple szene preferably indoors, like a person sitting at a table
+          - 
+
+Step 3c: ISO put together:
+    - draw a triangle lying flat (like a volume meter), growing from zero on one side to full on the other as a flat axis -> representing the rising waiting time
+    - on the flat side of the triangle, indicate the low ISO with the respective low grain / high contrast picture below and the corresponding composition on top; then move along the axis to set the medium and high ISO settings accordingly, with their respective time values and compositions till the high ISO at the end of the axis.
+    - the triangle should clearly show the progression of ISO settings from low to high along the flat axis, with the corresponding compositions visually represented above each point on the axis
+    - the audience should be able to easily understand the relationship between ISO settings and the resulting compositions, gaining a clear visual representation of how ISO affects the scene
+
+Step 4a: Exposure -> final composition
+    draw a visual representation of exposure
+        - each exposure setting should be represented by a different level of brightness or light intensity
+        - the representation should be stylized and consistent in viewpoint
+        - the representation should clearly indicate the difference in exposure settings through visual brightness
+        - the elements in the representation should remain the same, with only the exposure affecting the visual outcome
+            - draw a scene with a light source and objects to represent exposure visually
+            - adjust the brightness of the scene to represent different exposure settings
+
+Step 4b: Exposure -> setting
+    draw 5 exposure meters 
+        - each meter should represent a different exposure setting
+        - each meter should be saved as a separate SVG file with a descriptive name indicating its exposure setting
+        - each meter should have a consistent design and viewpoint
+        - each meter should clearly indicate the difference in exposure settings through visual brightness
+        - the elements in the meter should remain the same, with only the exposure affecting the visual outcome
+
+Step 5: Exposure -> final composition with ISO and aperture
+    draw an invisible triangle representing the relationship between ISO, aperture, and exposure
+        - each side should have the same length, each corner the same angle
+        - each corner of the triangle should represent one of the three settings (ISO, aperture, exposure)
+        - the triangle should be coded and saved as an SVG file (here) with a descriptive name
+        - the design should be stylized and consistent in viewpoint to the other SVG files, so they compliment each other
+        - the visual representation should clearly indicate the interaction between the three settings
+        - on top of each corner should be the representative visual element indicating the respective setting (see 3c "ISO", 1c "aperture", 2c "shutter speed") and label them accordingly
+        - each representation should be tilted towards the center of the triangle to indicate, to allow a reader turning the image to read from the the center the respective elements and labels correctly
+        - between the corners there should be visual indicators showing the interaction between the respective settings, such as arrows or lines connecting the elements to illustrate their relationship
+        - in the middle of the triangle should be a visual representation of exposure, indicating how the three settings interact to affect the final exposure (e.g. one of the SVG from 4b "exposure meters")
+        - the overall composition should maintain a consistent viewpoint and style with the other SVG files, ensuring visual harmony across the set
+-->
