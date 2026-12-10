@@ -54,26 +54,3 @@
       description: "Funkmikrofon-Set"
       location: "Koffer"
       manual_url: ##
-
-# Change:
-# - consider adding an MVP (Minimum Viable Product) item class to quickly identify essential items that fall under a "other" accessory category:
-#   -- items with few identifiers or large unspecific quantities may not need several additional fields like serial_id, specs, etc.
-#   -- define only base attributes like (internal) id, category, availability, brand, model, location and translations.
-#   -- MVP items should have minimal required fields and can omit optional details like serial_id, specs, notes, image_path, etc.
-#   -- the representation of MVP items in the app should therefore be very minimal and concise --> consider a non-bi-dimensional / non-tabular view for these items.
-# - consider in general which item types may not require tabular representation and can be displayed in a simplified list or other concise view.
-#   -- views should be clean and easy to navigate, avoiding clutter from unnecessary details.
-#   -- consider which details are truly necessary for the user to identify and use the item effectively.
-#   -- this approach helps maintain a balance between providing enough information for identification and keeping the interface uncluttered.
-# - remember the prioritization of purpose and usability in the design of the overview: 
-#   --> quick identification of items
-#   --> allow users to spot gear compatibility quickly, in order to assort their equipment loadout effectively
-#   --> allow users to quickly locate and access the items they need without unnecessary complexity
-#   --> minimal necessary details for effective use
-#   --> avoid overwhelming the user with unnecessary technical details
-# - remember the prioritization of purpose and usability in the design of the cards: 
-#   --> highlight essential information for quick recognition, incl a picture of the device or item
-#   --> provide a QR code for quick access to very detailed information, documentation and usage manual
-#   --> ensure that users can easily identify and access the items they need and compare with the overview for further reference
-#   --> maintain a clean and uncluttered layout
-#   --> avoid overloading the card with excessive technical details

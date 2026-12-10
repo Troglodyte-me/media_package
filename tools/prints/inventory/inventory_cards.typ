@@ -1,12 +1,12 @@
-// CAMERA INVENTORY CARDS | media_package | Updated 2026-12-05
+// CAMERA INVENTORY CARDS | media_package | Updated 2026-12-10
 // Project: https://github.com/Troglodyte-me/media_package
 // Project authors: Konrad Keck and contributors.
 // AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied.
 // Licensing: see the repository LICENSE; third-party assets retain their own rights.
 // Include only assets you may reproduce and supply their required attribution.
 // Intended for equipment reference: verify details and consult the relevant manual.
-// Data: support/inventory_common.typ loads the template YAML by default. To use the local
-// inventory, compile with --input inventory=cameras_inventory_20261110.yaml.
+// Data: support/inventory_common.typ loads static text and four example lists.
+// Override them with --input cameras=FILE, lenses=FILE, filters=FILE, other=FILE.
 // User settings: card size, page margins, layout, notice, and optional resource filter are below.
 #import "@preview/tiaoma:0.3.0": qrcode
 #import "support/inventory_common.typ": *
@@ -23,7 +23,7 @@
 #let show-notice = notice-input == "true"
 #let ai-model-version = none
 
-#let words = yaml("support/inventory_cards_copy.yaml").at(print-locale)
+#let words = static-text.at("cards").at(print-locale, default: static-text.at("cards").at("en"))
 // Enable only to keep cards with a valid manual URL or a credited local image.
 #let filter-input = sys.inputs.at("only-cards-with-image-or-manual", default: "false")
 #assert(filter-input in ("true", "false"), message: "Input only-cards-with-image-or-manual must be true or false.")
@@ -47,7 +47,7 @@
 }
 #let optional-string(item, key) = checked-string(item, key, field(item, key))
 #let manual-url(item) = {
-  let value = field(item, "manual_url")
+  let value = localized-field(item, "manual_url")
   if type(value) == dictionary {
     value = value.at(print-locale, default: value.at("en", default: none))
   }
@@ -78,20 +78,20 @@
 }
 
 #let gear-placeholder(item) = {
-  let category = field(item, "category")
-  let filename = if category == "camera" { "gear-camera.svg" }
-  else if category in ("camera-body", "body") { "gear-body.svg" }
-  else if category == "lens" { "gear-lens.svg" }
-  else if category == "filter" { "gear-filter.svg" }
-  else if category in ("thread-adapter", "iris", "hood") { "gear-accessory.svg" }
-  else if category in ("mount-adapter", "microphone") { "gear-other.svg" }
+  let gear-category = category(item)
+  let filename = if gear-category == "camera" { "gear-camera.svg" }
+  else if gear-category in ("camera-body", "body") { "gear-body.svg" }
+  else if gear-category == "lens" { "gear-lens.svg" }
+  else if gear-category == "filter" { "gear-filter.svg" }
+  else if gear-category in ("thread-adapter", "iris", "hood") { "gear-accessory.svg" }
+  else if gear-category in ("mount-adapter", "microphone") { "gear-other.svg" }
   else { "gear-other.svg" }
   "images/placeholders/" + filename
 }
 #let brand-placeholder(item) = {
-  let category = field(item, "category")
-  let filename = if category in ("camera", "camera-body", "body") { "brand-camera.svg" }
-  else if category in ("lens", "filter") { "brand-optics.svg" }
+  let gear-category = category(item)
+  let filename = if gear-category in ("camera", "camera-body", "body") { "brand-camera.svg" }
+  else if gear-category in ("lens", "filter") { "brand-optics.svg" }
   else { "brand-field.svg" }
   "images/placeholders/" + filename
 }
@@ -164,9 +164,9 @@
 }
 
 #let details(item) = {
-  let category = field(item, "category")
+  let gear-category = category(item)
   let values = ()
-  if category in ("camera", "camera-body", "body") {
+  if gear-category in ("camera", "camera-body", "body") {
     if field(item, "sensor") != none { values.push(copy("sensor") + ": " + sensor-text(field(item, "sensor"))) }
     if field(item, "pixel") != none or field(item, "megapixels") != none { values.push(copy("resolution") + ": " + resolution-text(item)) }
     if field(item, "mount") != none { values.push(copy("mount") + ": " + str(display-field(item, "mount"))) }
@@ -174,7 +174,7 @@
     if lens != none and lens.at("focal_length_actual", default: none) != none {
       values.push(copy("focal-length") + ": " + str(lens.at("focal_length_actual")))
     }
-  } else if category == "lens" {
+  } else if gear-category == "lens" {
     let specs = field(item, "specs")
     if specs != none {
       if specs.at("length", default: none) != none { values.push(copy("focal-length") + ": " + str(specs.at("length"))) }
@@ -182,10 +182,12 @@
       if specs.at("filter_thread", default: none) != none { values.push(copy("filter-diameter") + ": " + str(specs.at("filter_thread")) + " mm") }
     }
     if field(item, "mount") != none { values.push(copy("mount") + ": " + str(display-field(item, "mount"))) }
-  } else if category in ("filter", "thread-adapter", "iris", "hood") {
+  } else if gear-category in ("filter", "thread-adapter", "iris", "hood") {
     if display-field(item, "filter_type") != none { values.push(str(display-field(item, "filter_type"))) }
     if field(item, "filter_thread") != none { values.push(copy("threads-diameter") + ": " + str(field(item, "filter_thread")) + " mm") }
     if field(item, "outer_thread") != none { values.push(copy("outer-thread") + ": " + str(field(item, "outer_thread")) + " mm") }
+  } else if gear-category in ("extension-tube", "flash", "battery", "other") {
+    values.push(copy(gear-category + "-label", group: "other"))
   }
   values.join(" · ")
 }

@@ -4,7 +4,7 @@
 #let render-lenses() = {
   let lenses = {
     visible-gear
-      .filter(item => item.at("category", default: none) == "lens")
+      .filter(item => category(item) == "lens")
       .sorted(key: item => (
         sort-text(field(item, "mount")),
         numeric-thread(if field(item, "specs") == none { none } else { field(item, "specs").at("filter_thread", default: none) }),
@@ -26,7 +26,8 @@
     let lens-type = display-field(item, "lens_type")
     (
       id-cell(item),
-      cell(clean(field(item, "brand")) + symbol-middle-dot + clean(field(item, "model")), detail: field(item, "serial_id")),
+      item-icon-cell(item),
+      cell(linked-name(item, [#clean(field(item, "brand")) #symbol-middle-dot #clean(field(item, "model"))]), detail: field(item, "serial_id")),
       cell(if specs == none { copy-empty-value } else { clean(specs.at("length", default: none)) + symbol-middle-dot + clean(specs.at("aperture", default: none)) }, detail: lens-type),
       cell(focus + symbol-middle-dot + clean(field(item, "mount")), detail: connector),
       cell(filter, detail: hood),
@@ -47,8 +48,9 @@
   ).filter(label => label != none).join(symbol-middle-dot)
   let lens-columns = (
     (copy("id"), none),
+    ("", none),
     (copy("brand") + symbol-middle-dot + copy("model"), copy("serial-no")),
-    (if optics-heading == "" { copy("focal-length") } else { optics-heading }, copy("lens-type")),
+    (if optics-heading == "" { copy("focal-length") } else { optics-heading }, copy("lns-type")),
     (if connection-heading == "" { copy("focus") + " / " + copy("mount") } else { connection-heading }, copy("system")),
     (copy("filter-diameter"), copy("hood")),
     (copy("location-label"), copy("notes-label")),
@@ -59,13 +61,13 @@
     #stack(
       dir: ttb,
       spacing: 3pt,
-      align(center, text(font: font-ui, size: 7pt, fill: color-text-muted)[#copy("lens-chart-caption")]),
-      align(right, text(font: font-ui, size: 6.5pt, fill: color-text-muted)[#copy("lens-chart-formula")]),
-      text(font: font-ui, size: 6.5pt, fill: color-text-muted)[#copy("chart-legend")],
+      align(center, text(font: font-ui, size: 7pt, fill: color-text-muted)[#copy("lns-chart-caption", group: "lenses")]),
+      align(right, text(font: font-ui, size: 6.5pt, fill: color-text-muted)[#copy("lns-chart-formula", group: "lenses")]),
+      text(font: font-ui, size: 6.5pt, fill: color-text-muted)[#copy("chart-legend", group: "lenses")],
     )
     #v(10pt)
     #draw-table(
-      (0.62fr, 1.42fr, 1.42fr, 1.35fr, 1.03fr, 1.9fr),
+      (0.62fr, 8mm, 1.42fr, 1.42fr, 1.35fr, 1.03fr, 1.9fr),
       lens-columns,
       lens-rows,
       row-inset: 2.5pt,

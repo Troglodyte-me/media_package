@@ -1,37 +1,59 @@
-// Support module: shared inventory data, localization, styling, and table helpers.
+// Shared print data loader, localization, design tokens, and table helpers.
 // Design centralization: AI assistant using Copilot SDK in VS Code; model/version not supplied.
-// User settings: select locale (or use --input locale=de), availability, and table-heading visibility here.
-#import "../../support/design_tokens.typ": * // Change: maybe push that somewhere more central for all inventory-related scripts, like a YAML, or here, or a dedicated configuration file for inventory design tokens --> evaluate options before setting anything permanently
-
-// ##############################################
-// ###  Inventory Common                      ###
-// ##############################################
-
-// Change: 
-// - enhance the in-script documentation for better maintainability and readability
-// - explain to non-tech users how the inventory system works
-// - provide a clear structure for handling translations and localized terms, filters and any other (future) inventory attributes
+// User settings: select locale, source files, availability, and table-heading visibility here.
+#import "../../support/design_tokens.typ": *
 
 #let print-locale = sys.inputs.at("locale", default: "en")
 #let include-unavailable = false
 #let show-table-headings = true
 #let project-url = "https://github.com/Troglodyte-me/media_package"
-#let inventory-file = "../" + sys.inputs.at("inventory", default: "cameras_inventory.yaml")
-#let inventory = yaml(inventory-file)
-#assert(inventory.at("schema_version", default: none) == 1, message: "Unsupported camera inventory schema version.")
-#let translations = inventory.at("translations")
-#assert(translations.at(print-locale, default: none) != none, message: "The selected print locale has no translation entry.")
-#let gear = inventory.at("gear")
+#let static-text = yaml("static_text.yaml")
+#assert(static-text.at("global", default: none) != none, message: "Static text must include the global context.")
+#assert(static-text.at("global").at("en", default: none) != none, message: "Static text must include English global copy.")
+#assert(static-text.at("global").at(print-locale, default: none) != none, message: "Static text has no global copy for the selected print locale.")
 
-// ##############################################
+// Change: 
+//  - add the exposure_triangle.svg (after creating it) as new page 1, push the existing pages accordingly back and keep the current optional frontpage/preamble "Project and usage notice"where it is (as unnumbered page, infront of everything else.)
 
-#let locale-copy = translations.at(print-locale, default: (:)).at("global", default: (:))
-#let english-copy = translations.at("en", default: (:)).at("global", default: (:))
-#let copy(key) = {
-  let legacy-key = if key.starts-with("lens-") { "lns-" + key.slice(5) } else { key }
-  locale-copy.at(key, default: locale-copy.at(legacy-key, default: english-copy.at(key, default: english-copy.at(legacy-key, default: key))))
+#let category-inputs = (
+  ("cameras", "inventory_cameras.yaml"),
+  ("lenses", "inventory_lenses.yaml"),
+  ("filters", "inventory_filters.yaml"),
+  ("other", "inventory_other.yaml"),
+)
+#let legacy-inventory-name = sys.inputs.at("inventory", default: none)
+#let has-category-overrides = category-inputs.any(((key, _)) => sys.inputs.at(key, default: none) != none)
+#assert(
+  legacy-inventory-name == none or not has-category-overrides,
+  message: "Use either --input inventory=FILE or the modular cameras/lenses/filters/other inputs, not both.",
+)
+#let legacy-inventory = if legacy-inventory-name == none { none } else { yaml("../" + legacy-inventory-name) }
+#assert(
+  legacy-inventory == none or legacy-inventory.at("schema_version", default: none) == 1,
+  message: "Unsupported camera inventory schema version.",
+)
+#let translations = if legacy-inventory == none { (:) } else { legacy-inventory.at("translations", default: (:)) }
+#let load-category((key, default-file)) = {
+  let file = sys.inputs.at(key, default: default-file)
+  let records = yaml(file)
+  assert(type(records) == array, message: key + " inventory source must be a YAML list: " + file)
+  assert(records.all(item => type(item) == dictionary), message: key + " inventory entries must be YAML mappings.")
+  records
 }
-#let locale-terms = translations.at(print-locale, default: (:)).at("terms", default: (:))
+#let gear = if legacy-inventory == none {
+  category-inputs.map(load-category).flatten()
+} else {
+  legacy-inventory.at("gear")
+}
+#assert(gear.all(item => type(item) == dictionary), message: "Inventory entries must be YAML mappings.")
+
+#let copy(key, group: "global") = {
+  let locale-copy = static-text.at(group, default: (:)).at(print-locale, default: (:))
+  let english-copy = static-text.at(group, default: (:)).at("en", default: (:))
+  assert(key in english-copy, message: "Missing English static text key \"" + key + "\" in context \"" + group + "\".")
+  locale-copy.at(key, default: english-copy.at(key))
+}
+#let locale-terms = static-text.at("global").at(print-locale).at("terms", default: (:))
 #let localized-field(item, key) = {
   let id = str(item.at("id", default: ""))
   let legacy-id = if id.match(regex("^[A-Z]{3}[0-9]+$")) != none {
@@ -46,10 +68,53 @@
   }
   item.at(key, default: none)
 }
+#let current-localized-field(item, key) = {
+  let local = item.at("translations", default: (:)).at(print-locale, default: (:))
+  if key in local { return local.at(key) }
+  let id = str(item.at("id", default: ""))
+  let legacy-id = if id.match(regex("^[A-Z]{3}[0-9]+$")) != none {
+    lower(id.slice(0, 3)) + "-" + id.slice(3)
+  } else { id }
+  let legacy-gear = translations.at(print-locale, default: (:)).at("gear", default: (:))
+  for fields in (legacy-gear.at(id, default: (:)), legacy-gear.at(legacy-id, default: (:))) {
+    if key in fields { return fields.at(key) }
+  }
+  let source = item.at(key, default: none)
+  if type(source) == dictionary { source.at(print-locale, default: none) } else { source }
+}
 #let display-field(item, key) = {
   let value = localized-field(item, key)
   let terms = locale-terms.at(key, default: (:))
   if value == none { none } else { terms.at(str(value), default: value) }
+}
+#let manual-url-for-link(item) = {
+  let value = current-localized-field(item, "manual_url")
+  if value == none or type(value) != str or value.trim() == "" {
+    none
+  } else if value.trim().match(regex("^https?://[^\\s/?#]+([/?#][^\\s]*)?$")) == none {
+    none
+  } else {
+    value.trim()
+  }
+}
+#let item-icon(item) = {
+  let path = item.at("icon_path", default: none)
+  let credit = item.at("icon_credit", default: none)
+  if (
+    type(path) == str and path.trim() != "" and
+    not path.trim().starts-with("http://") and
+    not path.trim().starts-with("https://") and
+    type(credit) == str and credit.trim() != ""
+  ) {
+    image(path.trim(), width: 7mm, height: 7mm, fit: "contain")
+  } else {
+    none
+  }
+}
+#let item-icon-cell(item) = align(top + center, item-icon(item))
+#let linked-name(item, body) = {
+  let url = manual-url-for-link(item)
+  if url == none { body } else { link(url, body) }
 }
 #let available(item) = item.at("availability", default: true)
 #assert(gear.all(item => type(available(item)) == bool), message: "Inventory availability must be a boolean.")
@@ -59,18 +124,18 @@
 )
 #let visible-gear = gear.filter(item => available(item) or include-unavailable)
 
-#let copy-footer-title = copy("footer-title") + " · " + datetime.today().display("[year]-[month]-[day]")
-#let copy-section-label = copy("section-label")
+#let copy-footer-title = copy("footer-title", group: "overview") + " · " + datetime.today().display("[year]-[month]-[day]")
+#let copy-section-label = copy("section-label", group: "overview")
 #let copy-item-label = copy("item-label")
 #let copy-empty-value = copy("empty-value")
-#let copy-camera-title = copy("camera-title")
-#let copy-camera-description = copy("camera-description")
-#let copy-assembly-caption = copy("assembly-caption")
-#let copy-lens-title = copy("lens-title")
-#let copy-lens-description = copy("lens-description")
-#let copy-accessories-description = copy("accessories-description")
-#let copy-hood-included = copy("hood-included")
-#let copy-no-hood = copy("no-hood")
+#let copy-camera-title = copy("camera-title", group: "cameras")
+#let copy-camera-description = copy("camera-description", group: "cameras")
+#let copy-assembly-caption = copy("assembly-caption", group: "cameras")
+#let copy-lens-title = copy("lns-title", group: "lenses")
+#let copy-lens-description = copy("lns-description", group: "lenses")
+#let copy-accessories-description = copy("accessories-description", group: "filters")
+#let copy-hood-included = copy("hood-included", group: "other")
+#let copy-no-hood = copy("no-hood", group: "other")
 #let symbol-middle-dot = copy("symbol-middle-dot")
 #let unit-millimeter = copy("unit-millimeter")
 #let symbol-thread-step = copy("symbol-thread-step")
@@ -119,15 +184,17 @@
   if aperture == none { 1e9 } else { float(str(aperture).replace("f/", "").split("-").first()) }
 }
 #let numeric-thread(value) = if value == none { 1e9 } else { float(str(value).replace("mm", "")) }
-#let prefix-for-category(category) = {
-  if category in ("camera", "camera-body", "body") { "cam" }
-  else if category == "lens" { "lens" }
-  else if category in ("filter", "thread-adapter", "iris", "hood") { "filt" }
-  else if category == "mount-adapter" { "mnt" }
-  else if category == "microphone" { "mic" }
+#let category(item) = lower(str(field(item, "category")))
+#let prefix-for-category(category-name) = {
+  if category-name in ("camera", "camera-body", "body") { "cam" }
+  else if category-name == "lens" { "lens" }
+  else if category-name in ("filter", "thread-adapter", "iris", "hood") { "filt" }
+  else if category-name == "mount-adapter" { "mnt" }
+  else if category-name == "microphone" { "mic" }
+  else if category-name in ("extension-tube", "flash", "battery", "other") { "oth" }
   else { none }
 }
-#let categorized-gear = gear.filter(item => prefix-for-category(field(item, "category")) != none)
+#let categorized-gear = gear.filter(item => prefix-for-category(category(item)) != none)
 #assert(categorized-gear.len() == gear.len(), message: "An inventory category is not wired to an overview section.")
 #let heading-for(items, fields, fallback: "Other") = {
   let labels = fields

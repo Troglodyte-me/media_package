@@ -18,7 +18,6 @@
       location: "Box"
     de:
       location: "Box"
-
 - id: "FLT02"
   category: "thread-adapter"
   availability: true
@@ -58,46 +57,3 @@
       location: "Box"
     de:
       location: "Box"
-
-# Mount adapter: this is not a filter-thread adapter.
-- id: "MNT01"
-  category: "mount-adapter"
-  availability: true
-  brand: "Example"
-  model: "Mount adapter"
-  translations:
-    en:
-      description: "Adapts one lens mount to another."
-      location: "Box"
-    de:
-      description: "Adaptiert ein Objektivbajonett an ein anderes."
-      location: "Box"
-
-# Microphones can describe a direct output or a wireless receiver output.
-- id: "MIC01"
-  category: "microphone"
-  availability: true
-  type: "usb-condenser"
-  brand: "Example"
-  model: "USB microphone"
-  translations:
-    en:
-      description: "Desktop microphone"
-      location: "on request"
-    de:
-      description: "Tischmikrofon"
-      location: "auf Anfrage"
-
-- id: "MIC02"
-  category: "microphone"
-  availability: true
-  type: "wireless-system"
-  brand: "Example"
-  model: "Wireless microphone"
-  translations:
-    en:
-      description: "Wireless microphone set"
-      location: "Case"
-    de:
-      description: "Funkmikrofon-Set"
-      location: "Koffer"

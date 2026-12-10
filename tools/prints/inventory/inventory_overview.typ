@@ -1,10 +1,11 @@
-// CAMERA INVENTORY OVERVIEW | media_package | Updated 2026-12-05
+// CAMERA INVENTORY OVERVIEW | media_package | Updated 2026-12-10
 // Project: https://github.com/Troglodyte-me/media_package
 // Project authors: Konrad Keck and contributors.
 // AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied.
 // Licensing: see the repository LICENSE; third-party assets retain their own rights.
 // Intended for equipment reference: verify details and consult the relevant manual.
-// Data: support/inventory_common.typ loads the template YAML by default.
+// Data: support/inventory_common.typ loads static_text.yaml and four example
+// category YAMLs by default; override categories with --input cameras/lenses/filters/other=FILE.
 
 #import "@preview/tiaoma:0.3.0": qrcode
 #import "support/inventory_common.typ": *
@@ -25,14 +26,8 @@
   str(current) + " / " + str(total)
 }
 
-// Change: 
-// - enhance usability:
-//   -- independent on the table, make the table entries naming the item (e.g. Brand Model) clickable when opened digitally. The style should not indicate it is a link visually (so it does not appear when printed). The URL should point to the manual_url entry in the YAML file (if available in the current language; if not ignore).
-//   -- currently there is some optical space between the ID and the item name in the table, which could be used to place an icon. 
-//     --> If available use the icon_path entry in the YAML file
-//     --> If available, set it as a square shape and do not cut it
-//     --> align it at the top of the cell; two lines high (so the current layout is not disturbed); align them horizontally centered within the cell so they appear visually balanced like a Döner kebab.
-//     --> If there is no icon_path available, leave the space empty to maintain the layout consistency.
+// Digital item names link to a current-locale manual when available. Optional
+// local icons require an icon_credit; the icon is contained rather than cropped.
 #set page(paper: "a4", flipped: false, margin: (x: 10mm, y: 18mm), header: context {
   if not show-notice or counter(page).get().first() > 2 {
     align(right)[#text(font: font-ui, size: 7pt, weight: "bold", fill: color-text-muted)[#copy-footer-title]]

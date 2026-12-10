@@ -5,7 +5,7 @@
   let accessory-categories = ("filter", "thread-adapter", "iris", "hood")
   let accessories = {
     visible-gear
-      .filter(item => item.at("category", default: none) in accessory-categories)
+      .filter(item => category(item) in accessory-categories)
       .sorted(key: item => (
         numeric-thread(field(item, "filter_thread")),
         numeric-thread(field(item, "outer_thread")),
@@ -16,8 +16,8 @@
         id-suffix(item),
       ))
   }
-  let filters = accessories.filter(item => field(item, "category") == "filter")
-  let thread-accessories = accessories.filter(item => field(item, "category") in ("thread-adapter", "iris", "hood"))
+  let filters = accessories.filter(item => category(item) == "filter")
+  let thread-accessories = accessories.filter(item => category(item) in ("thread-adapter", "iris", "hood"))
   let accessory-rows(items) = items.map(item => {
     let thread = field(item, "filter_thread")
     let outer = field(item, "outer_thread")
@@ -35,8 +35,9 @@
       .join(symbol-middle-dot)
     (
       id-cell(item),
-      cell(clean(field(item, "brand")), detail: brand-detail),
-      cell(title, detail: if description == copy-empty-value { none } else { description }),
+        item-icon-cell(item),
+        cell(linked-name(item, clean(field(item, "brand"))), detail: brand-detail),
+        cell(linked-name(item, title), detail: if description == copy-empty-value { none } else { description }),
       cell(thread-label),
       cell(clean(display-field(item, "location"))),
       cell(clean(display-field(item, "notes"))),
@@ -44,20 +45,22 @@
   })
   let accessory-columns = (
     (copy("id"), none),
+    ("", none),
     (copy("brand"), copy("camera-type-label") + symbol-middle-dot + copy("serial-no")),
     (copy("model"), copy("description")),
     (copy("threads-diameter") + symbol-middle-dot + copy("outer-thread"), none),
     (copy("location-label"), none),
     (copy("notes-label"), none),
   )
-  let mount-adapters = visible-gear.filter(item => field(item, "category") == "mount-adapter")
+  let mount-adapters = visible-gear.filter(item => category(item) == "mount-adapter")
   let mount-adapter-rows = mount-adapters.map(item => (
     id-cell(item),
-    cell(clean(field(item, "brand")) + symbol-middle-dot + clean(field(item, "model")), detail: display-field(item, "description")),
+    item-icon-cell(item),
+    cell(linked-name(item, [#clean(field(item, "brand")) #symbol-middle-dot #clean(field(item, "model"))]), detail: display-field(item, "description")),
     cell(clean(display-field(item, "location"))),
     cell(clean(display-field(item, "notes"))),
   ))
-  let microphones = visible-gear.filter(item => field(item, "category") == "microphone")
+  let microphones = visible-gear.filter(item => category(item) == "microphone")
   let microphone-rows = microphones.map(item => {
     let specs = field(item, "specs")
     let connector = if specs == none { none } else { specs.at("output_connector", default: specs.at("rx_output", default: none)) }
@@ -66,9 +69,30 @@
       .join(" ")
     (
       id-cell(item),
-      cell(clean(display-field(item, "description")), detail: if identification == "" { none } else { identification }),
+      item-icon-cell(item),
+      cell(clean(display-field(item, "description")), detail: if identification == "" { none } else { linked-name(item, identification) }),
       cell(clean(connector)),
       cell(clean(display-field(item, "location")), detail: display-field(item, "notes")),
+    )
+  })
+  let other-equipment = visible-gear.filter(item => category(item) in ("extension-tube", "flash", "battery", "other"))
+  let other-equipment-rows = other-equipment.map(item => {
+    let identification = (field(item, "brand"), field(item, "model"))
+      .filter(value => value != none and value != "")
+      .map(str)
+      .join(symbol-middle-dot)
+    let name = if identification == "" { copy(category(item) + "-label", group: "other") } else { linked-name(item, identification) }
+    let category-label = copy(category(item) + "-label", group: "other")
+    let description = display-field(item, "description")
+    let detail = (category-label, description)
+      .filter(value => value != none and value != "")
+      .join(symbol-middle-dot)
+    (
+      id-cell(item),
+      item-icon-cell(item),
+      cell(name, detail: detail),
+      cell(clean(display-field(item, "location"))),
+      cell(clean(display-field(item, "notes"))),
     )
   })
   let accessory-table(title, widths, labels, rows) = [
@@ -80,35 +104,44 @@
   ]
   [
     #if accessories.len() > 0 [
-      #section(copy("filter-group-title"), copy-accessories-description, accessories.len())
+      #section(copy("filter-group-title", group: "filters"), copy-accessories-description, accessories.len())
       #draw-table(
-        (0.62fr, 1.0fr, 2.22fr, 1.0fr, 0.82fr, 1.85fr),
+        (0.62fr, 8mm, 1.0fr, 2.22fr, 1.0fr, 0.82fr, 1.85fr),
         accessory-columns,
-        table-group(copy("filters-title"), accessory-rows(filters), 6)
-          + table-group(copy("thread-group-title"), accessory-rows(thread-accessories), 6),
+        table-group(copy("filters-title", group: "filters"), accessory-rows(filters), 7)
+          + table-group(copy("thread-group-title", group: "filters"), accessory-rows(thread-accessories), 7),
       )
     ]
-    #if mount-adapters.len() + microphones.len() > 0 [
+    #if mount-adapters.len() + microphones.len() + other-equipment.len() > 0 [
       #if accessories.len() > 0 { pagebreak() }
       #block(sticky: true)[
-        #section(copy("other-accessories-title"), copy("other-accessories-description"), mount-adapters.len() + microphones.len())
+        #section(copy("other-accessories-title", group: "other"), copy("other-accessories-description", group: "other"), mount-adapters.len() + microphones.len() + other-equipment.len())
       ]
     ]
     #if mount-adapters.len() > 0 [
       #accessory-table(
-        copy("mount-adapter-title"),
-        (0.62fr, 2.2fr, 0.9fr, 2fr),
-        ((copy("id"), none), (copy("item"), copy("description")), (copy("location-label"), none), (copy("notes-label"), none)),
+        copy("mount-adapter-title", group: "other"),
+        (0.62fr, 8mm, 2.2fr, 0.9fr, 2fr),
+        ((copy("id"), none), ("", none), (copy("item"), copy("description")), (copy("location-label"), none), (copy("notes-label"), none)),
         mount-adapter-rows,
       )
     ]
     #if microphones.len() > 0 [
       #v(10pt)
       #accessory-table(
-        copy("microphone-title"),
-        (0.62fr, 2.4fr, 1.65fr, 2fr),
-        ((copy("id"), none), (copy("description"), copy("brand") + symbol-middle-dot + copy("model")), (copy("connector"), none), (copy("location-label"), copy("notes-label"))),
+        copy("microphone-title", group: "other"),
+        (0.62fr, 8mm, 2.4fr, 1.65fr, 2fr),
+        ((copy("id"), none), ("", none), (copy("description"), copy("brand") + symbol-middle-dot + copy("model")), (copy("connector"), none), (copy("location-label"), copy("notes-label"))),
         microphone-rows,
+      )
+    ]
+    #if other-equipment.len() > 0 [
+      #v(10pt)
+      #accessory-table(
+        copy("other-equipment-title", group: "other"),
+        (0.62fr, 8mm, 2.3fr, 0.9fr, 2fr),
+        ((copy("id"), none), ("", none), (copy("item"), copy("description")), (copy("location-label"), none), (copy("notes-label"), none)),
+        other-equipment-rows,
       )
     ]
   ]

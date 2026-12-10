@@ -1,13 +1,10 @@
 // Support module: render the camera section of the inventory overview.
 #import "../inventory_common.typ": *
 
-// Change: 
-// - when rendering the image, show only the top and bottom frame lines, not the sides.
-
 #let render-cameras() = {
   let cameras = {
     visible-gear
-      .filter(item => field(item, "category") in ("camera", "camera-body", "body"))
+      .filter(item => category(item) in ("camera", "camera-body", "body"))
       .sorted(key: item => (
         sort-text(field(item, "mount")),
         sort-text(field(item, "location")),
@@ -17,8 +14,8 @@
         id-suffix(item),
       ))
   }
-  let fixed-lens-cameras = cameras.filter(item => field(item, "category") == "camera")
-  let camera-bodies = cameras.filter(item => field(item, "category") in ("camera-body", "body"))
+  let fixed-lens-cameras = cameras.filter(item => category(item) == "camera")
+  let camera-bodies = cameras.filter(item => category(item) in ("camera-body", "body"))
   let camera-rows(items) = items.map(item => {
     let serial = field(item, "serial_id")
     let lens = field(item, "lens_specs")
@@ -44,7 +41,8 @@
     ).filter(value => value != none).join(symbol-middle-dot)
     (
       id-cell(item),
-      cell(clean(field(item, "brand")) + symbol-middle-dot + clean(field(item, "model")), detail: serial),
+      item-icon-cell(item),
+      cell(linked-name(item, [#clean(field(item, "brand")) #symbol-middle-dot #clean(field(item, "model"))]), detail: serial),
       cell(sensor-text(field(item, "sensor")), detail: resolution-text(item)),
       cell(optics, detail: optics-detail),
       cell(clean(display-field(item, "battery")), detail: display-field(item, "storage")),
@@ -53,6 +51,7 @@
   })
   let camera-columns = (
     (copy("id"), none),
+    ("", none),
     (copy("brand") + symbol-middle-dot + copy("model"), copy("serial-no")),
     (copy("sensor"), copy("resolution")),
     (heading-for(cameras, ((copy("mount"), "mount"), (copy("built-in-lens"), "lens_specs"))),
@@ -63,7 +62,7 @@
   [
     #section(copy-camera-title, copy-camera-description, cameras.len())
     #align(center)[
-      #block(stroke: 0.4pt + color-border, radius: 2pt, inset: 5pt)[
+      #block(stroke: (top: 0.4pt + color-border, bottom: 0.4pt + color-border), inset: 5pt)[
         #image("../../images/camera_gear_assembly.svg", width: 68%)
         #v(2pt)
         #align(center)[#text(font: font-ui, size: 7pt, weight: "medium", fill: color-primary)[#copy-assembly-caption]]
@@ -72,10 +71,10 @@
     #if cameras.len() > 0 [
       #v(10pt)
       #draw-table(
-        (0.62fr, 1.65fr, 1.22fr, 1.4fr, 1.18fr, 1.8fr),
+        (0.62fr, 8mm, 1.65fr, 1.22fr, 1.4fr, 1.18fr, 1.8fr),
         camera-columns,
-        table-group(copy("camera-body-title"), camera-rows(camera-bodies), 6)
-          + table-group(copy("fixed-camera-title"), camera-rows(fixed-lens-cameras), 6),
+        table-group(copy("camera-body-title", group: "cameras"), camera-rows(camera-bodies), 7)
+          + table-group(copy("fixed-camera-title", group: "cameras"), camera-rows(fixed-lens-cameras), 7),
       )
     ]
   ]

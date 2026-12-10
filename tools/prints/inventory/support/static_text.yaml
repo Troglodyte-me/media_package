@@ -1,46 +1,6 @@
-# Static text for camera equipment inventory, including labels, descriptions, and terms.
-
-# change: 
-# - I've rebuild the static text from "cameras_inventory.yaml"
-#   -- entries have been restructured into sections, grouped by context, before broken down into languages, and then individual items to be used in the application.
-#   -- the setup is to be considered intermediate and provisional as well as requiring refinement and completion
-#   -- as the application evolves, the static text setup may evolve as the well
-#   -- Added static text for camera equipment inventory, including labels, descriptions, and terms.
-#   -- the static text has been separated from the actual application logic and mechanisms for better maintainability
-#   -- furthermore, the static text is separated from the actual inventory data for better clarity and maintainability.
-# - You should update translations for new static text entries.
-#   -- complete the translation entries for all supported languages and sections.
-#   -- ensure consistency in terminology across all sections and languages.
-#   -- review and update existing static text entries for accuracy and clarity.
-#   -- transfer any relevant static text from the old structure/YAML-files/TYP-script to the new structure, in order to finalize the new design
-#   -- fix any inconsistencies or errors in the static text I may have caused.
-# - maintain a clear structure for all static text entries, grouping them by context and language.
-#   -- this includes checking location of static text here (in YAML) in comparison to its usage in the application.
-#   -- brainstorm and document any new static text requirements as the application evolves.
-#   -- human users should be able to easily understand and navigate the static text entries - especially when comparing to the application interface.
-#   -- ensure that any new static text entries are added in a consistent format and location within the YAML structure.
-#   -- entries should be atomic to ensure clarity and ease of maintenance.
-#   -- keys should be short and descriptive to facilitate easy identification and usage within the application.
-#   -- it should be avoided to translate keys or use dynamic values within keys, unless necessary for specific use cases.
-#   -- ensure that any new terminology clusters are clearly defined and documented for future reference and document any changes to terminology clusters for future reference and consistency.
-#   -- don't use elsewhere values as keys to translate, always use descriptive and consistent keys.
-# - check on meaningful clusters within the terminology used throughout the static text entries.
-#   -- review the terminology as well as technical clusters for consistency and clarity and regroup if necessary, more effectively, more logically or otherwise opportune.
-#   -- if necessary, outsource sections to external files or modules for better maintainability and organization.
-# - apply/update the new files and YAML structure in the application as needed.
-#   -- ensure that the application correctly references the updated static text entries.
-#   -- verify that all static text entries are correctly displayed in the application interface.
-#   -- if necessary, update application as well as YAML to reflect on the interdependencies between static text and application logic.
-# - ensure that all non-english static text entries provide accurate and contextually appropriate translations.
-#   -- also include at an appropriate position within the final display, a "lingua franca" version of the text for broader comprehension (e.g. "Kameragehäuse (aka Body)")
-#   -- ensure that the "lingua franca" version is clearly distinguishable from the native language text and used consistently across all relevant static text entries.
-#   -- review and update the "lingua franca" versions as the native language text evolves to maintain accuracy and relevance.
-# - be short and to the point in all static text entries to safe space and be memorable
-#   -- avoid unnecessary verbosity and focus on conveying essential information clearly.
-#   -- I prefer a bullet point / staccato style of text, with concise and impactful phrasing, avoiding redundancy, filler words and unnecessary elaboration.
-#   -- use abbreviations consistently and provide explanations where necessary, similar to the "lingua franca" approach.
-#   -- ensure that abbreviations are clearly defined and consistently applied across all static text entries.
-# - these rules on "lingua franca"; abbreviations and concise language apply to all text in the application - this includes static text (here), inventory/gear entries and any dynamically generated text within the application.
+# Static UI text is grouped by document context, then locale and key.
+# Keep locale keys aligned. Missing localized copy falls back to English.
+# Inventory-specific translations remain with each gear record.
 
 global:
   en: 
@@ -81,10 +41,6 @@ global:
     item-label: "items"
     empty-value: "—"
     terms:
-      location: #change: locations do not require translation and should be used verbatim as stated
-        "Box": "Box"
-        "Case": "Case"
-        "By request": "By request"
       camera_type: {}
       lens_type: {}
       filter_type: {}
@@ -113,7 +69,7 @@ global:
     sensor: "Sensor"
     resolution: "Auflösung"
     megapixels: "Megapixel"
-    mount: "Bajonett"
+    mount: "Bajonett (Mount)"
     built-in-lens: "Festobjektiv"
     battery: "Akku"
     storage: "Speicher"
@@ -132,11 +88,7 @@ global:
     actual: "tatsächlich"
     equivalent: "äquiv."
     optical-zoom: "optischer Zoom"
-    terms: #Change: this way of translating terms is to be considered bad style, ideally terms should be translated contextually rather than as a flat list
-      location:
-        "Box": "Box"
-        "Case": "Koffer"
-        "By request": "Auf Anfrage"
+    terms:
       camera_type:
         "Ultra-compact": "Ultrakompaktkamera"
         "Compact": "Kompaktkamera"
@@ -144,11 +96,11 @@ global:
         "Bridge": "Bridgekamera"
         "Trail Camera": "Wildkamera"
       lens_type:
-        "normal": "Normalobjektiv"
-        "wide": "Weitwinkelobjektiv"
-        "telephoto": "Teleobjektiv"
-        "zoom": "Zoomobjektiv"
-        "prime": "Festbrennweite"
+        "normal": "Normalobjektiv (Normal)"
+        "wide": "Weitwinkelobjektiv (Wide)"
+        "telephoto": "Teleobjektiv (Tele)"
+        "zoom": "Zoomobjektiv (Zoom)"
+        "prime": "Festbrennweite (Prime)"
       focus:
         "auto": "Autofokus"
         "autofocus": "Autofokus"
@@ -189,7 +141,7 @@ cameras:
     camera-title: "Kameras & Gehäuse"
     camera-description: "Bajonett oder integrierte Optik, Sensor, Stromversorgung, Speicher und Standort für schnelle Prüfungen."
     fixed-camera-title: "Kameras mit festem Objektiv"
-    camera-body-title: "Kameragehäuse mit Wechselobjektiv"
+    camera-body-title: "Kameragehäuse (Body) mit Wechselobjektiv"
     assembly-caption: "Gehäuse → Bajonett → Objektiv → optionales Zubehör am Frontgewinde"
 
 lenses:
@@ -220,16 +172,17 @@ filters:
     filters-title: "Filter"
     thread-group-title: "Gewindeadapter, Irisblenden & Gegenlichtblenden"
 
-accessories: 
-  en: {}
-  de: {}
-
 other:
   en:
     other-accessories-title: "Other accessories"
     other-accessories-description: "Equipment details, connections and locations."
     mount-adapter-title: "Mount adapters"
     microphone-title: "Audio"
+    other-equipment-title: "Other equipment"
+    extension-tube-label: "Extension tube"
+    flash-label: "Flash"
+    battery-label: "Battery"
+    other-label: "Other"
     hood-included: "hood included"
     no-hood: "no hood"
   de:
@@ -237,14 +190,15 @@ other:
     other-accessories-description: "Ausrüstungsdetails, Anschlüsse und Standorte."
     mount-adapter-title: "Bajonettadapter"
     microphone-title: "Audio"
+    other-equipment-title: "Weitere Ausrüstung"
+    extension-tube-label: "Zwischenring (Extension Tube)"
+    flash-label: "Blitz"
+    battery-label: "Akku"
+    other-label: "Sonstiges"
     hood-included: "Gegenlichtblende enthalten"
     no-hood: "keine Gegenlichtblende"
 
 cards:
-  # User-facing card labels. Keep every supported locale in the same key structure.
-  # AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied.
-
-  # Change: These terms appear pretty universal usage and could be included in the global context / static text translations --> to be evaluated for potential relocation
   en:
     no-image: "No image supplied"
     remote-image: "Remote image not embedded"
@@ -257,6 +211,7 @@ cards:
     invalid-manual: "Manual URL must be an HTTP(S) link"
     image-source: "Image"
     icon-source: "Icon"
+    manual-source: "Manual"
   de:
     no-image: "Kein Bild angegeben"
     remote-image: "Externes Bild nicht eingebettet"
@@ -269,3 +224,4 @@ cards:
     invalid-manual: "Anleitungs-URL muss ein HTTP(S)-Link sein"
     image-source: "Bild"
     icon-source: "Icon"
+    manual-source: "Anleitung"
