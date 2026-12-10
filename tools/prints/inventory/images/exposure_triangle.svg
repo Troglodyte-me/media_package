@@ -56,7 +56,7 @@ Step 0a: style
                         - https://freeicons.io/ -> a wide variety of icons with different styles, generally simple and easy to integrate
                         - https://skillicons.dev/ -> colored skill icons, visually very nice but wrong style - worth investigating for inspiration but not for direct use
                         - https://emojipedia.org/ -> for exploring and referencing emojis, including fire fighting related ones
-                        - 🚒🧯🧑‍🚒🔥 -> fire fighting related emojis as provided through MS Windows11 (probably not free)
+                        - 🚒🧯🧑‍🚒🔥 -> fire fighting related emojis as provided through MS-Win11 (probably not free); colors and too many fine detail make them less suitable for the minimalistic visual style of the project. However, the general idea of using simple and recognizable symbols like these can be adapted for the project's visual style.
 
 
 Step 0b: sub-elements
