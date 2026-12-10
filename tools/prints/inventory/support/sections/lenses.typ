@@ -8,7 +8,7 @@
       .sorted(key: item => (
         sort-text(field(item, "mount")),
         numeric-thread(if field(item, "specs") == none { none } else { field(item, "specs").at("filter_thread", default: none) }),
-        sort-text(field(item, "location")),
+        sort-text(display-field(item, "location")),
         minimum-focal-length(item),
         widest-aperture-number(item),
         sort-text(field(item, "brand")),
@@ -16,11 +16,25 @@
         id-suffix(item),
       ))
   }
+  let hood-label(item) = {
+    let value = field(item, "hood_included")
+    assert(
+      value == none or type(value) == bool or (type(value) == str and value in ("yes", "no")),
+      message: str(field(item, "id")) + ": hood_included must be a boolean (legacy yes/no strings are also accepted).",
+    )
+    if value == true or value == "yes" {
+      copy-hood-included
+    } else if value == false or value == "no" {
+      copy-no-hood
+    } else {
+      none
+    }
+  }
   let lens-rows = lenses.map(item => {
     let specs = field(item, "specs")
     let filter-thread = if specs == none { none } else { specs.at("filter_thread", default: none) }
     let filter = if filter-thread == none { copy-empty-value } else { clean(filter-thread) + unit-millimeter }
-    let hood = if field(item, "hood_included") == "yes" { copy-hood-included } else { copy-no-hood }
+    let hood = hood-label(item)
     let connector = display-field(item, "mount_connector")
     let focus = if specs == none { copy-empty-value } else { clean(locale-terms.at("focus", default: (:)).at(str(specs.at("focus", default: none)), default: specs.at("focus", default: none))) }
     let lens-type = display-field(item, "lens_type")

@@ -12,18 +12,16 @@
   brand: "Example"
   model: "Body"
   serial_id: "EXAMPLE01"
+  camera_type: "Mirrorless"
   sensor: "CMOS (MFT)"
   megapixels: 20
   mount: "M4/3"
   battery: "Example battery"
   storage: "SD"
+  notes: "Example camera body."
+  location: "Case"
   translations:
-    en:
-      camera_type: "Mirrorless"
-      notes: "Example camera body."
-      location: "Case"
     de:
-      camera_type: "Spiegellos"
       notes: "Beispiel für ein Kameragehäuse."
       location: "Koffer"
 
@@ -36,18 +34,16 @@
   sensor:
     type: "CMOS"
     size: '1/2.3"'
+  camera_type: "Compact"
   megapixels: 12
   lens_specs:
     focal_length_actual: "5-15mm"
-    focal_length_equivalent_35mm: "28-84mm"
+    focal_length_equiv_35mm: "28-84mm"
     aperture_range: "f/3.5-5.6"
     zoom_optical: "3x"
   battery: "built-in"
   storage: "SD"
+  location: "Box"
   translations:
-    en:
-      camera_type: "Compact"
-      location: "Box"
     de:
-      camera_type: "Kompakt"
       location: "Koffer"

@@ -20,16 +20,15 @@
     length: "14-42mm"
     aperture: "f/3.5-5.6"
     filter_thread: 37
-  hood_included: "yes"
-  location: "Case"
+  hood_included: true
   notes: "Example zoom lens."
+  location: "Case"
   translations:
-    en:
-      notes: "Example zoom lens."
     de:
       notes: "Beispiel für ein Zoomobjektiv."
+      location: "Koffer"
 
-# A prime lens uses the same fields. Set hood_included to "yes" or "no".
+# A prime lens uses the same fields. hood_included is a boolean.
 - id: "LNS02"
   category: "lens"
   availability: true
@@ -43,11 +42,10 @@
     length: "25mm"
     aperture: "f/1.8"
     filter_thread: 46
-  hood_included: "no"
+  hood_included: false
+  notes: "Example prime lens."
+  location: "Case"
   translations:
-    en:
-      notes: "Example prime lens."
-      location: "Case"
     de:
       notes: "Beispiel für ein Festbrennweitenobjektiv."
       location: "Koffer"

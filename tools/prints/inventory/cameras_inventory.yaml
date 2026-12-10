@@ -198,7 +198,7 @@ gear:
     serial_id: "EXAMPLE01"
     camera_type: "Mirrorless"
     sensor: "CMOS (MFT)"
-    pixel: "20 MP"
+    megapixels: 20
     mount: "M4/3"
     battery: "Example battery"
     storage: "SD"
@@ -207,6 +207,7 @@ gear:
     translations:
       de:
         notes: "Beispiel für ein Kameragehäuse."
+        location: "Koffer"
 
   # Fixed-lens camera; use lens_specs instead of a detachable-lens mount.
   - id: "CAM02"
@@ -221,12 +222,15 @@ gear:
     megapixels: 12
     lens_specs:
       focal_length_actual: "5-15mm"
-      focal_length_equivalent_35mm: "28-84mm"
+      focal_length_equiv_35mm: "28-84mm"
       aperture_range: "f/3.5-5.6"
       zoom_optical: "3x"
     battery: "built-in"
     storage: "SD"
     location: "Box"
+    translations:
+      de:
+        location: "Koffer"
 
   # Lens: use a focal length in mm, an f/ aperture and a numeric filter thread.
   - id: "LNS01"
@@ -243,14 +247,15 @@ gear:
       length: "14-42mm"
       aperture: "f/3.5-5.6"
       filter_thread: 37
-    hood_included: "yes"
+    hood_included: true
     location: "Case"
     notes: "Example zoom lens."
     translations:
       de:
         notes: "Beispiel für ein Zoomobjektiv."
+        location: "Koffer"
 
-  # A prime lens uses the same fields. Set hood_included to "yes" or "no".
+  # A prime lens uses the same fields. hood_included is a boolean.
   - id: "LNS02"
     category: "lens"
     availability: true
@@ -264,8 +269,13 @@ gear:
       length: "25mm"
       aperture: "f/1.8"
       filter_thread: 46
-    hood_included: "no"
+    hood_included: false
     location: "Case"
+    notes: "Example prime lens."
+    translations:
+      de:
+        notes: "Beispiel für ein Festbrennweitenobjektiv."
+        location: "Koffer"
 
   # Filter-thread accessories: diameters are numbers in millimetres.
   - id: "FLT01"
@@ -276,6 +286,11 @@ gear:
     filter_type: "UV"
     filter_thread: 37
     location: "Box"
+    description: "Protects against ultraviolet light."
+    translations:
+      de:
+        location: "Box"
+        description: "UV-Schutzfilter."
 
   - id: "FLT02"
     category: "thread-adapter"
@@ -286,6 +301,11 @@ gear:
     filter_thread: 37
     outer_thread: 46
     location: "Box"
+    description: "Adapts a smaller filter thread to a larger one."
+    translations:
+      de:
+        location: "Box"
+        description: "Passt ein kleineres Filtergewinde an ein größeres an."
 
   - id: "FLT03"
     category: "iris"
@@ -295,6 +315,11 @@ gear:
     filter_type: "Iris"
     filter_thread: 37
     location: "Case"
+    description: "Mechanical diaphragm."
+    translations:
+      de:
+        location: "Koffer"
+        description: "Mechanische Irisblende."
 
   - id: "FLT04"
     category: "hood"
@@ -304,6 +329,11 @@ gear:
     filter_type: "Hood"
     filter_thread: 37
     location: "Box"
+    description: "Shields the lens from stray light."
+    translations:
+      de:
+        location: "Box"
+        description: "Schützt das Objektiv vor Streulicht."
 
   # Mount adapter: this is not a filter-thread adapter.
   - id: "MNT01"
@@ -316,6 +346,7 @@ gear:
     translations:
       de:
         description: "Adaptiert ein Objektivbajonett an ein anderes."
+        location: "Box"
 
   # Microphones can describe a direct output or a wireless receiver output.
   - id: "MIC01"
@@ -331,6 +362,7 @@ gear:
     translations:
       de:
         description: "Tischmikrofon"
+        location: "Box"
 
   - id: "MIC02"
     category: "microphone"
@@ -342,6 +374,51 @@ gear:
     specs:
       rx_output: "3.5mm TRS"
     location: "Case"
+    image_path: null
     translations:
       de:
         description: "Funkmikrofon-Set"
+        location: "Koffer"
+        manual_url: null
+
+  - id: "OTH01"
+    category: "extension-tube"
+    availability: true
+    type: "extension-tube"
+    brand: "Example"
+    model: "10 mm extension tube"
+    description: "Adds extension between lens and camera for close-up focus."
+    location: "Case"
+    notes: "Example extension tube."
+    translations:
+      de:
+        description: "Erhöht den Abstand zwischen Objektiv und Kamera für Nahaufnahmen."
+        location: "Koffer"
+        notes: "Beispiel-Zwischenring."
+
+  - id: "LGT01"
+    category: "flash"
+    availability: true
+    type: "flash"
+    brand: "Example"
+    model: "Compact flash"
+    description: "Camera-mounted flash."
+    location: "Case"
+    translations:
+      de:
+        description: "Aufsteckblitz für die Kamera."
+        location: "Koffer"
+
+  - id: "NRG01"
+    category: "battery"
+    availability: true
+    brand: "Example"
+    model: "Camera battery"
+    description: "Rechargeable camera battery."
+    location: "Case"
+    notes: "Example count: two batteries of this type."
+    translations:
+      de:
+        description: "Wiederaufladbarer Kameraakku."
+        location: "Koffer"
+        notes: "Beispielmenge: zwei Akkus dieses Typs."

@@ -7,7 +7,7 @@
       .filter(item => category(item) in ("camera", "camera-body", "body"))
       .sorted(key: item => (
         sort-text(field(item, "mount")),
-        sort-text(field(item, "location")),
+        sort-text(display-field(item, "location")),
         megapixel-sort(item),
         sort-text(field(item, "brand")),
         sort-text(field(item, "model")),

@@ -11,10 +11,9 @@
   availability: true
   brand: "Example"
   model: "Mount adapter"
+  description: "Adapts one lens mount to another."
+  location: "Box"
   translations:
-    en:
-      description: "Adapts one lens mount to another."
-      location: "Box"
     de:
       description: "Adaptiert ein Objektivbajonett an ein anderes."
       location: "Box"
@@ -28,10 +27,9 @@
   model: "USB microphone"
   specs:
     output_connector: "USB-C"
+  description: "Desktop microphone"
+  location: "Box"
   translations:
-    en:
-      description: "Desktop microphone"
-      location: "Box"
     de:
       description: "Tischmikrofon"
       location: "Box"
@@ -44,13 +42,53 @@
   model: "Wireless microphone"
   specs:
     rx_output: "3.5mm TRS"
+  description: "Wireless microphone set"
+  location: "Case"
   image_path: ##
   translations:
-    en:
-      description: "Wireless microphone set"
-      location: "Case"
-      manual_url: ##
     de:
+      manual_url: ##
       description: "Funkmikrofon-Set"
       location: "Koffer"
-      manual_url: ##
+
+- id: "OTH01"
+  category: "extension-tube"
+  availability: true
+  type: "extension-tube"
+  brand: "Example"
+  model: "10 mm extension tube"
+  description: "Adds extension between lens and camera for close-up focus."
+  location: "Case"
+  notes: "Example extension tube."
+  translations:
+    de:
+      description: "Erhöht den Abstand zwischen Objektiv und Kamera für Nahaufnahmen."
+      location: "Koffer"
+      notes: "Beispiel-Zwischenring."
+
+- id: "LGT01"
+  category: "flash"
+  availability: true
+  type: "flash"
+  brand: "Example"
+  model: "Compact flash"
+  description: "Camera-mounted flash."
+  location: "Case"
+  translations:
+    de:
+      description: "Aufsteckblitz für die Kamera."
+      location: "Koffer"
+
+- id: "NRG01"
+  category: "battery"
+  availability: true
+  brand: "Example"
+  model: "Camera battery"
+  description: "Rechargeable camera battery."
+  location: "Case"
+  notes: "Example count: two batteries of this type."
+  translations:
+    de:
+      description: "Wiederaufladbarer Kameraakku."
+      location: "Koffer"
+      notes: "Beispielmenge: zwei Akkus dieses Typs."

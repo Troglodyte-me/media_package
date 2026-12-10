@@ -12,8 +12,7 @@
 #assert(static-text.at("global").at("en", default: none) != none, message: "Static text must include English global copy.")
 #assert(static-text.at("global").at(print-locale, default: none) != none, message: "Static text has no global copy for the selected print locale.")
 
-// Change: 
-//  - add the exposure_triangle.svg (after creating it) as new page 1, push the existing pages accordingly back and keep the current optional frontpage/preamble "Project and usage notice"where it is (as unnumbered page, infront of everything else.)
+// The first numbered content page follows the optional notice and blank reverse.
 
 #let category-inputs = (
   ("cameras", "inventory_cameras.yaml"),
@@ -69,18 +68,24 @@
   item.at(key, default: none)
 }
 #let current-localized-field(item, key) = {
-  let local = item.at("translations", default: (:)).at(print-locale, default: (:))
-  if key in local { return local.at(key) }
   let id = str(item.at("id", default: ""))
   let legacy-id = if id.match(regex("^[A-Z]{3}[0-9]+$")) != none {
     lower(id.slice(0, 3)) + "-" + id.slice(3)
   } else { id }
-  let legacy-gear = translations.at(print-locale, default: (:)).at("gear", default: (:))
-  for fields in (legacy-gear.at(id, default: (:)), legacy-gear.at(legacy-id, default: (:))) {
-    if key in fields { return fields.at(key) }
+  for locale in (print-locale, "en") {
+    let local = item.at("translations", default: (:)).at(locale, default: (:))
+    if key in local { return local.at(key) }
+    let legacy-gear = translations.at(locale, default: (:)).at("gear", default: (:))
+    for fields in (legacy-gear.at(id, default: (:)), legacy-gear.at(legacy-id, default: (:))) {
+      if key in fields { return fields.at(key) }
+    }
   }
   let source = item.at(key, default: none)
-  if type(source) == dictionary { source.at(print-locale, default: none) } else { source }
+  if type(source) == dictionary {
+    source.at(print-locale, default: source.at("en", default: none))
+  } else {
+    source
+  }
 }
 #let display-field(item, key) = {
   let value = localized-field(item, key)

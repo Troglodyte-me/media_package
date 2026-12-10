@@ -13,11 +13,13 @@
   model: "UV filter"
   filter_type: "UV"
   filter_thread: 37
+  location: "Box"
+  description: "Protects against ultraviolet light."
   translations:
-    en:
-      location: "Box"
     de:
       location: "Box"
+      description: "UV-Schutzfilter."
+
 - id: "FLT02"
   category: "thread-adapter"
   availability: true
@@ -26,11 +28,12 @@
   filter_type: "adapter"
   filter_thread: 37
   outer_thread: 46
+  location: "Box"
+  description: "Adapts a smaller filter thread to a larger one."
   translations:
-    en:
-      location: "Box"
     de:
       location: "Box"
+      description: "Passt ein kleineres Filtergewinde an ein größeres an."
 
 - id: "FLT03"
   category: "iris"
@@ -39,11 +42,12 @@
   model: "Iris"
   filter_type: "Iris"
   filter_thread: 37
+  location: "Case"
+  description: "Mechanical diaphragm."
   translations:
-    en:
-      location: "Case"
     de:
       location: "Koffer"
+      description: "Mechanische Irisblende."
 
 - id: "FLT04"
   category: "hood"
@@ -52,8 +56,9 @@
   model: "Lens hood"
   filter_type: "Hood"
   filter_thread: 37
+  location: "Box"
+  description: "Shields the lens from stray light."
   translations:
-    en:
-      location: "Box"
     de:
       location: "Box"
+      description: "Schützt das Objektiv vor Streulicht."

@@ -10,6 +10,7 @@
 #import "@preview/tiaoma:0.3.0": qrcode
 #import "support/inventory_common.typ": *
 #import "support/print_notice.typ": print-notice
+#import "support/sections/exposure_triangle.typ": render-exposure-triangle
 #import "support/sections/cameras.typ": render-cameras
 #import "support/sections/lenses.typ": render-lenses
 #import "support/sections/accessories.typ": render-accessories
@@ -54,6 +55,8 @@
   #pagebreak()
 ]
 
+#render-exposure-triangle()
+#pagebreak()
 #render-cameras()
 #pagebreak()
 #render-lenses()

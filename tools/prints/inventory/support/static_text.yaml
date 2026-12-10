@@ -225,3 +225,15 @@ cards:
     image-source: "Bild"
     icon-source: "Icon"
     manual-source: "Anleitung"
+
+exposure:
+  en:
+    exposure-kicker: "Camera basics"
+    exposure-title: "The exposure triangle"
+    exposure-description: "A one-stop change in one setting can be balanced by a one-stop change in another."
+    exposure-effects: "Aperture affects depth of field · shutter speed affects motion blur · ISO affects image noise."
+  de:
+    exposure-kicker: "Kameragrundlagen"
+    exposure-title: "Das Belichtungsdreieck"
+    exposure-description: "Eine Stufenänderung bei einer Einstellung lässt sich durch eine Stufe bei einer anderen ausgleichen."
+    exposure-effects: "Die Blende beeinflusst die Schärfentiefe · die Verschlusszeit die Bewegungsunschärfe · ISO das Bildrauschen."
