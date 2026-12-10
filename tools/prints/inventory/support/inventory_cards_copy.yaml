@@ -1,0 +1,26 @@
+# User-facing card labels. Keep every supported locale in the same key structure.
+# AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied.
+en:
+  no-image: "No image supplied"
+  remote-image: "Remote image not embedded"
+  image-credit: "Image credit required"
+  no-icon: "No icon supplied"
+  remote-icon: "Remote icon not embedded"
+  icon-credit: "Icon credit required"
+  manual: "Manual"
+  no-manual: "No manual URL supplied"
+  invalid-manual: "Manual URL must be an HTTP(S) link"
+  image-source: "Image"
+  icon-source: "Icon"
+de:
+  no-image: "Kein Bild angegeben"
+  remote-image: "Externes Bild nicht eingebettet"
+  image-credit: "Bildnachweis erforderlich"
+  no-icon: "Kein Icon angegeben"
+  remote-icon: "Externes Icon nicht eingebettet"
+  icon-credit: "Icon-Nachweis erforderlich"
+  manual: "Anleitung"
+  no-manual: "Keine Anleitungs-URL angegeben"
+  invalid-manual: "Anleitungs-URL muss ein HTTP(S)-Link sein"
+  image-source: "Bild"
+  icon-source: "Icon"

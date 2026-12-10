@@ -4,7 +4,21 @@
 Change: 
     Overall goal: draw an exposure triangle diagram 
 
+    Sources of inspiration for the final result: 
+        - classic clean black/white style example: https://photographylife.com/cdn-cgi/imagedelivery/GrQZt6ZFhE4jsKqjDEtqRA/photographylife.com/2016/11/triangle.jpg/w=768
+        - example with a contrast color: https://i0.wp.com/actioncamera.blog/wp-content/uploads/2017/02/triangle.png?fit=1400%2C1400&ssl=1
+        - no icons, symbols or visial metaphors; just text: https://photographypro.com/wp-content/uploads/2017/11/exposure-triangle-diagram2-300x271@2x.png
+        - no triangle, but decent depiction of the exposure triangle concept: https://fotofreunde-nabburg.de/wp-content/uploads/2000/01/CheatcardV2_90x50mm.png
+        - visually very pleasing and clean example by Nikon: https://www.nikon.co.uk/globalassets/digizuite/199699-en-technical_cedar_exposure-triangle-vF025617FA4F1.jpg/OptimizelyDesktop
+        - different visual interpretations of the exposure triangle, though still maintaining clarity and minimalism: https://creativeraw.com/wp-content/uploads/2021/02/exposure-triangle-photography-explained-1-1024x941.jpg
+        - much more detail and descriptive explanation of the exposure triangle: https://petapixel.com/assets/uploads/2017/03/exposuretrianglediagram.jpg
+        - tons of variations in color and explanations gathered on one site with an all encompassing overview: https://capturetheatlas.com/exposure-triangle-explained-photography/
+        - very clean, textual detailed, visually minimalistic: https://www.luminary.org.uk/wp-content/uploads/2022/07/Exposure-Triangle-Learn-Photography.png
+        - a different approach to visualizing the exposure triangle: https://images.squarespace-cdn.com/content/v1/5013f4b2c4aaa4752ac69b17/73c8c178-e294-4ddb-94bd-910b51de168c/exposure+triangle+what+is+exposure
+
+
 Step 0a: style
+    -> use the above inspiration sources to guide the design and visual representation of the exposure triangle diagram, but stick to the guidance given here (below) rather than imitating them directly
     - use a clean and minimalistic style
     - use consistent line thickness
     - use a limited color palette for clarity:
@@ -30,7 +44,20 @@ Step 0a: style
             -> ensure that the visual cues and symbols used are universally recognizable and easily interpretable by the audience
         -> review the overall composition from the perspective of a lay audience to ensure that the exposure triangle is accurately and effectively communicated through the visual elements and cues
             -> question symbolism and visual metaphors used to represent the exposure parameters, ensuring they are intuitive and accurately convey the intended concepts
-            -> run the design process as an iterative cycle, continuously reviewing and refining the visual representation to ensure clarity, accuracy, and alignment with the overall project style
+            -> run the design process as an iterative cycle, continuously reviewing and refining the visual representation to ensure clarity, accuracy, and alignment with the overall project style^
+        -> if you use inspiration or elements from external sources, ensure that they are properly credited and comply with copyright and licensing requirements
+            -> ideally use open source or freely licensed elements that allow for modification and reuse
+            -> examples: 
+                        - https://iconoir.com/ -> visually very like what I envision in regards to lines, simplicity and abstraction
+                        - https://phosphoricons.com/ -> similar iconoir, but smother lines with less detail
+                        - https://uxwing.com/ -> more detailed and realistic icons, with very thin lines compared to iconoir and phosphoricons
+                        - https://tabler.io/icons -> quite thick lines, a bit more comic-y and pleasantly humorous in style
+                        - https://lucide.dev/icons/ -> very similar to phosphoricons
+                        - https://freeicons.io/ -> a wide variety of icons with different styles, generally simple and easy to integrate
+                        - https://skillicons.dev/ -> colored skill icons, visually very nice but wrong style - worth investigating for inspiration but not for direct use
+                        - https://emojipedia.org/ -> for exploring and referencing emojis, including fire fighting related ones
+                        - 🚒🧯🧑‍🚒🔥 -> fire fighting related emojis as provided through MS Windows11 (probably not free)
+
 
 Step 0b: sub-elements
     - the overall composition requires a broad number of sub-elements to effectively illustrate the exposure triangle concepts (aperture, shutter speed, ISO) and their interactions
@@ -103,9 +130,10 @@ Step 2b: Speed -> final composition
         - each scene should be drawn from the same viewpoint, in a stylized manner
         - each scene should look visually distinct in terms of motion blur as well as exposure but otherwise the same from the other 4 scenes -> the audience should gain the idea, its the same scene in different settings and be able to easily assume the shutter speed across the different representations
         - each scene consist of the same elements, arranged in the same way, with only the shutter speed affecting the visual outcome
-          - something moving, like an animal or a person -> will show motion blur depending on shutter speed
+          - something slowly moving, like an animal or a person -> will show motion blur depending on shutter speed
+          - something moving faster with a glowing/reflecting on it, like a person running with reflectors or a car with lights on -> will show more pronounced motion blur that can make an object disappear but more importantly the light becoming streaked and elongated depending on the shutter speed
           - something still, like a tree or a building -> will remain sharp regardless of shutter speed
-          - something glowing, like a lamp or a fire -> will show varying intensity depending on shutter speed
+          - something glowing/reflecting standing still, like a lamp or a fire -> will show varying intensity depending on shutter speed
         - the scene should be more bright as the shutter speed decreases, reflecting the increased exposure time; while it should be darker as the shutter speed increases, reflecting the decreased exposure time
 
 Step 2c: Speed put together:
@@ -121,6 +149,7 @@ Step 3a: ISO -> visual representation
         - the representation should be stylized and consistent in viewpoint
         - the representation should clearly indicate the difference in ISO settings through varying levels of detail and intricacy
         - the elements in the representation should remain the same, with the the exception of ISO levels being represented by the level of detail and intricacy in the drawing
+            -> you may use the visual representation of ISO from this image as a reference/inspiration: https://images.squarespace-cdn.com/content/v1/5013f4b2c4aaa4752ac69b17/226b814d-5e66-44ed-9e2c-c2353ba147e9/what+is+exposure
             - draw a computer chip or sensor or analog film as the main element to represent ISO visually
             - draw it more detailed (aka more intricate lines for components/crystal structure) to represent a higher sensitivity/ISO setting
         - the audience should be able to easily understand the relationship between ISO settings and the sensitivity of the medium to capture light
@@ -177,6 +206,7 @@ Step 5: Exposure -> final composition with ISO and aperture
             -> the overall composition should maintain a consistent viewpoint and style with the other SVG files, ensuring visual harmony across the set
         - on top of each corner should be the representative visual element indicating the respective setting (see 3c "ISO", 1c "aperture", 2c "shutter speed") and label them accordingly
             -> each representation should be rotated around the center of the triangle, to allow a reader turning the image to read from the center the respective elements and labels correctly
+            -> unlike other exposure representations, the elements here should be positioned above the corners as well as in parallel and opposite of the sides rather than directly on top of the lines
         - between the corners there should be visual indicators showing the interaction between the respective settings, such as arrows or lines connecting the elements to illustrate their relationship
             -> in the middle of the triangle should be a visual representation of exposure, indicating how the three settings interact to affect the final exposure (e.g. one of the SVG from 4b "exposure meters")
 -->
