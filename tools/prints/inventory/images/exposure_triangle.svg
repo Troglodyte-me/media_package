@@ -1,210 +1,126 @@
-<!-- 
-Change: 
-    Overall goal: draw an exposure triangle diagram 
-
-    Sources of inspiration for the final result: 
-        - classic clean black/white style example: https://photographylife.com/cdn-cgi/imagedelivery/GrQZt6ZFhE4jsKqjDEtqRA/photographylife.com/2016/11/triangle.jpg/w=768
-        - example with a contrast color: https://i0.wp.com/actioncamera.blog/wp-content/uploads/2017/02/triangle.png?fit=1400%2C1400&ssl=1
-        - no icons, symbols or visial metaphors; just text: https://photographypro.com/wp-content/uploads/2017/11/exposure-triangle-diagram2-300x271@2x.png
-        - no triangle, but decent depiction of the exposure triangle concept: https://fotofreunde-nabburg.de/wp-content/uploads/2000/01/CheatcardV2_90x50mm.png
-        - visually very pleasing and clean example by Nikon: https://www.nikon.co.uk/globalassets/digizuite/199699-en-technical_cedar_exposure-triangle-vF025617FA4F1.jpg/OptimizelyDesktop
-        - different visual interpretations of the exposure triangle, though still maintaining clarity and minimalism: https://creativeraw.com/wp-content/uploads/2021/02/exposure-triangle-photography-explained-1-1024x941.jpg
-        - much more detail and descriptive explanation of the exposure triangle: https://petapixel.com/assets/uploads/2017/03/exposuretrianglediagram.jpg
-        - tons of variations in color and explanations gathered on one site with an all encompassing overview: https://capturetheatlas.com/exposure-triangle-explained-photography/
-        - very clean, textual detailed, visually minimalistic: https://www.luminary.org.uk/wp-content/uploads/2022/07/Exposure-Triangle-Learn-Photography.png
-        - a different approach to visualizing the exposure triangle: https://images.squarespace-cdn.com/content/v1/5013f4b2c4aaa4752ac69b17/73c8c178-e294-4ddb-94bd-910b51de168c/exposure+triangle+what+is+exposure
-
-
-Step 0a: style
-    -> use the above inspiration sources to guide the design and visual representation of the exposure triangle diagram, but stick to the guidance given here (below) rather than imitating them directly
-    - use a clean and minimalistic style
-    - use consistent line thickness
-    - use a limited color palette for clarity:
-        -> black as primary color
-        -> white for outlines
-        -> use alpha transparency / no background
-        -> avoid any other colors, unless absolutely necessary. In those cases refer to the standard colors specified in the style guide (see "design_tokens.typ")
-    - keep the overall design simple and uncluttered
-        -> refer to camera_gear_assembly.svg as primary reference for a visual and graphic style
-        -> refer to perception_length.svg as secondary reference for a clean and minimalistic style
-    - the szenes should be composed of icon- or emoticon-like elements (smilies, persons, trees, buildings) 
-        -> reinterpreted and stylized to fit the minimalistic and clean visual style of the overall project 
-        -> maintain copyright/trademark compliance by using open source base elements, and then reinterpreting and stylizing them to fit the needs of the project
-        -> try to stick to the theme of the project (photography, camera equipment, fire fighting)
-    - run a fact-check on the visual and technical accuracy of the exposure triangle representation, ensuring that the relationships between aperture, shutter speed, and ISO are correctly depicted and consistent with real-world photography principles
-        -> verify that the visual representation of aperture, shutter speed, and ISO accurately reflects their impact on exposure, depth of field, and image quality according to established photography principles 
-        -> keep in mind the practical implications of each setting on the final image quality, ensuring that the visual representation aligns with real-world photography outcomes
-        -> ensure that the visual representation of the exposure triangle is intuitive and easily understandable for the audience, effectively conveying the interplay between aperture, shutter speed, and ISO in determining the final image exposure and quality
-            -> keep it simple and clear, avoiding unnecessary complexity that could confuse the audience
-            -> consider adding visual cues or annotations to highlight the relationships between the different exposure parameters and their effects on the final image quality
-            -> ensure that any annotations or visual cues are clear, concise, and do not clutter the overall composition, maintaining the minimalistic and clean visual style of the project
-            -> avoid text labels, relying instead on visual cues and symbols to convey information
-            -> ensure that the visual cues and symbols used are universally recognizable and easily interpretable by the audience
-        -> review the overall composition from the perspective of a lay audience to ensure that the exposure triangle is accurately and effectively communicated through the visual elements and cues
-            -> question symbolism and visual metaphors used to represent the exposure parameters, ensuring they are intuitive and accurately convey the intended concepts
-            -> run the design process as an iterative cycle, continuously reviewing and refining the visual representation to ensure clarity, accuracy, and alignment with the overall project style^
-        -> if you use inspiration or elements from external sources, ensure that they are properly credited and comply with copyright and licensing requirements
-            -> ideally use open source or freely licensed elements that allow for modification and reuse
-            -> examples: 
-                        - https://iconoir.com/ -> visually very like what I envision in regards to lines, simplicity and abstraction
-                        - https://phosphoricons.com/ -> similar iconoir, but smother lines with less detail
-                        - https://uxwing.com/ -> more detailed and realistic icons, with very thin lines compared to iconoir and phosphoricons
-                        - https://tabler.io/icons -> quite thick lines, a bit more comic-y and pleasantly humorous in style
-                        - https://lucide.dev/icons/ -> very similar to phosphoricons
-                        - https://freeicons.io/ -> a wide variety of icons with different styles, generally simple and easy to integrate
-                        - https://skillicons.dev/ -> colored skill icons, visually very nice but wrong style - worth investigating for inspiration but not for direct use
-                        - https://emojipedia.org/ -> for exploring and referencing emojis, including fire fighting related ones
-                        - 🚒🧯🧑‍🚒🔥 -> fire fighting related emojis as provided through MS-Win11 (probably not free); colors and too many fine detail make them less suitable for the minimalistic visual style of the project. However, the general idea of using simple and recognizable symbols like these can be adapted for the project's visual style.
-
-
-Step 0b: sub-elements
-    - the overall composition requires a broad number of sub-elements to effectively illustrate the exposure triangle concepts (aperture, shutter speed, ISO) and their interactions
-        -> ensure that the interactions between aperture, shutter speed, and ISO are visually represented, showing how changes in one parameter affect the overall exposure and depth of field
-        -> consider building a file structure that allows for easy combination and manipulation of the sub-elements representing aperture, shutter speed, and ISO, so that different exposure scenarios can be illustrated effectively
-        -> integrate/import the sub-elements from file, rather than redrawing them each time
-    - before starting to build anything, build an index of all required sub-elements, including lenses with different aperture settings, shutter speed indicators, and ISO representations, as well as the elements for the composition such as foreground, midground, and background elements
-        -> this index will serve as a reference for all the sub-elements needed, ensuring consistency and completeness throughout the illustration process
-        -> update the index as new sub-elements are created or discovered, keeping it current throughout the illustration process
-        -> ensure that each element as well as each sub-element is designed to be modular and easily reusable in different compositions
-        -> consider creating a naming convention for the sub-elements to facilitate easy identification and retrieval during the illustration process
-        -> evaluate the completeness and quality of the sub-elements regularly to ensure they meet the requirements of the overall composition and the visual style of the project
-    - iterate over each sub-element in the index
-        -> ensure that each sub-element is correctly represented and meets the visual and functional requirements
-        -> make adjustments or refinements to the sub-elements as needed to maintain consistency and quality across the illustration process
-    - the illustrations consist of three larger elements, representing each setting and its effect on the overall exposure and depth of field. The overall composition of each element should look similar to this: 
-            a1 a2 a3 a4 a5
-            ------------->
-            b1 b2 b3 b4 b5
-        -> the order of the sub-elements should always follow the same logical progression, from a over- to under-exposed depending on the aperture, shutter speed, and ISO settings -> this will help the audience intuitively understand the relationship between the different exposure parameters and their effect on the overall image
-
-    ---------------------------------------
-
-Step 1a: Aperture -> lenses
-    draw 5 times a lens with a different aperture setting / iris in different closure/openness positions
-        - each lens should be saved as a separate SVG file with a descriptive name indicating its aperture setting
-        - each lens should have a different aperture setting, stepped in standard f-stop increments resulting in (roughly) regular differences
-        - each lens should have a 7 blades iris, and a visible outer ring representing the lens barrel
-        - each lens should be drawn from the front view, in a stylized manner
-        - each lens should look visually distinct in terms of its aperture opening but otherwise the same from the other 6 lenses -> the audience should gain the idea, its the same lens in different setting and be able to easily assume the aperture settings across the different representations
-
-Step 1b: Aperture -> final composition
-    draw 5 times the final composition showing the effect of different aperture settings
-        - each composition should be saved as a separate SVG file with a descriptive name indicating its aperture setting
-        - each composition should be drawn from the same viewpoint, in a stylized manner
-        - the composition should look visually distinct in terms of focus but otherwise the same from the other compositions -> the audience should gain the idea, its the same scene in different settings and be able to easily assume the aperture increased/decreased settings across the different representations
-        - the composition should become slightly more dark as the aperture increases; and vice versa, slightly brighter as the aperture decreases -> the audience should be able to perceive the change in exposure caused by the varying aperture settings
-        - the composition should be clearly visible in high aperture settings, while varying degrees of out-of-focus blur should be noticeable in lower aperture settings especially for elements more distant from the focal plane
-        - the composition consist of the same elements, arranged in the same way, with only the aperture affecting the visual outcome (see above)
-          - one something too close to be in focus, like a fence or grass
-          - one something in focus -> like a person (or fire fighter in this case)
-          - two somethings out of focus in various distances -> like a background element such as trees and buildings, in contrast mountains or a forrest in the far distance
-        - the audience should be able to easily perceive the depth of field effect caused by the varying aperture settings, understanding which elements are in focus and which are out of focus
-
-Step 1c: Aparture put together:
-    - draw a volume meter (a low triangle lying flat), growing from zero on one side to full on the other as a flat axis -> representing the rising aperture setting as well as much light (bright exposure) versus little light (dark exposure)
-    - on one side of the triangle, indicate the high aperture with the respective high f-stop value below and the high aperture composition on top; then move along the axis to set the medium and low aperture settings accordingly, with their respective f-stop values and compositions till the low aperture at the other end of the axis.
-    - the orientation of the meter should clearly show the progression of aperture settings from high to low along the flat axis, with the corresponding compositions visually represented above each point on the axis
-    - the audience should be able to easily understand the relationship between aperture settings and the resulting compositions, gaining a clear visual representation of how aperture affects the scene
-
-    ---------------------------------------
-
-Step 2a: Speed -> shutter speed
-    draw 5 times the shutter speed representation showing the effect of different shutter speed settings
-        - each shutter speed should be saved as a separate SVG file with a descriptive name indicating its shutter speed
-        - each shutter speed should have a different setting, stepped in visible increments resulting in (roughly) regular differences
-        - each shutter speed should be drawn from the same viewpoint, in a stylized manner
-        - each shutter speed should look visually distinct 
-        - each shutter speed representation consist of the same elements, arranged in the same way, with only the shutter speed affecting the visual outcome
-          - a stopwatch, clock or something indicating time in a meaningful visible way (potentially gradually increasing or decreasing to show the passage of time)
-          - an indication of time range; example: 
-            -> an arm/pointer on the watch face indicating the shutter speed, followed by an rounded arc-line or angle coloration following the time on the watch face from the top to the position of the pointer finger
-            -> the finger pointing close to the top indicating a fast shutter speed; the finger pointing close to the bottom indicating a slow shutter speed
-        - the audience should be able to easily perceive the effect of different shutter speeds on the passage of time, understanding which settings correspond to fast or slow shutter speeds
-
-Step 2b: Speed -> final composition
-    draw 5 scenes under different shutter speed settings
-        - each scene should be saved as a separate SVG file with a descriptive name indicating its shutter speed
-        - each scene should have a different shutter speed, stepped in visible increments resulting in (roughly) regular differences
-        - each scene should be drawn from the same viewpoint, in a stylized manner
-        - each scene should look visually distinct in terms of motion blur as well as exposure but otherwise the same from the other 4 scenes -> the audience should gain the idea, its the same scene in different settings and be able to easily assume the shutter speed across the different representations
-        - each scene consist of the same elements, arranged in the same way, with only the shutter speed affecting the visual outcome
-          - something slowly moving, like an animal or a person -> will show motion blur depending on shutter speed
-          - something moving faster with a glowing/reflecting on it, like a person running with reflectors or a car with lights on -> will show more pronounced motion blur that can make an object disappear but more importantly the light becoming streaked and elongated depending on the shutter speed
-          - something still, like a tree or a building -> will remain sharp regardless of shutter speed
-          - something glowing/reflecting standing still, like a lamp or a fire -> will show varying intensity depending on shutter speed
-        - the scene should be more bright as the shutter speed decreases, reflecting the increased exposure time; while it should be darker as the shutter speed increases, reflecting the decreased exposure time
-
-Step 2c: Speed put together:
-    - draw a volume meter (a low triangle lying flat), growing from zero on one side to full on the other as a flat axis -> representing the rising waiting time
-    - on the flat side of the triangle, indicate the high shutter speed with the respective low time value below and the high sharp composition on top; then move along the axis to set the medium and low shutter speed settings accordingly, with their respective time values and compositions till the low shutter speed at the end of the axis.
-    - the triangle should clearly show the progression of shutter speed settings from high to low along the flat axis, with the corresponding compositions visually represented above each point on the axis
-    - the audience should be able to easily understand the relationship between shutter speed settings and the resulting compositions, gaining a clear visual representation of how shutter speed affects the scene
-
-    ---------------------------------------
-
-Step 3a: ISO -> visual representation
-    draw 5 visual representations of ISO settings, orientate the representation vaguely on the idea of the crystal density on a vintage analog film sensor photo film
-        - the representation should be stylized and consistent in viewpoint
-        - the representation should clearly indicate the difference in ISO settings through varying levels of detail and intricacy
-        - the elements in the representation should remain the same, with the the exception of ISO levels being represented by the level of detail and intricacy in the drawing
-            -> you may use the visual representation of ISO from this image as a reference/inspiration: https://images.squarespace-cdn.com/content/v1/5013f4b2c4aaa4752ac69b17/226b814d-5e66-44ed-9e2c-c2353ba147e9/what+is+exposure
-            - draw a computer chip or sensor or analog film as the main element to represent ISO visually
-            - draw it more detailed (aka more intricate lines for components/crystal structure) to represent a higher sensitivity/ISO setting
-        - the audience should be able to easily understand the relationship between ISO settings and the sensitivity of the medium to capture light
-
-Step 3b: ISO -> final composition
-    draw 5 scenes under different ISO settings
-        - each ISO setting should be represented by a different level of noise or grain
-        - each scene should be saved as a separate SVG file with a descriptive name indicating its ISO setting
-        - each scene should have a different ISO setting, stepped in (standard) increments resulting in (roughly) regular differences
-        - each scene should be drawn from the same viewpoint, in a stylized manner
-        - each scene should look visually distinct in terms of noise/grain but otherwise the same from the other 4 scenes -> the audience should gain the idea, its the same scene in different settings and be able to easily assume the ISO across the different representations
-        - each scene should look visually distinct in terms of brightness/darkness but otherwise the same from the other 4 scenes -> the audience should gain the idea, its the same scene in different settings and be able to easily assume the ISO across the different representations
-        - each scene consists of the same elements, arranged in the same way, with only the ISO affecting the visual outcome
-          - some simple scene preferably (implicitly) indoors, like a person sitting at a table (e.g. like a news presenter) or people standing upright (e.g. dancing with a bar in the background)
-          - the scene should be more noisy/grainy as well as less contrasty/colorful as the ISO increases, reflecting the increased sensitivity; while it should be cleaner and more contrasty/colorful as the ISO decreases, reflecting the lower sensitivity
-          - the scene should be more bright as the ISO increases, reflecting the increased sensitivity; while it should be darker as the ISO decreases, reflecting the lower sensitivity
-        - the audience should be able to easily understand the relationship between ISO settings and the resulting visual characteristics of the scene, gaining a clear visual representation of how ISO affects noise, contrast, color, and brightness
-
-Step 3c: ISO put together:
-    - draw a triangle lying flat (like a volume meter), growing from zero on one side to full on the other as a flat axis -> representing the rising waiting time
-    - on the flat side of the triangle, indicate the low ISO with the respective low grain / high contrast picture below and the corresponding composition on top; then move along the axis to set the medium and high ISO settings accordingly, with their respective time values and compositions till the high ISO at the end of the axis.
-    - the triangle should clearly show the progression of ISO settings from low to high along the flat axis, with the corresponding compositions visually represented above each point on the axis
-    - the audience should be able to easily understand the relationship between ISO settings and the resulting compositions, gaining a clear visual representation of how ISO affects the scene
-
-    ---------------------------------------
-
-Step 4a: Exposure -> final composition
-    draw a visual representation of exposure
-        - each exposure setting should be represented by a different level of brightness or light intensity
-        - the representation should be stylized and consistent in viewpoint
-        - the representation should clearly indicate the difference in exposure settings through visual brightness
-        - the elements in the representation should remain the same, with only the exposure affecting the visual outcome
-            - draw a scene with a light source and objects to represent exposure visually
-            - adjust the brightness of the scene to represent different exposure settings
-
-Step 4b: Exposure -> setting
-    draw 5 exposure meters 
-        - each meter should represent a different exposure setting
-        - each meter should be saved as a separate SVG file with a descriptive name indicating its exposure setting
-        - each meter should have a consistent design and viewpoint
-        - each meter should clearly indicate the difference in exposure settings through visual brightness
-        - the elements in the meter should remain the same, with only the exposure affecting the visual outcome
-        - the meter should run from balanced in the middle to little and high over- and under-exposure at the ends
-
-    ---------------------------------------
-
-Step 5: Exposure -> final composition with ISO and aperture
-    imagine an (invisible) triangle representing the relationship between ISO, aperture, and exposure
-        - each corner of the triangle should represent one of the three settings (ISO, aperture, exposure)
-            -> each side should have the same length, each corner the same angle
-            -> the final design should be stylized and consistent to the other SVG files, so they compliment each other
-            -> the visual representation should clearly indicate the interaction between the three settings
-        - the triangle should be coded and saved as an SVG file (here) with a descriptive name
-            -> the overall composition should maintain a consistent viewpoint and style with the other SVG files, ensuring visual harmony across the set
-        - on top of each corner should be the representative visual element indicating the respective setting (see 3c "ISO", 1c "aperture", 2c "shutter speed") and label them accordingly
-            -> each representation should be rotated around the center of the triangle, to allow a reader turning the image to read from the center the respective elements and labels correctly
-            -> unlike other exposure representations, the elements here should be positioned above the corners as well as in parallel and opposite of the sides rather than directly on top of the lines
-        - between the corners there should be visual indicators showing the interaction between the respective settings, such as arrows or lines connecting the elements to illustrate their relationship
-            -> in the middle of the triangle should be a visual representation of exposure, indicating how the three settings interact to affect the final exposure (e.g. one of the SVG from 4b "exposure meters")
--->
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by scripts/generate_exposure_assets.py. Edit the generator. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="545"
+     viewBox="0 0 620 545" role="img">
+  <title>Exposure triangle</title>
+  <desc>Aperture, shutter speed and ISO balance the exposure meter at the center.</desc>
+  <defs>
+    <filter id="soft-focus" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4"
+            orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <g stroke="#111111" stroke-width="2.5" stroke-linecap="round"
+     stroke-linejoin="round" fill="none">
+<path d="M310,87 L115,425 L505,425 Z" stroke-width="3.5"/>
+<path d="M280,154 L143,378" marker-end="url(#arrow)" stroke-width="1.8"/>
+<path d="M165,425 H442" marker-end="url(#arrow)" stroke-width="1.8"/>
+<path d="M480,378 L340,151" marker-end="url(#arrow)" stroke-width="1.8"/>
+<path d="M310,143 L310,244 M155,405 L258,330 M465,405 L362,330" marker-end="url(#arrow)" stroke-width="1.8"/>
+<circle cx="310" cy="105" r="54" fill="white" stroke-width="3"/>
+<circle cx="115" cy="425" r="54" fill="white" stroke-width="3"/>
+<circle cx="505" cy="425" r="54" fill="white" stroke-width="3"/>
+<circle cx="310" cy="105" r="40" stroke-width="4"/>
+<circle cx="310" cy="105" r="32.80" stroke-width="1.8"/>
+<polygon points="310.00,82.00 327.98,90.66 332.42,110.12 319.98,125.72 300.02,125.72 287.58,110.12 292.02,90.66" fill="white" stroke-width="2.2"/>
+<path d="M310.00,82.00 L320.70,74.84" stroke-width="1.4"/>
+<path d="M327.98,90.66 L340.25,94.57" stroke-width="1.4"/>
+<path d="M332.42,110.12 L337.02,122.15" stroke-width="1.4"/>
+<path d="M319.98,125.72 L313.44,136.81" stroke-width="1.4"/>
+<path d="M300.02,125.72 L287.27,127.53" stroke-width="1.4"/>
+<path d="M287.58,110.12 L278.22,101.27" stroke-width="1.4"/>
+<path d="M292.02,90.66 L293.10,77.83" stroke-width="1.4"/>
+<circle cx="115" cy="425" r="38" stroke-width="3"/>
+<path d="M115.00,395.36 L115.00,390.04" stroke-width="2.2"/>
+<path d="M129.82,399.33 L132.48,394.72" stroke-width="1.2"/>
+<path d="M140.67,410.18 L145.28,407.52" stroke-width="1.2"/>
+<path d="M144.64,425.00 L149.96,425.00" stroke-width="2.2"/>
+<path d="M140.67,439.82 L145.28,442.48" stroke-width="1.2"/>
+<path d="M129.82,450.67 L132.48,455.28" stroke-width="1.2"/>
+<path d="M115.00,454.64 L115.00,459.96" stroke-width="2.2"/>
+<path d="M100.18,450.67 L97.52,455.28" stroke-width="1.2"/>
+<path d="M89.33,439.82 L84.72,442.48" stroke-width="1.2"/>
+<path d="M85.36,425.00 L80.04,425.00" stroke-width="2.2"/>
+<path d="M89.33,410.18 L84.72,407.52" stroke-width="1.2"/>
+<path d="M100.18,399.33 L97.52,394.72" stroke-width="1.2"/>
+<path d="M115,425 L126.53,404.02" stroke-width="3.2"/>
+<path d="M115,394.60 A30.40,30.40 0 0 1 129.65,398.36" stroke="#555555" stroke-width="3"/>
+<circle cx="115" cy="425" r="3.5" fill="#111111"/>
+<rect x="474.00" y="394.00" width="62.00" height="62.00" rx="5" stroke-width="3"/>
+<path d="M466.00,406.40 L474.00,406.40"/>
+<path d="M466.00,418.80 L474.00,418.80"/>
+<path d="M466.00,431.20 L474.00,431.20"/>
+<path d="M466.00,443.60 L474.00,443.60"/>
+<path d="M536.00,406.40 L544.00,406.40"/>
+<path d="M536.00,418.80 L544.00,418.80"/>
+<path d="M536.00,431.20 L544.00,431.20"/>
+<path d="M536.00,443.60 L544.00,443.60"/>
+<path d="M486.40,386.00 L486.40,394.00"/>
+<path d="M498.80,386.00 L498.80,394.00"/>
+<path d="M511.20,386.00 L511.20,394.00"/>
+<path d="M523.60,386.00 L523.60,394.00"/>
+<path d="M486.40,456.00 L486.40,464.00"/>
+<path d="M498.80,456.00 L498.80,464.00"/>
+<path d="M511.20,456.00 L511.20,464.00"/>
+<path d="M523.60,456.00 L523.60,464.00"/>
+<circle cx="487.64" cy="407.64" r="1.8" fill="#555555"/>
+<circle cx="496.32" cy="407.64" r="1.8" fill="#555555"/>
+<circle cx="505.00" cy="407.64" r="1.8" fill="#555555"/>
+<circle cx="513.68" cy="407.64" r="1.8" fill="#555555"/>
+<circle cx="522.36" cy="407.64" r="1.8" fill="#555555"/>
+<circle cx="487.64" cy="416.32" r="1.8" fill="#555555"/>
+<circle cx="496.32" cy="416.32" r="1.8" fill="#555555"/>
+<circle cx="505.00" cy="416.32" r="1.8" fill="#555555"/>
+<circle cx="513.68" cy="416.32" r="1.8" fill="#555555"/>
+<circle cx="522.36" cy="416.32" r="1.8" fill="#555555"/>
+<circle cx="487.64" cy="425.00" r="1.8" fill="#555555"/>
+<circle cx="496.32" cy="425.00" r="1.8" fill="#555555"/>
+<circle cx="505.00" cy="425.00" r="1.8" fill="#555555"/>
+<circle cx="513.68" cy="425.00" r="1.8" fill="#555555"/>
+<circle cx="522.36" cy="425.00" r="1.8" fill="#555555"/>
+<circle cx="487.64" cy="433.68" r="1.8" fill="#555555"/>
+<circle cx="496.32" cy="433.68" r="1.8" fill="#555555"/>
+<circle cx="505.00" cy="433.68" r="1.8" fill="#555555"/>
+<circle cx="513.68" cy="433.68" r="1.8" fill="#555555"/>
+<circle cx="522.36" cy="433.68" r="1.8" fill="#555555"/>
+<circle cx="487.64" cy="442.36" r="1.8" fill="#555555"/>
+<circle cx="496.32" cy="442.36" r="1.8" fill="#555555"/>
+<circle cx="505.00" cy="442.36" r="1.8" fill="#555555"/>
+<circle cx="513.68" cy="442.36" r="1.8" fill="#555555"/>
+<circle cx="522.36" cy="442.36" r="1.8" fill="#555555"/>
+<circle cx="484.60" cy="426.59" r="1.2" fill="#111111"/>
+<circle cx="514.66" cy="435.43" r="1.2" fill="#111111"/>
+<circle cx="507.03" cy="438.65" r="1.2" fill="#111111"/>
+<circle cx="501.83" cy="421.08" r="1.2" fill="#111111"/>
+<circle cx="488.56" cy="428.90" r="1.2" fill="#111111"/>
+<circle cx="495.59" cy="436.41" r="1.2" fill="#111111"/>
+<circle cx="497.53" cy="405.89" r="1.2" fill="#111111"/>
+<circle cx="523.14" cy="414.05" r="1.2" fill="#111111"/>
+<circle cx="517.07" cy="428.21" r="1.2" fill="#111111"/>
+<circle cx="517.51" cy="445.29" r="1.2" fill="#111111"/>
+<circle cx="310" cy="294" r="61" fill="white" stroke-width="3"/>
+<path d="M256,275 H364" stroke-width="2.5"/>
+<path d="M260,268 V282" stroke-width="1.8"/>
+<text x="260" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" fill="#111111" stroke="none">-2</text>
+<path d="M285,268 V282" stroke-width="1.8"/>
+<text x="285" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" fill="#111111" stroke="none">-1</text>
+<path d="M310,268 V282" stroke-width="1.8"/>
+<text x="310" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#111111" stroke="none">+0</text>
+<path d="M335,268 V282" stroke-width="1.8"/>
+<text x="335" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" fill="#111111" stroke="none">+1</text>
+<path d="M360,268 V282" stroke-width="1.8"/>
+<text x="360" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" fill="#111111" stroke="none">+2</text>
+<circle cx="310" cy="275" r="5.5" fill="#111111"/>
+<text x="310" y="326" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111111" stroke="none">EXPOSURE</text>
+<text x="310" y="345" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#111111" stroke="none">0 EV · balanced</text>
+<text x="310" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#111111" stroke="none">APERTURE</text>
+<text x="310" y="174" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" stroke="none">f/2.8</text>
+<text x="115" y="500" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" stroke="none">SHUTTER SPEED</text>
+<text x="115" y="520" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111111" stroke="none">1/250 s</text>
+<text x="505" y="500" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#111111" stroke="none">ISO</text>
+<text x="505" y="520" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111111" stroke="none">ISO 400</text>
+  </g>
+</svg>
