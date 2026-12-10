@@ -62,6 +62,30 @@ blank reverse. Keep them together when printing double-sided.
   The legacy combined input is checked for schema version 1. All inputs are
   checked for category coverage, ID uniqueness, and boolean availability.
 
+## Schema and interchangeability
+
+The four fictional modular templates and the older combined example use the
+same 14 example IDs, categories and per-item key hierarchy. Each gear record
+keeps English/source values at the top level and puts only locale-specific
+overrides under `translations.<locale>`. Older dated files may also store
+English values under `translations.en`; the renderer accepts both layouts and
+uses the selected locale, English, then the source field as fallback. Keep
+nested camera optics under `lens_specs` and lens details under `specs`. Use
+`focal_length_equiv_35mm` for fixed-camera optics; the older
+`focal_length_equivalent_35mm` spelling is still accepted.
+
+Use YAML booleans for `availability` and `hood_included`. Legacy `yes`/`no`
+strings for `hood_included` remain accepted, but new or edited data should use
+`true`/`false`. Optional fields may be omitted or `null`; measured numbers may
+be integers or decimals. The dated real inventory contains additional optional
+camera, lens, filter and accessory details that are not all displayed by the
+current print layout. Keep those fields if useful: the renderers ignore fields
+that have no corresponding print column, while supported fields follow the
+same record structure.
+Run both modular and combined builds before changing a shared field name or
+nesting level. Use `flash` for camera flashes; continuous/video lights can use
+the generic `other` category until a dedicated display category is added.
+
 ## Layout
 
 - Set `show-table-headings` in `support/inventory_common.typ` to `false` to hide
@@ -82,6 +106,30 @@ blank reverse. Keep them together when printing double-sided.
 - Filters and other thread-mounted accessories form their own section, with
   filters first. Other accessories follow in separately titled tables, starting
   on a new page when both sections contain items.
+- The overview starts with the exposure guide as its first numbered content
+  page. When the notice is enabled, its two unnumbered pages remain in front.
+
+## Exposure guide
+
+The guide shows aperture, shutter speed and ISO at the triangle's vertices,
+with a central exposure meter and a short explanation of each setting's image
+trade-off. It is an educational illustration, not a camera-specific exposure
+calculator. The bilingual main diagrams and 43 reusable component SVGs are
+generated from original vector artwork by
+[`scripts/generate_exposure_assets.py`](scripts/generate_exposure_assets.py).
+Edit the generator rather than hand-editing its generated SVGs.
+
+To regenerate all 45 SVGs or make a review PDF of the component variants, run
+these commands from this directory:
+
+```powershell
+python scripts\generate_exposure_assets.py
+typst compile --root .. support\exposure_preview.typ exposure_preview.pdf
+```
+
+The preview is a support document, not a standalone downloadable inventory.
+Compile the regular overview in both locales to review the actual first-page
+layout.
 
 ## Inventory cards
 

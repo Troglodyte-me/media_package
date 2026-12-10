@@ -238,3 +238,31 @@ accessory pages; this confirmed that the table geometry remains usable for
 realistic text volume. Physical print alignment, QR scanning, manual URL
 destinations, and image/icon rights remain outside what compilation and
 screen rendering can prove.
+
+## Final schema and exposure-guide follow-up: 2026-12-10
+
+The user asked to compare the default templates with actual inventory data,
+repair problems in either input form, align record keys and hierarchy so
+modular and legacy files remain interchangeable, and finish the exposure
+triangle and all its sub-elements as the overview's first content page.
+
+The fictional modular and combined examples now have the same 14 IDs and
+categories and matching per-item key hierarchies. English/source values use
+top-level gear fields in the current examples, German overrides use
+`translations.de`, `hood_included` is boolean in new examples, and
+`focal_length_equiv_35mm` is the canonical fixed-camera key. Renderers retain
+compatibility with legacy yes/no hood strings and the older focal-length key.
+Optional/null real fields and real-only details remain accepted; dated local
+inventory files were kept out of version control. The localized manual-URL
+lookup now also honors documented English fallback while preserving explicit
+null suppression.
+
+The exposure artwork is original SVG generated from
+`scripts/generate_exposure_assets.py`: 43 reusable component illustrations,
+plus English and German triangle diagrams. The notice remains unnumbered in
+front; the triangle is the first numbered content page. Visual review found
+and corrected an SVG text-stroke inheritance problem before completion.
+Typst 0.14.2 successfully built overviews and cards in both languages for
+modular defaults, dated modular data, the combined example, and dated combined
+data. Physical print quality, printer alignment, QR scans, external URLs and
+asset rights still require human checks.

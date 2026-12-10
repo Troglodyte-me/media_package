@@ -8,6 +8,51 @@ in source-code progress comments.
 Entries below are dated snapshots; where an older entry conflicts with the
 latest architecture, follow the newest dated section.
 
+## Final schema and exposure pass: 2026-12-10
+
+- [x] Compared the four fictional category templates with the 47-record dated
+  modular inventory and the 47-record legacy inventory. Shared camera/lens
+  fields now use the same canonical spelling and nesting; optional real-only
+  fields remain valid and preserved.
+- [x] Standardized English/source descriptions, notes, locations and camera
+  types at each record's top level, with German overrides under
+  `translations.de`. Changed example `hood_included` values to booleans while
+  retaining backward support for legacy `"yes"`/`"no"` strings. Kept
+  `focal_length_equiv_35mm` canonical, with rendering support for the older
+  spelling. Normalized the selected local dated data to the canonical names
+  and lowercase categories.
+- [x] Added the same extension-tube, flash and battery examples to the legacy
+  combined example. The combined and modular fictional inventories now have
+  the same 14 IDs, categories, and per-item key hierarchy. Added a reusable
+  flash-record template beside the local flash data.
+- [x] Corrected localized manual-URL fallback: a missing selected-language
+  value now falls back to English, while an explicit `null` still suppresses
+  the link.
+- [x] Created an original bilingual exposure triangle and its supporting
+  artwork: five aperture values and scenes, five shutter-speed indicators and
+  scenes, five ISO sensor/noise examples, five exposure-level scenes and
+  meters, and three range meters. The standard-library Python generator
+  produces 43 component SVGs plus the English and German diagrams. A
+  support-only five-page preview makes all variants easy to review.
+- [x] Added the exposure guide as the first numbered overview page after the
+  optional notice and blank reverse. The notice stays in front and unnumbered.
+  The diagram uses aperture, shutter speed and ISO at the vertices, with
+  exposure balance at the center; the copy distinguishes the settings'
+  depth-of-field, motion-blur and image-noise trade-offs.
+- [x] Visual review caught and fixed inherited SVG stroke on text that made
+  labels illegible. Re-rendered the preview and both locale overview pages;
+  labels are now readable and the diagrams fit the page.
+- [x] Parsed all inventory YAMLs and all 59 inventory SVGs. With Typst 0.14.2,
+  built both overview and cards in English and German for default modular
+  examples, dated modular real data, the combined example, and the dated
+  combined inventory. All builds passed. Each overview has seven physical
+  pages: two unnumbered notice pages and five numbered content pages. The
+  exposure guide is physical page 3 and is labeled page 1 of 5.
+- [~] PDF rendering is not a physical print test. Printer margins, duplex
+  alignment, actual QR scans, manual destinations and third-party asset
+  permissions still need human verification. Dated personal data and build
+  PDFs remain local; do not commit or publish them.
+
 ## Modular inventory and print usability: 2026-12-10
 
 - [x] Apply the user's decision to load `static_text.yaml` and the four
@@ -28,8 +73,9 @@ latest architecture, follow the newest dated section.
   remove the obsolete `inventory_cards_copy.yaml`. Clear duplicate example
   category records so the combined default data has unique IDs.
 - [x] Move the completed link/icon and future MVP/non-tabular-view change
-  requests out of source comments and into this handoff. The exposure-triangle
-  artwork remains explicitly deferred and untouched.
+  requests out of source comments and into this handoff. At this stage, the
+  exposure-triangle artwork remained explicitly deferred; it was completed in
+  the later **Final schema and exposure pass** above.
 - [x] Update both print READMEs with the defaults, modular source selectors,
   old-input compatibility, dated-file selection, privacy cautions, and
   user-facing build guidance.
