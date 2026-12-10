@@ -8,9 +8,11 @@ localization, layout, and inventory sections maintainable and reusable.
 
 ## Requirements and guardrails
 
-- Keep the selected inventory YAML at schema version 1 unless the renderers
-  are deliberately updated with it. `cameras_inventory.yaml` is the
-  non-ignored example input; the dated local inventory is separate and
+- Preserve schema version 1 for the older combined `cameras_inventory.yaml`
+  input unless its renderer is deliberately updated. The default modular
+  category files do not use that top-level schema wrapper.
+- Load `static_text.yaml` and the four undated category examples by default.
+  The dated category YAMLs are local real-inventory references and are
   Git-ignored.
 - Keep English as the source language; support German output and English
   fallback for missing translations.
@@ -35,17 +37,21 @@ localization, layout, and inventory sections maintainable and reusable.
   not meant to produce PDFs, and the checklist template in `support/`.
   Otherwise a new helper will be treated as a printable document.
 - `inventory_cards.typ` and `inventory_overview.typ` import
-  `support/inventory_common.typ`. It resolves `--input inventory=FILENAME`
-  relative to the inventory directory, loads the YAML once, and supplies
-  localization, visible items and the shared palette. Both use the example
-  YAML by default. Keep the dated ignored input local.
+  `support/inventory_common.typ`. By default it loads `static_text.yaml` and
+  `inventory_cameras.yaml`, `inventory_lenses.yaml`, `inventory_filters.yaml`
+  and `inventory_other.yaml` from `support/`. Override a category with
+  `--input cameras=FILE`, `lenses=FILE`, `filters=FILE` or `other=FILE`;
+  filenames resolve from `support/`. The legacy combined input remains
+  available as `--input inventory=FILENAME` from the inventory directory
+  root, but it cannot be combined with modular selectors. Keep dated personal
+  files local and select all four for a complete real-data print.
 - `tools/prints/support/design_tokens.typ` is the shared source for print
   colors and font fallbacks. Inventory, checklist, notice and rights-card
   modules import it. Static SVGs mirror its palette in their own source.
-- `support/inventory_cards_copy.yaml` contains the cards' localized
-  missing-asset labels. Gear records and overview translations remain in the
-  selected inventory YAML to preserve schema version 1 and the existing
-  `--input inventory=...` contract.
+- `support/static_text.yaml` contains localized overview and card UI copy,
+  grouped by document context and locale. Item descriptions and translations
+  remain with their gear records; location terms are not automatically
+  translated.
 - Cards use either a duplex sheet grid or one card per A4 page. Grid backs
   reverse each padded row; the single-card layout centers matching sides.
   The optional two-page notice leaves a blank reverse and keeps fronts on odd
@@ -83,10 +89,14 @@ localization, layout, and inventory sections maintainable and reusable.
   URLs show a warning and crossed mark without emitting a QR code.
 - The overview's page count omits its optional two-page notice sheet. Check
   both notice-on and notice-off output after Typst compilation.
+- MVP-style records and non-tabular views are future application work, not a
+  print requirement. Keep the print tables concise and category-appropriate;
+  revisit simplified app views when that separate interface is designed.
 
 ## Sources
 
 - `README.md` in this directory documents the current data and build workflow.
-- `cameras_inventory.yaml` contains fictional examples for all rendered
-  categories; `support/inventory_common.typ` selects the input, locale and defaults.
+- The four undated `support/inventory_*.yaml` category files contain
+  fictional examples; `support/inventory_common.typ` selects them and the
+  locale/static copy by default.
 - `conversation.md` preserves the relevant user requests and prior feedback.

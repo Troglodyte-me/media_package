@@ -19,26 +19,29 @@ blank reverse. Keep them together when printing double-sided.
 
 ## Data and localization
 
-- `cameras_inventory.yaml` is the default input selected by
-  `support/inventory_common.typ`.
-  It contains fictional, copyable examples for each supported category.
-  Replace the examples with your own data or select another YAML file with
-  `--input inventory=FILENAME`. Keep `schema_version` at `1` unless the Typst
-  renderers are updated for a new schema.
-- Card-only labels for missing, remote and uncredited assets live in
-  `support/inventory_cards_copy.yaml`, separate from gear records. The broader
-  inventory YAML remains a single file so the existing input selector and
-  schema continue to work; overview translations and terms remain under its
-  `translations` key.
+- The default uses four fictional, copyable category files in `support/`:
+  `inventory_cameras.yaml`, `inventory_lenses.yaml`,
+  `inventory_filters.yaml` and `inventory_other.yaml`. `static_text.yaml`
+  contains shared overview/card labels grouped by document context and locale.
+  Keep item-specific descriptions and translations with each gear record.
+- Replace one or more default categories at build time with
+  `--input cameras=FILE`, `--input lenses=FILE`, `--input filters=FILE` or
+  `--input other=FILE`. The selected filenames are relative to `support/`.
+  The older combined `cameras_inventory.yaml` input remains supported through
+  `--input inventory=FILENAME`; do not mix it with modular selectors.
+- Dated personal category YAMLs are local reference data and Git-ignored.
+  Select all four dated files when you want a complete real-inventory print;
+  otherwise, any category not overridden still comes from the fictional
+  examples. Never put personal inventory details in a public repository or
+  upload them to a public service.
 - Each gear record has a stable, unique ID, a category, and an `availability`
   boolean. Missing availability is treated as available. By default, unavailable
   items are omitted; change `include-unavailable` in
   `support/inventory_common.typ` to include them.
 - The default locale is English. Set `print-locale` in
   `support/inventory_common.typ` to `en` or `de`, or override it for one build
-  with `--input locale=de`. UI strings and shared terms are under the
-  top-level `translations` map. Store item
-  prose beside each item, for example:
+  with `--input locale=de`. Static UI copy is in `static_text.yaml`; item prose
+  and translations belong beside each item, for example:
 
   ```yaml
   - id: CAM01
@@ -49,16 +52,15 @@ blank reverse. Keep them together when printing double-sided.
   ```
 
   Item translations take precedence over top-level translations keyed by
-  current IDs (such as `CAM01`) or legacy IDs (`cam-01`). A missing field
-  falls back to English and then source data; an explicit `null` suppresses
-  the field instead of falling back. Missing detail lines are omitted.
-  Place each item's `translations` map after its other fields.
+  current IDs (such as `CAM01`) or legacy IDs (`cam-01`) when using the older
+  combined input. A missing field falls back to English and then source data;
+  an explicit `null` suppresses the field instead of falling back. Missing
+  detail lines are omitted. Place each item's `translations` map after its
+  other fields. Location terms are not automatically translated; enter labels
+  in the desired print language or add an item-specific translation.
 - IDs use uppercase category prefixes followed by digits, without a hyphen.
-  The renderer checks schema version, category coverage, ID uniqueness, and
-  availability types during compilation.
-- The dated personal inventory is ignored by Git. To render it instead of the
-  examples, keep it locally and select it at compile time. The same option
-  works for the overview and the cards.
+  The legacy combined input is checked for schema version 1. All inputs are
+  checked for category coverage, ID uniqueness, and boolean availability.
 
 ## Layout
 
@@ -67,6 +69,11 @@ blank reverse. Keep them together when printing double-sided.
   table continues on another page.
 - `project-url` in the same file controls the footer link and the final-page
   feedback link and QR code. Camera bodies precede fixed-lens cameras.
+- In the overview PDF, an item name links to the current-locale manual URL
+  when it is a valid HTTP(S) URL; this link has no special printed appearance.
+  An optional overview icon is embedded only from a credited local file and
+  is contained within the icon cell. Check the asset's license and attribution
+  requirements before using it.
 - Shared fonts and design colors for all print documents are maintained in
   `../support/design_tokens.typ`. It defines navy/orange brand colors,
   readable neutrals, a reserved warning red, and font fallbacks for Windows
@@ -78,7 +85,7 @@ blank reverse. Keep them together when printing double-sided.
 
 ## Inventory cards
 
-- Cards use the same selected YAML file, locale and availability filter as
+- Cards use the same selected category YAMLs, locale and availability filter as
   the overview. The front identifies the item; the back has its manual QR
   and selected camera, lens or filter specifications. Location and notes are
   not printed on the cards.
@@ -162,20 +169,21 @@ typst compile --root .. inventory_overview.typ inventory_overview.pdf
 typst compile --root .. inventory_cards.typ inventory_cards.pdf
 ```
 
-The commands above use `cameras_inventory.yaml`, the example template. To
-use the actual inventory instead, keep `cameras_inventory_20261110.yaml` in
-this directory and run:
+The commands above use the four fictional category files. To use the dated
+local inventory instead, select each dated category file (filenames are
+relative to `support/`):
 
 ```powershell
-typst compile --root .. --input inventory=cameras_inventory_20261110.yaml inventory_overview.typ inventory_overview.pdf
-typst compile --root .. --input inventory=cameras_inventory_20261110.yaml inventory_cards.typ inventory_cards.pdf
+typst compile --root .. --input cameras=inventory_cameras_20261208.yaml --input lenses=inventory_lenses_20261208.yaml --input filters=inventory_filters_20261208.yaml --input other=inventory_other_20261208.yaml inventory_overview.typ inventory_overview.pdf
+typst compile --root .. --input cameras=inventory_cameras_20261208.yaml --input lenses=inventory_lenses_20261208.yaml --input filters=inventory_filters_20261208.yaml --input other=inventory_other_20261208.yaml inventory_cards.typ inventory_cards.pdf
 ```
 
 These commands overwrite the named PDFs with the selected data. Check their
-contents before sharing or printing; the dated YAML and generated PDFs are
-Git-ignored. Input filenames are relative to the inventory directory and must
-be accessible within the Typst project root. Do not upload personal inventory
-data or private PDFs to a public repository.
+contents before sharing or printing; personal dated YAMLs and generated PDFs
+are Git-ignored. For an older combined YAML at the inventory directory root,
+use `--input inventory=cameras_inventory.yaml` instead, without any category
+selectors. Do not upload personal inventory data or private PDFs to a public
+repository.
 
 Review the resulting PDF in both locales after changing translations or layout;
 use `--input locale=de` for a German build.
@@ -190,8 +198,9 @@ fictional template, not the ignored local dated inventory.
 
 ## Troubleshooting
 
-- **Examples instead of real equipment:** pass the dated filename with
-  `--input inventory=...` as shown above and rebuild both PDFs.
+- **Examples instead of real equipment:** pass all four dated category
+  filenames with their matching `--input` selectors as shown above, then
+  rebuild both PDFs. A category without an override still uses examples.
 - **File not found:** check that the YAML or credited local image exists at
   the documented location. Use `--root ..` from this directory so Typst can
   also load the shared design module under `tools/prints/support/`; assets

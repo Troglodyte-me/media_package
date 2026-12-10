@@ -20,8 +20,17 @@ workflow again from the Actions page or build locally.
 | Camera inventory overview and cards | [`inventory/`](inventory/) |
 | Photography rights card (German) | [`cards/01_rights.de.typ`](cards/01_rights.de.typ) |
 
-Inventory PDFs from the workflow use fictional example data. For your own
-inventory and local builds, see the [inventory guide](inventory/README.md).
+Inventory PDFs from the workflow use fictional example data. By default, the
+overview and cards load `static_text.yaml` plus four example category files
+(`inventory_cameras.yaml`, `inventory_lenses.yaml`, `inventory_filters.yaml`
+and `inventory_other.yaml`). For a local inventory, replace the categories
+with `--input cameras=FILE`, `--input lenses=FILE`,
+`--input filters=FILE` and `--input other=FILE`. The older combined
+`cameras_inventory.yaml` format remains supported with
+`--input inventory=FILE`; do not combine the old and modular selectors.
+Personal dated inventory files are Git-ignored and are not included in
+downloadable workflow PDFs. See the [inventory guide](inventory/README.md)
+for copyable commands and privacy guidance.
 
 ## Shared design and localization
 
@@ -37,12 +46,10 @@ to `tools/prints` (`--root ..` for inventory/checklist folders) so imports of
 the shared module are allowed; the GitHub workflow sets the same root with
 `--root tools/prints`.
 
-The inventory card's small UI vocabulary is in
-[`inventory/support/inventory_cards_copy.yaml`](inventory/support/inventory_cards_copy.yaml).
-The selected inventory YAML remains the source for gear records and the
-overview's shared translations; this preserves the existing
-`--input inventory=...` interface. A larger inventory/terminology split is
-deferred until there is a tested merge/loading design.
+The inventory's localized UI copy is in
+[`inventory/support/static_text.yaml`](inventory/support/static_text.yaml),
+grouped by document context and locale. Keep equipment data in the category
+YAMLs; item-specific descriptions and translations stay with each item.
 
 AI assistance for the shared design, card copy and placeholder artwork:
 AI assistant using Copilot SDK in VS Code; model/version not supplied. Earlier

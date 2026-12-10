@@ -212,3 +212,29 @@ Implementation and verification status is in `progress.md`. AI assistance for
 this wave: AI assistant using Copilot SDK in VS Code; model/version not
 supplied. Existing checklist design attribution to Mammouth.AI and Gemini 3.5
 Flash remains documented separately.
+
+## Modular inventory and print review: 2026-12-10
+
+The user asked to carry out the remaining `Change:` comments under
+`tools/prints/`, record implementation and useful findings in the handoffs,
+and prioritize print-audience usability. Clarification already supplied:
+
+- Use `static_text.yaml` and the four undated category YAMLs as defaults.
+  Dated category YAMLs are real-inventory references, not defaults.
+- Defer MVP-style records and non-tabular presentation to future app work.
+
+Implemented decisions and their rationale are detailed in the matching
+2026-12-10 section of `progress.md`. In brief, the print stays tabular and
+concise, while the app-view idea remains a separate future design question.
+The loader supports per-category replacements and retains the prior combined
+input for compatibility; the guide warns that an unselected category still
+uses examples, so a complete real inventory must explicitly select all four
+dated files. The card-only copy file was removed after its labels were moved
+into the shared static-text structure. The exposure-triangle SVG's explicit
+deferral was respected.
+
+The dated overview was visually inspected on its camera, filter, and other
+accessory pages; this confirmed that the table geometry remains usable for
+realistic text volume. Physical print alignment, QR scanning, manual URL
+destinations, and image/icon rights remain outside what compilation and
+screen rendering can prove.

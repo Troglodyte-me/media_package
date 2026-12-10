@@ -1,10 +1,50 @@
 # Camera Inventory Print: Progress
 
-## Current review: 2026-11-29
+## Historical review: 2026-11-29
 
 Status: `[x]` done, `[~]` partially done or awaiting verification, `[ ]` open.
 Change requests and decisions are tracked here and in `conversation.md`, not
 in source-code progress comments.
+Entries below are dated snapshots; where an older entry conflicts with the
+latest architecture, follow the newest dated section.
+
+## Modular inventory and print usability: 2026-12-10
+
+- [x] Apply the user's decision to load `static_text.yaml` and the four
+  undated category examples by default. Keep the dated category files as
+  Git-ignored real-inventory references; retain the combined legacy input
+  without allowing it to be mixed with modular selectors.
+- [x] Add support for optional credited local icons and current-locale manual
+  links in overview rows. The selected manual URL is linked only when it is a
+  valid HTTP(S) URL for the active locale; an unavailable/invalid URL remains
+  unlinked. Icons are contained in the row, not cropped, and require an
+  `icon_credit`.
+- [x] Simplify the camera-assembly framing to top and bottom rules. Add a
+  generic equipment table for extension tubes, flashes, batteries and other
+  supported gear, while retaining distinct tables for mount adapters and
+  microphones.
+- [x] Move card UI copy into the context-and-locale structure in
+  `support/static_text.yaml`, remove automatic location-term translation, and
+  remove the obsolete `inventory_cards_copy.yaml`. Clear duplicate example
+  category records so the combined default data has unique IDs.
+- [x] Move the completed link/icon and future MVP/non-tabular-view change
+  requests out of source comments and into this handoff. The exposure-triangle
+  artwork remains explicitly deferred and untouched.
+- [x] Update both print READMEs with the defaults, modular source selectors,
+  old-input compatibility, dated-file selection, privacy cautions, and
+  user-facing build guidance.
+- [x] Compile the fictional defaults in English and German. Compile dated
+  reference overviews and cards in both languages. Render
+  and inspect the dated camera, filter, and other-accessory pages: the
+  assembly diagram, column widths, table rows, and generic equipment layout
+  remain legible without visible clipping or overflow. The overview has four
+  content pages plus two notice pages; cards have twelve card pages plus two
+  notice pages (14 physical pages total). `pdfinfo` still reports the known
+  `Suspects object is wrong type (boolean)` warning.
+- [~] Screen inspection is not a physical print test. Manual destinations,
+  QR scanning, actual printer alignment, and permissions for any user-supplied
+  image/icon still require human verification. The supplied inventory's
+  uncited/remote icons intentionally remain blank in the overview.
 
 ## Shared design, localization and fallbacks: 2026-12-05
 
