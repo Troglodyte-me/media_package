@@ -5,6 +5,13 @@ Version 1.0 | 2026-12-10
 AI assistance: Copilot SDK in VS Code; model/version not supplied.
 """
 
+# Requirements:
+#  - Python 3.10 or higher
+#  - Standard library modules: math, random, pathlib, xml.sax.saxutils
+#
+# Usage:
+#  python3 scripts/generate_exposure_assets.py
+
 from __future__ import annotations
 
 import math
