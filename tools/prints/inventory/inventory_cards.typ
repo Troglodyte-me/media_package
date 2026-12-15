@@ -127,6 +127,15 @@
 }
 
 // Fit-check card content so long localized text cannot be silently clipped.
+// Change: 
+//  - I like the font style, however, please make a linebreak after between brand and model name on the front of the card.
+//  - push in the front as well as back of the cards the image element (photo asset or QR code) to approximately the upper part of the card.
+//   -- try to achieve the image elements to be roughly in the upper two-thirds of the card.
+//   -- have a empty space around the image element, of equal size on all sides of one text line hight.
+//   -- add (where available) the brand logo (icon_path) in the most upper-left corner of the card-front; hovering on-top the photo asset (image_path) and ignoring the spacing rules for the image element.
+//   -- use that spacing to place the item ID in the upper-right corner of the card-front; above the image element; on the same head-level as the brand logo and fitting into the spacing rules for the image element (without overlapping the image element).
+// - instead of writing (simplified) "Brennweite: XYmm - Blende: f/ab - Filter: Nmm - Bajonett (Mount): M4/3", consider a more condensed format that saves space and improves readability. E.g., "XYmm f/ab, Nmm, M4/3"
+// - add the location of the item (location) on the item, if available.
 #let fitted-card(item, side, body) = context {
   let pad = card-width * 0.055
   let inner-width = card-width - 2 * pad

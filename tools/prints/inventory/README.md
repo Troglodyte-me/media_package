@@ -275,3 +275,17 @@ For contributors or assistants picking up this work, see
 [`handoff/mission.md`](handoff/mission.md),
 [`handoff/conversation.md`](handoff/conversation.md), and
 [`handoff/progress.md`](handoff/progress.md).
+
+<!-- 
+move the handoff-files from the github-repository to the Obsidian Vault via MCP
+
+In general the entire vault is available to derive additional information, have man/machine interaction and structure your worl. However, find most specifically following sub-directories: 
+ - ".../23_privateProjects/MediaPackage/" -> project directory corresponding with this github repository
+ - ".../23_privateProjects/MediaSorter/" -> potential additional tool project for this github repository
+ - ".../03_cleanup/" -> as reference project for structuring the vault files especially in respect to off-loading context data, and ease burden from AI memory; also space for reports and tooling for interaction between machine and human
+
+keep in mind that MediaPackage and MediaSorter do contain notes, but may be out-dated. You may update them with comments (especially with the newest real world experience), but should not change the original context (see 03_cleanup for reference). Instead build your own sub-directory/sub-directories so you don't interfere with human note-taking but still work in the same space.
+
+Whenever operating in the github repository, use the Obsidian Vault and your handoffs to ease your tasks. 
+
+-->

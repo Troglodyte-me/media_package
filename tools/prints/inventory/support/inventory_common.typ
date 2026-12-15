@@ -3,7 +3,7 @@
 // User settings: select locale, source files, availability, and table-heading visibility here.
 #import "../../support/design_tokens.typ": *
 
-#let print-locale = sys.inputs.at("locale", default: "en")
+#let print-locale = sys.inputs.at("locale", default: "de")
 #let include-unavailable = false
 #let show-table-headings = true
 #let project-url = "https://github.com/Troglodyte-me/media_package"
@@ -13,6 +13,21 @@
 #assert(static-text.at("global").at(print-locale, default: none) != none, message: "Static text has no global copy for the selected print locale.")
 
 // The first numbered content page follows the optional notice and blank reverse.
+
+// Change: 
+//  - Photos linked in YAML are currently not displayed. Most likely, this is due to wrong link paths in the YAML. Correct the paths to point to the actual image locations (if an image is actually available, by scheme ID + file name: "_XXX00/file_name.abc")
+//    -- ensure that all referenced image paths in the YAML files are correct and accessible.
+//  - review translations for completeness and accuracy
+//  - review translation feature: some text, that is not available in the "translated:" section and only available in English, still is translated into German (e.g. lens_type).
+//    -- only focus the features in the TYP script to what is actually necessary and avoid redundant translations.
+//    -- clean the code of inactive sections
+//  - ensure that all inventory items have consistent and correct metadata, such as mount types and serial IDs.
+//  - the "inventory_other_20261208.yaml" file should be reviewed for consistency. Given I've just added new entries with little to none data, the TYP script currently causes errors and doesn't finish successfully.
+//  - use the current real data in the *_20261208-YAML inventory files for ...
+//    -- ensure that the TYP script correctly processes the real data from these YAML files
+//    -- verify that all new entries in the *_20261208-YAML inventory files are correctly handled by the TYP script
+//    -- check for any missing or inconsistent metadata in the new entries
+//    -- update the template YAML files (without date-stamp)
 
 #let category-inputs = (
   ("cameras", "inventory_cameras.yaml"),
@@ -214,6 +229,9 @@
   [#text(weight: "medium")[#main] #linebreak() #subline(detail)]
 }
 #let id-cell(item) = cell(field(item, "id"), detail: if available(item) { none } else { copy("unavailable") })
+// Change: 
+//  - do not print zoom factor here
+//  - move the zoom factor into the notes instead (if not already provided)
 #let heading((main, detail)) = [
   #text(font: font-ui, size: 7pt, weight: "bold", fill: color-background)[#main]
   #if detail != none and detail != "" [
@@ -239,6 +257,10 @@
     ),),
   ) + rows
 }
+// Change: 
+//  - only print true mm
+//  - never print equivalent mm
+//  - either rewrite the YAML's to include equivalent mm into the notes, or dynamically include them through TYP script (if available)
 #let draw-table(widths, labels, rows, row-inset: 3.5pt) = table(
   columns: widths,
   inset: (x, y) => if show-table-headings and y == 0 { (x: 4pt, y: 4.5pt) } else { (x: 4pt, y: row-inset) },
