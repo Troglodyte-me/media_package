@@ -23,22 +23,32 @@
     let equivalent = if lens == none { none } else { lens.at("focal_length_equiv_35mm", default: lens.at("focal_length_equivalent_35mm", default: none)) }
     let aperture = if lens == none { none } else { lens.at("aperture_range", default: lens.at("aperture", default: none)) }
     let zoom = if lens == none { none } else { lens.at("zoom_optical", default: none) }
-    let focal-labels = (
-      if actual == none { none } else { clean(actual) + " " + copy("actual") },
-      if equivalent == none { none } else { clean(equivalent) + " " + copy("equivalent") },
-    ).filter(value => value != none)
     let optics = if field(item, "mount") != none {
       clean(field(item, "mount"))
-    } else if focal-labels.len() > 0 {
-      focal-labels.join(symbol-middle-dot)
+    } else if actual != none {
+      clean(actual)
     } else {
       copy-empty-value
     }
     let optics-detail = (
       if aperture == none { none } else { clean(aperture) },
-      if zoom == none { none } else { clean(zoom) + " " + copy("optical-zoom") },
       if display-field(item, "camera_type") == none { none } else { display-field(item, "camera_type") },
     ).filter(value => value != none).join(symbol-middle-dot)
+    let existing-notes = display-field(item, "notes")
+    let additions = (
+      if equivalent == none or (existing-notes != none and existing-notes.contains(str(equivalent))) {
+        none
+      } else {
+        clean(equivalent) + " " + copy("equivalent")
+      },
+      if zoom == none or (existing-notes != none and existing-notes.contains(str(zoom))) {
+        none
+      } else {
+        clean(zoom) + " " + copy("optical-zoom")
+      },
+    ).filter(value => value != none)
+    let notes = ((if existing-notes == none { () } else { (str(existing-notes),) }) + additions)
+      .join(symbol-middle-dot)
     (
       id-cell(item),
       item-icon-cell(item),
@@ -46,7 +56,7 @@
       cell(sensor-text(field(item, "sensor")), detail: resolution-text(item)),
       cell(optics, detail: optics-detail),
       cell(clean(display-field(item, "battery")), detail: display-field(item, "storage")),
-      cell(clean(display-field(item, "location")), detail: display-field(item, "notes")),
+      cell(clean(display-field(item, "location")), detail: notes),
     )
   })
   let camera-columns = (

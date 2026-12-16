@@ -83,8 +83,8 @@
   else if gear-category in ("camera-body", "body") { "gear-body.svg" }
   else if gear-category == "lens" { "gear-lens.svg" }
   else if gear-category == "filter" { "gear-filter.svg" }
-  else if gear-category in ("thread-adapter", "iris", "hood") { "gear-accessory.svg" }
-  else if gear-category in ("mount-adapter", "microphone") { "gear-other.svg" }
+  else if gear-category in ("thread-adapter", "iris", "hood", "mount-adapter", "extension-tube") { "gear-accessory.svg" }
+  else if gear-category == "microphone" { "gear-other.svg" }
   else { "gear-other.svg" }
   "images/placeholders/" + filename
 }
@@ -96,7 +96,7 @@
   "images/placeholders/" + filename
 }
 
-// Local assets are reproduced only when their attribution is supplied.
+// The supplied credit opts into embedding; image credits are printed, but rights are not checked.
 #let asset(item, path-key, credit-key, width, height, placeholder, missing-label: none, remote-label: none, credit-label: none) = {
   let path = optional-string(item, path-key)
   let credit = optional-string(item, credit-key)
@@ -127,15 +127,6 @@
 }
 
 // Fit-check card content so long localized text cannot be silently clipped.
-// Change: 
-//  - I like the font style, however, please make a linebreak after between brand and model name on the front of the card.
-//  - push in the front as well as back of the cards the image element (photo asset or QR code) to approximately the upper part of the card.
-//   -- try to achieve the image elements to be roughly in the upper two-thirds of the card.
-//   -- have a empty space around the image element, of equal size on all sides of one text line hight.
-//   -- add (where available) the brand logo (icon_path) in the most upper-left corner of the card-front; hovering on-top the photo asset (image_path) and ignoring the spacing rules for the image element.
-//   -- use that spacing to place the item ID in the upper-right corner of the card-front; above the image element; on the same head-level as the brand logo and fitting into the spacing rules for the image element (without overlapping the image element).
-// - instead of writing (simplified) "Brennweite: XYmm - Blende: f/ab - Filter: Nmm - Bajonett (Mount): M4/3", consider a more condensed format that saves space and improves readability. E.g., "XYmm f/ab, Nmm, M4/3"
-// - add the location of the item (location) on the item, if available.
 #let fitted-card(item, side, body) = context {
   let pad = card-width * 0.055
   let inner-width = card-width - 2 * pad
@@ -148,12 +139,18 @@
 #let front(item) = if item == none {
   box(width: card-width, height: card-height)
 } else {
+  let brand = display-field(item, "brand")
+  let model = display-field(item, "model")
+  let location = display-field(item, "location")
+  let icon-path = optional-string(item, "icon_path")
+  let icon-credit = optional-string(item, "icon_credit")
   fitted-card(item, "front", [
-    #text(size: calc.max(6pt, card-width * 0.038), fill: color-text-muted)[#field(item, "id")]
-    #v(card-height * 0.012)
-    #block(width: card-width * 0.22, height: 1.3pt, fill: color-accent)
-    #v(card-height * 0.025)
-    #block(width: 100%, height: card-height * 0.57, fill: white)[
+    #box(
+      width: 100%,
+      height: card-height * 0.55,
+      inset: card-width * 0.045,
+      fill: white,
+    )[
       #asset(
         item, "image_path", "image_credit", 100%, 100%,
         gear-placeholder(item),
@@ -161,9 +158,24 @@
         remote-label: words.remote-image,
         credit-label: words.image-credit,
       )
+      #if icon-path != none and not remote(icon-path) and icon-credit != none [
+        #place(top + left, box(width: card-width * 0.16, height: card-height * 0.11, fill: white, inset: 1pt)[
+          #asset(item, "icon_path", "icon_credit", 100%, 100%, brand-placeholder(item))
+        ])
+      ]
+      #place(top + right, box(fill: white, inset: 1pt)[
+        #text(size: calc.max(6pt, card-width * 0.038), fill: color-text-muted)[#field(item, "id")]
+      ])
     ]
     #v(card-height * 0.025)
-    #text(size: calc.max(10pt, card-width * 0.065), weight: "bold", fill: color-primary)[#name(item)]
+    #align(center)[
+      #if brand != none [#text(size: calc.max(8pt, card-width * 0.048), fill: color-text-muted)[#brand] #linebreak()]
+      #text(size: calc.max(10pt, card-width * 0.065), weight: "bold", fill: color-primary)[#if model == none { copy-empty-value } else { model }]
+    ]
+    #if location != none [
+      #v(card-height * 0.01)
+      #align(center)[#text(size: calc.max(6pt, card-width * 0.035), fill: color-text-muted)[#copy("location-label"): #location]]
+    ]
     #let source = credit(item, "image_path", "image_credit", words.image-source)
     #if source != none [
       #linebreak()
@@ -186,26 +198,28 @@
   } else if gear-category == "lens" {
     let specs = field(item, "specs")
     if specs != none {
-      if specs.at("length", default: none) != none { values.push(copy("focal-length") + ": " + str(specs.at("length"))) }
-      if specs.at("aperture", default: none) != none { values.push(copy("aperture") + ": " + str(specs.at("aperture"))) }
-      if specs.at("filter_thread", default: none) != none { values.push(copy("filter-diameter") + ": " + str(specs.at("filter_thread")) + " mm") }
+      if specs.at("length", default: none) != none { values.push(str(specs.at("length"))) }
+      if specs.at("aperture", default: none) != none { values.push(str(specs.at("aperture"))) }
+      if specs.at("filter_thread", default: none) != none { values.push(str(specs.at("filter_thread")) + "mm") }
     }
-    if field(item, "mount") != none { values.push(copy("mount") + ": " + str(display-field(item, "mount"))) }
+    if field(item, "mount") != none { values.push(str(display-field(item, "mount"))) }
   } else if gear-category in ("filter", "thread-adapter", "iris", "hood") {
     if display-field(item, "filter_type") != none { values.push(str(display-field(item, "filter_type"))) }
     if field(item, "filter_thread") != none { values.push(copy("threads-diameter") + ": " + str(field(item, "filter_thread")) + " mm") }
     if field(item, "outer_thread") != none { values.push(copy("outer-thread") + ": " + str(field(item, "outer_thread")) + " mm") }
-  } else if gear-category in ("extension-tube", "flash", "battery", "other") {
+  } else if gear-category in ("mount-adapter", "extension-tube") {
+    values.push(copy(gear-category + "-label", group: "other"))
+  } else if gear-category in ("flash", "battery", "pod", "grip", "other") {
     values.push(copy(gear-category + "-label", group: "other"))
   }
-  values.join(" · ")
+  values.join(if gear-category == "lens" { ", " } else { " · " })
 }
 
 #let back(item) = if item == none {
   box(width: card-width, height: card-height)
 } else {
   let url = manual-url(item)
-  let qr-size = calc.min(card-width * 0.63, card-height * 0.45)
+  let qr-size = calc.min(card-width * 0.53, card-height * 0.38)
   // Four modules at the largest possible module size (a 21-module QR).
   let qr-quiet = qr-size * 4 / 21
   let icon-path = optional-string(item, "icon_path")
@@ -215,11 +229,7 @@
     #place(top + right, box(width: card-width * 0.18, height: card-width * 0.12)[
       #asset(item, "icon_path", "icon_credit", 100%, 100%, brand-placeholder(item))
     ])
-    #v(card-height * 0.02)
-    #align(center)[#text(size: calc.max(8.5pt, card-width * 0.055), weight: "bold", fill: color-primary)[#words.manual]]
     #v(card-height * 0.01)
-    #align(center, block(width: card-width * 0.22, height: 1.3pt, fill: color-accent))
-    #v(card-height * 0.02)
     #align(center)[
       #box(width: qr-size + 2 * qr-quiet, height: qr-size + 2 * qr-quiet, inset: qr-quiet, fill: white)[
         #if url == none or not valid-url(url) {
@@ -233,7 +243,10 @@
         }
       ]
     ]
-    #v(card-height * 0.025)
+    #v(card-height * 0.012)
+    #align(center)[#text(size: calc.max(8.5pt, card-width * 0.055), weight: "bold", fill: color-primary)[#words.manual]]
+    #align(center, block(width: card-width * 0.22, height: 1.3pt, fill: color-accent))
+    #v(card-height * 0.015)
     #text(size: calc.max(6pt, card-width * 0.034))[#details(item)]
     #let icon-note = {
       if icon-path == none { words.no-icon }

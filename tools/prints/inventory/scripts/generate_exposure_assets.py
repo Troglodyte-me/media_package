@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate original exposure-guide SVG artwork for media_package.
 
-Version 1.0 | 2026-12-10
+Version 1.1 | 2026-12-16
 AI assistance: Copilot SDK in VS Code; model/version not supplied.
 """
 
@@ -68,6 +68,15 @@ def svg_document(
     <filter id="soft-focus" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="2.5"/>
     </filter>
+    <filter id="soft-focus-light" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="soft-focus-strong" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+    <filter id="motion-blur" x="-30%" y="-20%" width="160%" height="140%">
+      <feGaussianBlur stdDeviation="5 0.8"/>
+    </filter>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4"
             orient="auto-start-reverse" markerUnits="strokeWidth">
       <path d="M0,0 L8,4 L0,8 Z" fill="{INK}"/>
@@ -87,21 +96,42 @@ def write_svg(path: Path, width: int, height: int, title: str, description: str,
 
 
 def iris(cx: float, cy: float, radius: float, opening: float) -> str:
-    parts = [
-        f'<circle cx="{cx}" cy="{cy}" r="{radius}" stroke-width="4"/>',
-        f'<circle cx="{cx}" cy="{cy}" r="{radius * 0.82:.2f}" stroke-width="1.8"/>',
-    ]
-    blade_points = [point(cx, cy, opening, -90 + index * 360 / 7) for index in range(7)]
-    parts.append(
-        f'<polygon points="{points_string(blade_points)}" fill="white" stroke-width="2.2"/>'
-    )
-    for index in range(7):
-        inner = point(cx, cy, opening, -90 + index * 360 / 7)
-        outer = point(cx, cy, radius * 0.8, -90 + (index + 0.38) * 360 / 7)
-        parts.append(
-            f'<path d="M{inner[0]:.2f},{inner[1]:.2f} L{outer[0]:.2f},{outer[1]:.2f}" '
-            'stroke-width="1.4"/>'
+    sector = 360 / 7
+    vertices = [point(cx, cy, opening, -90 + index * sector) for index in range(7)]
+    aperture_path = [f"M{vertices[0][0]:.2f},{vertices[0][1]:.2f}"]
+    for index, end in enumerate(vertices[1:] + vertices[:1]):
+        control = point(cx, cy, opening * 1.08, -90 + (index + 0.5) * sector)
+        aperture_path.append(
+            f"Q{control[0]:.2f},{control[1]:.2f} {end[0]:.2f},{end[1]:.2f}"
         )
+    aperture_path.append("Z")
+    aperture_path = " ".join(aperture_path)
+    parts = [
+        f'<circle cx="{cx}" cy="{cy}" r="{radius}" stroke="white" stroke-width="10"/>',
+        f'<circle cx="{cx}" cy="{cy}" r="{radius}" stroke="{INK}" stroke-width="8"/>',
+        "<defs>",
+        '<mask id="iris-opening" maskUnits="userSpaceOnUse">',
+        f'<rect x="{cx - radius}" y="{cy - radius}" width="{radius * 2}" '
+        f'height="{radius * 2}" fill="white" stroke="none"/>',
+        f'<path d="{aperture_path}" fill="black" stroke="none"/>',
+        "</mask>",
+        "</defs>",
+        f'<circle cx="{cx}" cy="{cy}" r="{radius * 0.9}" fill="{INK}" '
+        'stroke="none" mask="url(#iris-opening)"/>',
+    ]
+    for index in range(7):
+        angle = -90 + index * sector
+        start = point(cx, cy, opening * 1.01, angle)
+        control = point(cx, cy, radius * 0.62, angle + sector * 0.24)
+        end = point(cx, cy, radius * 0.88, angle + sector * 0.62)
+        parts.append(
+            f'<path d="M{start[0]:.2f},{start[1]:.2f} '
+            f'Q{control[0]:.2f},{control[1]:.2f} {end[0]:.2f},{end[1]:.2f}" '
+            'fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/>'
+        )
+    parts.append(
+        f'<path d="{aperture_path}" fill="none" stroke="white" stroke-width="2.4"/>'
+    )
     return "\n".join(parts)
 
 
@@ -130,7 +160,7 @@ def clock(cx: float, cy: float, radius: float, progress: int) -> str:
     return "\n".join(parts)
 
 
-def sensor(cx: float, cy: float, size: float, grain: int = 12) -> str:
+def sensor(cx: float, cy: float, size: float, density: float = 0.2) -> str:
     half = size / 2
     left, top = cx - half, cy - half
     parts = [
@@ -147,73 +177,57 @@ def sensor(cx: float, cy: float, size: float, grain: int = 12) -> str:
             position = left + size * (0.2 + index * 0.2)
             y1, y2 = (top - 8, top) if side < 0 else (top + size, top + size + 8)
             parts.append(f'<path d="M{position:.2f},{y1:.2f} L{position:.2f},{y2:.2f}"/>')
-    grid = 5
+    grid = 13
     for row in range(grid):
         for column in range(grid):
-            x = left + size * (0.22 + column * 0.14)
-            y = top + size * (0.22 + row * 0.14)
-            parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.8" fill="{MID}"/>')
-    rng = random.Random(1600)
-    for x, y, radius in [
-        (left + 10 + rng.random() * (size - 20), top + 10 + rng.random() * (size - 20), 1.2)
-        for _ in range(grain)
-    ]:
-        parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius}" fill="{INK}"/>')
-    return "\n".join(parts)
-
-
-def scene_base(opacity: float, blur: float = 0, moving: int = 0, grain: int = 0) -> str:
-    blur_attr = ' filter="url(#soft-focus)"' if blur > 0 else ""
-    parts = [f'<g opacity="{opacity:.2f}">']
-    parts.append(
-        '<path d="M20,145 L75,92 L118,132 L166,72 L224,134 L280,98 L320,142"/>'
-    )
-    parts.append(
-        f'<g{blur_attr}><path d="M18,145 H302"/>'
-        '<path d="M58,144 V111 L77,98 L96,111 V144 M68,112 H86 M77,98 V144"/>'
-        '<path d="M246,144 V102 M233,119 L246,92 L259,119 M237,106 H255"/>'
-        '</g>'
-    )
-    parts.append(
-        '<g stroke-width="3"><circle cx="166" cy="96" r="10" fill="white"/>'
-        '<path d="M166,107 V137 M166,115 L151,126 M166,115 L181,126 '
-        'M166,137 L154,154 M166,137 L179,154"/></g>'
-    )
-    if moving:
-        for index in range(moving):
-            y = 114 + index * 5
+            x = left + size * (0.12 + column * 0.063)
+            y = top + size * (0.12 + row * 0.063)
             parts.append(
-                f'<path d="M128,{y} H151" stroke="{MID}" stroke-width="1.7" opacity=".8"/>'
+                f'<path d="M{x:.2f},{top + size * 0.12:.2f} V{top + size * 0.88:.2f} '
+                f'M{left + size * 0.12:.2f},{y:.2f} H{left + size * 0.88:.2f}" '
+                'stroke="#E5E5E5" stroke-width=".35"/>'
             )
-        parts.append('<path d="M18,169 H302" stroke-width="1.2"/>')
-    else:
-        parts.append('<path d="M18,169 H302" stroke-width="1.2"/>')
-    for index in range(12):
-        x = 25 + index * 24
-        height = 5 + (index % 3) * 3
-        parts.append(f'<path d="M{x},{169 - height} v{height}"/>')
-    if grain:
-        rng = random.Random(2200)
-        for x, y in [
-            (18 + rng.random() * 284, 18 + rng.random() * 150)
-            for _ in range(grain)
-        ]:
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r=".8" fill="{MID}" stroke="none"/>')
-    parts.append("</g>")
+            if density < 0.18:
+                visible = row % 3 == 0 and column % 3 == 0
+            elif density < 0.3:
+                visible = row % 2 == 0 and column % 2 == 0
+            elif density < 0.5:
+                visible = (row + column) % 2 == 0
+            elif density < 0.75:
+                visible = (row + column) % 4 != 0
+            else:
+                visible = (row + 2 * column) % 10 != 0
+            if visible:
+                parts.append(
+                    f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.8" fill="{INK}" stroke="none"/>'
+                )
     return "\n".join(parts)
 
 
-def exposure_scene(opacity: float, level: int) -> str:
-    lamp_intensity = 0.35 + level * 0.12
-    return f'''<g opacity="{opacity:.2f}">
-  <path d="M28,164 H292 M48,164 V120 H120 V164 M59,131 H108 M75,120 V100 H94 V120"/>
-  <path d="M175,164 V126 H205 V164 M168,126 H212"/>
-  <path d="M254,164 V86 M244,101 L254,78 L264,101 M246,91 H262"/>
-  <circle cx="84" cy="91" r="15" fill="white"/>
-  <path d="M84,66 V57 M84,125 V116 M59,91 H50 M118,91 H109 M66,73 L59,66 M102,109 L109,116 M102,73 L109,66 M66,109 L59,116"
-        stroke="{MID}" opacity="{lamp_intensity:.2f}"/>
-  <path d="M30,176 H290" stroke-width="1.5"/>
-</g>'''
+def exposure_scene(level: int) -> str:
+    overlay = abs(level) * 0.13
+    overlay_color = "#101820" if level < 0 else "#FFFFFF"
+    parts = [
+        '<rect x="12" y="10" width="296" height="176" fill="#E9EFF1" stroke="none"/>',
+        '<rect x="28" y="26" width="82" height="60" fill="#BBD7E3" stroke="#555" stroke-width="1.4"/>',
+        '<path d="M69,26 V86 M28,56 H110" stroke="#FFF" stroke-width="2"/>',
+        '<path d="M125,44 H286 M126,44 V144" stroke="#C9C4B8" stroke-width="2"/>',
+        '<path d="M40,150 H280 V177 H40 Z" fill="#8A674E" stroke="#4E3D32" stroke-width="1.5"/>',
+        '<path d="M52,177 V184 M268,177 V184" stroke="#4E3D32" stroke-width="3"/>',
+        '<path d="M150,148 V121 Q160,112 170,121 V148" fill="#365C70" stroke="#233F4D"/>',
+        '<circle cx="160" cy="111" r="10" fill="#D4A77A" stroke="#6E5140"/>',
+        '<path d="M148,106 Q160,92 172,106" fill="#3C3029" stroke="#3C3029"/>',
+        '<path d="M153,128 L134,142 M167,128 L186,141" stroke="#D4A77A" stroke-width="5"/>',
+        '<path d="M224,150 V90 M213,101 L224,82 L235,101 M216,92 H232" stroke="#574A3E"/>',
+        '<circle cx="224" cy="79" r="7" fill="#F3D889" stroke="#6D5933"/>',
+    ]
+    parts.append(
+        f'<rect x="12" y="10" width="296" height="176" fill="{overlay_color}" '
+        f'opacity="{overlay:.2f}" stroke="none"/>'
+    )
+    parts.append('<rect x="12" y="10" width="296" height="176" fill="none" stroke="#A8A8A8" stroke-width="1.4"/>')
+    parts.append(text(160, 204, f"{level:+d} EV", 13, "bold"))
+    return "\n".join(parts)
 
 
 def exposure_meter(level: int) -> str:
@@ -245,63 +259,151 @@ def range_meter(values: tuple[str, ...], fills_right: bool) -> str:
 
 
 def aperture_scene(index: int, stop: str) -> str:
-    blur = (4 - index) * 0.65
-    opacity = 0.5 + index * 0.1
-    parts = [f'<g opacity="{opacity:.2f}">']
-    parts.append('<path d="M20,145 L75,92 L118,132 L166,72 L224,134 L280,98 L320,142"/>')
-    if blur:
-        parts.append(
-            f'<g filter="url(#soft-focus)" opacity=".75">'
-            f'<path d="M20,145 H302"/><path d="M246,144 V102 M233,119 L246,92 L259,119"/>'
-            f'<path d="M25,170 H295"/></g>'
-        )
-    else:
-        parts.append(
-            '<path d="M20,145 H302"/><path d="M246,144 V102 M233,119 L246,92 L259,119"/>'
-            '<path d="M25,170 H295"/>'
-        )
+    mountain_filters = (" filter=\"url(#soft-focus-light)\"", " filter=\"url(#soft-focus-light)\"", "", "", "")
+    building_filters = (" filter=\"url(#soft-focus)\"", " filter=\"url(#soft-focus-light)\"", "", "", "")
+    tree_filters = (" filter=\"url(#soft-focus)\"", " filter=\"url(#soft-focus-light)\"", "", "", "")
+    foliage_filters = (" filter=\"url(#soft-focus-strong)\"", " filter=\"url(#soft-focus-strong)\"", " filter=\"url(#soft-focus)\"", " filter=\"url(#soft-focus-light)\"", "")
+    parts = [
+        '<rect x="12" y="10" width="296" height="176" fill="#E9F2F5" stroke="none"/>',
+        f'<g{mountain_filters[index]}>'
+        '<path d="M13,106 L65,55 L96,88 L143,39 L190,91 L228,57 L307,108 Z" fill="#ADBFC6" stroke="#71848B" stroke-width="1.2"/>'
+        '<path d="M122,62 L143,39 L164,63 L148,57 L140,65 L134,57 Z" fill="#F7F7F2" stroke="none"/>'
+        '</g>',
+        f'<g{building_filters[index]}>'
+        '<path d="M25,109 V84 L49,68 L74,84 V109 Z" fill="#D7C6A7" stroke="#746754" stroke-width="1.2"/>'
+        '<path d="M83,110 V91 L105,77 L128,91 V110 Z" fill="#C5D0C6" stroke="#66766D" stroke-width="1.2"/>'
+        '<path d="M33,94 H43 M56,94 H66 M91,96 H101 M111,96 H121" stroke="#71848B" stroke-width="2"/>'
+        '</g>',
+        f'<g{tree_filters[index]}>'
+        '<path d="M220,143 V74 M218,103 L191,74 M220,100 L246,68 M220,87 L211,57 M220,84 L236,48 M220,87 L280,53" stroke="#604A38" stroke-width="6"/>'
+        '<path d="M191,74 Q183,55 202,49 Q205,33 223,42 Q238,28 251,48 Q266,51 259,69 Q252,84 236,79 Q220,91 207,80 Z" fill="#617D63" stroke="#52684E" stroke-width="1.3"/>'
+        '<path d="M250,72 Q244,54 264,49 Q270,28 286,38 Q302,12 314,39 Q328,47 318,68 Q310,84 292,79 Q275,88 260,79 Z" fill="#617D63" stroke="#52684E" stroke-width="1.3"/>'
+        '</g>',
+        '<path d="M13,126 Q47,117 81,126 T149,126 T217,126 T307,126 V186 H13 Z" fill="#AEBE9D" stroke="none"/>',
+        '<path d="M13,161 H307" stroke="#7D8B74" stroke-width="1"/>',
+        '<g stroke-width="2.8">'
+        '<circle cx="160" cy="93" r="9" fill="#D3A27A" stroke="#70513C"/>'
+        '<path d="M151,92 Q159,78 169,88 L170,95 H151 Z" fill="#D04A35" stroke="#7B3027"/>'
+        '<path d="M151,104 Q160,99 169,104 L174,134 H146 Z" fill="#D04A35" stroke="#7B3027"/>'
+        '<path d="M152,110 L137,124 M168,110 L182,121 M151,134 L145,151 M169,134 L175,151" stroke="#303A3B" stroke-width="4"/>'
+        '<path d="M148,109 L140,114 M171,109 L178,115" stroke="#D3A27A" stroke-width="3"/>'
+        '</g>',
+        f'<g{foliage_filters[index]}>'
+        '<path d="M13,186 Q21,160 34,151 Q33,170 49,178 Q50,158 65,149 Q62,173 78,186 Z" fill="#456B4A" stroke="#36553A"/>'
+        '<path d="M246,186 Q251,166 266,153 Q265,173 282,179 Q283,160 299,150 L307,186 Z" fill="#456B4A" stroke="#36553A"/>'
+        '<path d="M18,175 Q28,162 39,160 M252,174 Q268,164 281,160" stroke="#A8C28D" stroke-width="1.5"/>'
+        '</g>',
+    ]
+    brightness = (0.16, 0.08, 0.0, 0.08, 0.16)[index]
+    overlay = "#FFFFFF" if index < 2 else "#15212A"
     parts.append(
-        '<g stroke-width="3"><circle cx="166" cy="96" r="10" fill="white"/>'
-        '<path d="M166,107 V137 M166,115 L151,126 M166,115 L181,126 '
-        'M166,137 L154,154 M166,137 L179,154"/></g>'
+        f'<rect x="12" y="10" width="296" height="176" fill="{overlay}" '
+        f'opacity="{brightness:.2f}" stroke="none"/>'
     )
-    parts.append("</g>")
-    parts.append(text(160, 196, f"f/{stop}", 14, "bold"))
+    parts.append('<rect x="12" y="10" width="296" height="176" fill="none" stroke="#9DA6A8" stroke-width="1.4"/>')
+    parts.append(text(160, 204, f"f/{stop}", 13, "bold"))
     return "\n".join(parts)
 
 
 def shutter_scene(index: int, speed: str) -> str:
-    trail = index * 2
-    opacity = 0.9 - index * 0.12
-    return scene_base(opacity, moving=trail) + "\n" + text(160, 198, f"{speed} s", 13, "bold")
+    parts = [
+        '<rect x="12" y="10" width="296" height="176" fill="#DDEBF0" stroke="none"/>',
+        '<path d="M13,100 H307 V133 H13 Z" fill="#7E8A8B" stroke="none"/>',
+        '<path d="M21,101 V58 L50,40 L79,58 V101 Z" fill="#D2C7B4" stroke="#71685B" stroke-width="1.3"/>',
+        '<path d="M83,101 V49 L117,30 L151,49 V101 Z" fill="#C1CCD0" stroke="#67777B" stroke-width="1.3"/>',
+        '<path d="M161,101 V63 L190,46 L219,63 V101 Z" fill="#D7C8B2" stroke="#71685B" stroke-width="1.3"/>',
+        '<path d="M29,69 H43 M55,69 H69 M93,62 H107 M126,62 H140 M170,72 H184 M197,72 H211" stroke="#6D8993" stroke-width="2"/>',
+        '<path d="M13,126 H307 V186 H13 Z" fill="#50595D" stroke="none"/>',
+        '<path d="M20,166 H54 M80,166 H114 M140,166 H174 M200,166 H234 M260,166 H294" stroke="#E8E2CD" stroke-width="2"/>',
+        '<path d="M42,119 V58 M34,71 L42,52 L50,71 M38,64 H46 M218,119 V51 M210,64 L218,45 L226,64 M214,57 H222" stroke="#4E5658" stroke-width="2"/>',
+        f'<circle cx="42" cy="54" r="{10 + index * 2}" fill="#F5D778" opacity="{0.18 + index * 0.12:.2f}" stroke="none"/>',
+        f'<circle cx="218" cy="47" r="{10 + index * 2}" fill="#F5D778" opacity="{0.18 + index * 0.12:.2f}" stroke="none"/>',
+        '<circle cx="42" cy="54" r="4" fill="#FFF2BC" stroke="#897542" stroke-width="1"/>',
+        '<circle cx="218" cy="47" r="4" fill="#FFF2BC" stroke="#897542" stroke-width="1"/>',
+    ]
+    runner = (
+        '<circle cx="0" cy="-20" r="6" fill="#D4A077" stroke="#5B4537" stroke-width="1"/>'
+        '<path d="M-4,-13 L5,-12 L9,3 L-5,4 Z" fill="#E3B343" stroke="#7D5B1D" stroke-width="1.2"/>'
+        '<path d="M0,-10 L-11,-3 M2,-10 L12,-5 M-2,3 L-12,14 M5,3 L17,12" '
+        'fill="none" stroke="#323C40" stroke-width="4.5" stroke-linecap="round"/>'
+    )
+    truck = (
+        '<path d="M0,0 H49 V-18 H34 L27,-29 H9 V-18 H0 Z" fill="#C43D32" stroke="#762B27" stroke-width="1.5"/>'
+        '<path d="M11,-17 V-26 H25 L31,-17 Z M35,-15 H45 V-5 H35 Z" fill="#C7DFE6" stroke="#762B27" stroke-width="1"/>'
+        '<circle cx="12" cy="2" r="5" fill="#242B2D" stroke="#111"/>'
+        '<circle cx="40" cy="2" r="5" fill="#242B2D" stroke="#111"/>'
+        '<circle cx="47" cy="-10" r="2" fill="#FFF6CF" stroke="none"/>'
+        '<rect x="15" y="-33" width="7" height="4" rx="1" fill="#4B8ECD" stroke="none"/>'
+    )
+    for step in range(index, 0, -1):
+        offset = step * (2 + index * 1.8)
+        parts.append(f'<g transform="translate({182 - offset * 1.5},145)" opacity="{0.1 + (index - step) * 0.055:.2f}">{truck}</g>')
+        parts.append(f'<g transform="translate({112 - offset},147)" opacity="{0.12 + (index - step) * 0.07:.2f}">{runner}</g>')
+    motion_filter = ' filter="url(#motion-blur)"' if index >= 3 else ""
+    parts.append(f'<g transform="translate(182,145)"{motion_filter}>{truck}</g>')
+    parts.append(f'<g transform="translate(112,147)"{motion_filter}>{runner}</g>')
+    for step in range(1, index + 2):
+        x1 = 252 - step * (4 + index * 2)
+        opacity = 0.12 + (index + 1 - step) * 0.1
+        parts.append(f'<path d="M{x1},112 H{252 - step * 2},112" stroke="#4B8ECD" stroke-width="2" opacity="{opacity:.2f}"/>')
+        parts.append(f'<path d="M{x1},119 H{252 - step * 2},119" stroke="#F0CF59" stroke-width="1.5" opacity="{opacity:.2f}"/>')
+    if index > 1:
+        parts.append(f'<rect x="12" y="10" width="296" height="176" fill="#FFF3D1" opacity="{(index - 1) * 0.035:.2f}" stroke="none"/>')
+    parts.append('<rect x="12" y="10" width="296" height="176" fill="none" stroke="#9DA6A8" stroke-width="1.4"/>')
+    parts.append(text(160, 204, f"{speed} s", 13, "bold"))
+    return "\n".join(parts)
 
 
 def iso_scene(index: int, value: int) -> str:
-    opacity = 0.88 - index * 0.1
-    grain = (index + 1) * 9
-    return (
-        f'<g opacity="{opacity:.2f}">'
-        '<rect x="22" y="24" width="276" height="150" rx="3"/>'
-        '<path d="M22,140 H298 M48,140 V112 H118 V140 M56,121 H109"/>'
-        '<circle cx="190" cy="79" r="13" fill="white"/>'
-        '<path d="M190,92 V135 M190,105 L173,120 M190,105 L207,120 '
-        'M190,135 L178,154 M190,135 L203,154"/>'
-        '<path d="M245,135 V76 M233,94 L245,67 L257,94 M238,83 H252"/>'
-        '</g>'
-        + scene_noise(grain)
-        + text(160, 198, f"ISO {value}", 13, "bold")
-    )
+    color = ("#E7A653", "#D99E5B", "#C2A77F", "#A9A093", "#8B9291")[index]
+    grain = (0, 25, 80, 190, 310)[index]
+    parts = [
+        '<rect x="12" y="10" width="296" height="176" fill="#453A36" stroke="none"/>',
+        '<path d="M13,30 H307 M38,10 V118 M281,10 V116" stroke="#78655D" stroke-width="2"/>',
+        '<path d="M52,30 V66 M52,48 H132 M238,32 V67 M238,49 H283" stroke="#D7B978" stroke-width="2"/>',
+        '<circle cx="84" cy="73" r="6" fill="#F2D58E" stroke="#B2985F" stroke-width="1"/>',
+        '<circle cx="254" cy="73" r="6" fill="#F2D58E" stroke="#B2985F" stroke-width="1"/>',
+        '<path d="M13,128 H165 V150 H13 Z" fill="#76513A" stroke="#382A24" stroke-width="1.5"/>',
+        '<path d="M24,150 V182 M151,150 V182" stroke="#382A24" stroke-width="4"/>',
+        '<path d="M19,128 H158" stroke="#D2AA77" stroke-width="2"/>',
+        '<path d="M58,127 V98 Q68,88 78,98 V127" fill="#42758A" stroke="#233F49" stroke-width="1.3"/>',
+        f'<circle cx="68" cy="88" r="9" fill="{color}" stroke="#292523" stroke-width="1.3"/>',
+        '<path d="M59,85 Q67,73 77,83 L78,89 H59 Z" fill="#332722" stroke="#332722" stroke-width="1"/>',
+        '<path d="M64,103 L49,119 M73,103 L87,116" stroke="#D2A27A" stroke-width="3"/>',
+        '<path d="M91,129 Q108,119 121,128 M104,128 V116" stroke="#C9A780" stroke-width="2"/>',
+        '<path d="M211,131 Q218,119 232,125 L238,151 L211,151 Z" fill="#C45143" stroke="#612D2A" stroke-width="1.3"/>',
+        '<circle cx="224" cy="112" r="8" fill="#D6A27D" stroke="#573F36" stroke-width="1"/>',
+        '<path d="M218,108 Q224,98 232,107" fill="#3C2D2A" stroke="#3C2D2A"/>',
+        '<path d="M217,150 L212,174 M231,150 L238,174" stroke="#343B46" stroke-width="4"/>',
+        '<path d="M253,129 Q263,118 276,125 L280,151 H253 Z" fill="#377F7A" stroke="#1F4848" stroke-width="1.3"/>',
+        '<circle cx="266" cy="112" r="8" fill="#D3A07A" stroke="#573F36" stroke-width="1"/>',
+        '<path d="M259,108 Q266,97 274,107" fill="#342925" stroke="#342925"/>',
+        '<path d="M258,150 L252,174 M274,150 L281,174" stroke="#343B46" stroke-width="4"/>',
+        '<path d="M218,128 L204,112 M232,130 L243,111 M259,129 L248,112 M277,129 L290,112" stroke="#D3A07A" stroke-width="3"/>',
+        '<path d="M214,137 H235 M256,137 H278" stroke="#F0D68E" stroke-width="1"/>',
+        '<path d="M13,184 H307" stroke="#938274" stroke-width="1.2"/>',
+    ]
+    for line in range(5):
+        x = 33 + line * 20
+        parts.append(f'<path d="M{x},133 V142" stroke="#D6B58B" stroke-width="1"/>')
+    parts.append(scene_noise(grain, index))
+    parts.append(f'<rect x="12" y="10" width="296" height="176" fill="#777777" opacity="{index * 0.035:.2f}" stroke="none"/>')
+    parts.append('<rect x="12" y="10" width="296" height="176" fill="none" stroke="#9DA6A8" stroke-width="1.4"/>')
+    parts.append(text(160, 204, f"ISO {value}", 13, "bold"))
+    return "\n".join(parts)
 
 
-def scene_noise(count: int) -> str:
+def scene_noise(count: int, level: int) -> str:
     rng = random.Random(3300)
     circles = []
-    for x, y in [
-        (28 + rng.random() * 264, 30 + rng.random() * 130)
-        for _ in range(count)
-    ]:
+    colors = ("#FFFFFF", "#F5E9D1", "#83B6CE", "#E09179")
+    for index in range(count):
+        x = 16 + rng.random() * 288
+        y = 14 + rng.random() * 168
+        radius = 0.55 + level * 0.18 + rng.random() * 0.35
+        fill = colors[(index + level) % len(colors)] if level >= 2 else MID
         circles.append(
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.1" fill="{MID}" stroke="none"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.2f}" fill="{fill}" opacity=".72" stroke="none"/>'
         )
     return "\n".join(circles)
 
@@ -334,7 +436,7 @@ def main_triangle(language: str) -> tuple[str, str]:
         parts.append(f'<circle cx="{x}" cy="{y}" r="54" fill="white" stroke-width="3"/>')
     parts.append(iris(top[0], top[1], 40, 23))
     parts.append(clock(left[0], left[1], 38, 8))
-    parts.append(sensor(right[0], right[1], 62, grain=10))
+    parts.append(sensor(right[0], right[1], 62, density=0.2))
     parts.append('<circle cx="310" cy="294" r="61" fill="white" stroke-width="3"/>')
     parts.append('<path d="M256,275 H364" stroke-width="2.5"/>')
     for index, value in enumerate((-2, -1, 0, 1, 2)):
@@ -356,7 +458,7 @@ def main_triangle(language: str) -> tuple[str, str]:
 def generate() -> int:
     generated = 0
 
-    aperture_openings = (31, 28, 25, 22, 19)
+    aperture_openings = (38, 29, 25, 21, 14)
     aperture_scene_copy = (
         "Wide aperture, shallow depth of field",
         "Aperture and focus",
@@ -368,7 +470,7 @@ def generate() -> int:
             160,
             160,
             f"Seven-blade iris at f/{stop}",
-            "Same lens barrel with a different seven-blade aperture opening.",
+            "Black seven-blade iris with a transparent opening and a clear, white-edged outer ring.",
             body,
         )
         write_svg(
@@ -376,7 +478,7 @@ def generate() -> int:
             320,
             210,
             f"Depth of field at f/{stop}",
-            aperture_scene_copy[0] + "; near foreground and distant scenery become sharper as the aperture closes.",
+            aperture_scene_copy[0] + "; the subject stays sharp while foreground, tree, buildings and mountains progressively resolve as the aperture closes.",
             aperture_scene(index, stop),
         )
         generated += 2
@@ -406,7 +508,7 @@ def generate() -> int:
             320,
             210,
             f"Motion at {speed} second",
-            "Stationary scenery stays sharp while a moving subject and light trail blur more at longer exposures.",
+            "The same framed street scene keeps houses, road and lamps crisp while a runner and fire engine streak farther at longer exposures.",
             shutter_scene(index, speed),
         )
         generated += 2
@@ -420,15 +522,15 @@ def generate() -> int:
     )
     generated += 1
 
-    iso_grain = (2, 5, 10, 19, 32)
+    iso_density = (0.12, 0.22, 0.38, 0.62, 0.88)
     for index, value in enumerate(ISO_VALUES):
-        body = sensor(80, 66, 82, grain=iso_grain[index]) + "\n" + text(80, 137, f"ISO {value}", 12, "bold")
+        body = sensor(80, 66, 82, density=iso_density[index]) + "\n" + text(80, 137, f"ISO {value}", 12, "bold")
         write_svg(
             PARTS_DIR / "iso" / f"sensor_{value}.svg",
             160,
             155,
-            f"Sensor grain at ISO {value}",
-            "A sensor-like grid with increasing grain marks higher ISO settings.",
+            f"Sensor sensitivity at ISO {value}",
+            "A regular pixel grid becomes denser at higher ISO values; no random particles are used.",
             body,
         )
         write_svg(
@@ -436,7 +538,7 @@ def generate() -> int:
             320,
             210,
             f"Image noise at ISO {value}",
-            "The same indoor scene gains visible grain and reduced contrast as ISO rises.",
+            "The same bar scene stays in focus while grain increases and colors desaturate at higher ISO values.",
             iso_scene(index, value),
         )
         generated += 2
@@ -455,10 +557,10 @@ def generate() -> int:
         write_svg(
             PARTS_DIR / "exposure" / f"scene_{suffix}.svg",
             320,
-            190,
+            210,
             f"Exposure compensation {level:+d} EV",
-            "The same lamp and room appear darker below zero and brighter above zero exposure.",
-            exposure_scene(0.9 - (level + 2) * 0.15, level),
+            "The same person, desk, window and room appear darker below zero and brighter above zero exposure.",
+            exposure_scene(level),
         )
         write_svg(
             PARTS_DIR / "exposure" / f"meter_{suffix}.svg",

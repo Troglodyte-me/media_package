@@ -92,3 +92,31 @@
       description: "Wiederaufladbarer Kameraakku."
       location: "Koffer"
       notes: "Beispielmenge: zwei Akkus dieses Typs."
+
+- id: "OTH02"
+  category: "pod"
+  availability: true
+  brand: "Example"
+  model: "Tabletop support pod"
+  description: "Compact support for steady tabletop camera placement."
+  location: "Case"
+  notes: "Example support pod."
+  translations:
+    de:
+      description: "Kompakte Stütze für eine stabile Kameraposition auf dem Tisch."
+      location: "Koffer"
+      notes: "Beispiel-Kamerastütze."
+
+- id: "OTH03"
+  category: "grip"
+  availability: true
+  brand: "Example"
+  model: "Handheld camera grip"
+  description: "Adds a stable handhold for handheld shooting."
+  location: "Case"
+  notes: "Example camera grip."
+  translations:
+    de:
+      description: "Ermöglicht einen stabilen Halt bei Aufnahmen aus der Hand."
+      location: "Koffer"
+      notes: "Beispiel-Kameragriff."
