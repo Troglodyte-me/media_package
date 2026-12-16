@@ -77,6 +77,14 @@ the checklist source preambles.
   placeholders without an overlaid cross. The generic brand-style icons are
   fictional “Example” artwork, not company logos. Missing/invalid manual URLs
   produce a warning and crossed mark in the QR area, never a generated QR code.
+- **Your inventory photos:** keep private photos local in the Git-ignored
+  `inventory/support/_<ID>/` folder. An image credit is a short note such as
+  “Photo by inventory owner”; it tells the card renderer to use the photo and
+  is printed on the card. It is not a legal check or proof of ownership. For
+  your own private photos, that simple note is sufficient for this build. If
+  you use someone else's image, confirm you may reproduce it and provide any
+  required attribution; this guide is not legal advice. See the
+  [technical image instructions](inventory/README.md#inventory-cards).
 
 ## Editing and automated builds
 

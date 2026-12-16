@@ -65,14 +65,19 @@ blank reverse. Keep them together when printing double-sided.
 ## Schema and interchangeability
 
 The four fictional modular templates and the older combined example use the
-same 14 example IDs, categories and per-item key hierarchy. Each gear record
-keeps English/source values at the top level and puts only locale-specific
+same 16 example IDs, categories and per-item key hierarchy, including support
+pods and camera grips. Each gear record keeps English/source values at the top
+level and puts only locale-specific
 overrides under `translations.<locale>`. Older dated files may also store
 English values under `translations.en`; the renderer accepts both layouts and
 uses the selected locale, English, then the source field as fallback. Keep
 nested camera optics under `lens_specs` and lens details under `specs`. Use
 `focal_length_equiv_35mm` for fixed-camera optics; the older
 `focal_length_equivalent_35mm` spelling is still accepted.
+Fixed-lens camera rows show actual focal length; equivalent focal length and
+optical zoom are added to notes only if those values are not already present.
+Known controlled terms may use locale mappings, but `lens_type` stays in its
+source language unless the item provides a translation.
 
 Use YAML booleans for `availability` and `hood_included`. Legacy `yes`/`no`
 strings for `hood_included` remain accepted, but new or edited data should use
@@ -98,6 +103,10 @@ the generic `other` category until a dedicated display category is added.
   An optional overview icon is embedded only from a credited local file and
   is contained within the icon cell. Check the asset's license and attribution
   requirements before using it.
+- Cards put brand and model on separate lines, overlay an available credited
+  local logo and item ID on the front image, show location on the front when
+  present, and place the manual QR near the top of the reverse. Lens details
+  use a compact comma-separated specification line.
 - Shared fonts and design colors for all print documents are maintained in
   `../support/design_tokens.typ`. It defines navy/orange brand colors,
   readable neutrals, a reserved warning red, and font fallbacks for Windows
@@ -114,8 +123,9 @@ the generic `other` category until a dedicated display category is added.
 The guide shows aperture, shutter speed and ISO at the triangle's vertices,
 with a central exposure meter and a short explanation of each setting's image
 trade-off. It is an educational illustration, not a camera-specific exposure
-calculator. The bilingual main diagrams and 43 reusable component SVGs are
-generated from original vector artwork by
+calculator. The guide is grouped on a subtle neutral panel using the shared
+`color-background-alt` token. The bilingual main diagrams and 43 reusable
+component SVGs are generated from original vector artwork by
 [`scripts/generate_exposure_assets.py`](scripts/generate_exposure_assets.py).
 Edit the generator rather than hand-editing its generated SVGs.
 
@@ -165,9 +175,21 @@ layout.
   not fetched. Test each printed QR with a phone, especially long URLs and
   smaller cards.
 - `image_path` and `icon_path` refer to local files relative to the inventory
-  directory. Add `image_credit` and `icon_credit` respectively, containing
-  the attribution required by the asset's license. A local asset without a
-  credit is not embedded; the card displays a credit-required placeholder.
+  directory. Keep private inventory photos in the Git-ignored
+  `support/_<ID>/<filename>` folder for that item, and set `image_path` to that
+  relative path (for example, `support/_CAM01/body.jpg`). Add `image_credit`
+  and `icon_credit` respectively. `image_credit` is printed on the card and
+  opts the local photo into embedding; without it, the card shows a
+  credit-required placeholder. `icon_credit` opts a local icon into use.
+  The icon credit is printed on the card reverse. Neither field verifies
+  ownership or license terms. For a photo you took yourself, a simple credit
+  such as `Photo by inventory owner` is enough for this build; for third-party
+  assets, use the attribution and permission required for that asset.
+
+  ```yaml
+  image_path: support/_CAM01/body.jpg
+  image_credit: "Photo by inventory owner"
+  ```
   Remote paths are not downloaded. Missing, remote or uncredited images and
   icons show original generic SVG placeholders for cameras, bodies, lenses,
   filters, accessories and other gear. The localized warning explains why the
@@ -268,24 +290,3 @@ fictional template, not the ignored local dated inventory.
 - **No downloadable artifact:** choose a successful workflow run; artifacts
   can expire or require sign-in. A repository maintainer can run the workflow
   again, or compile locally using the commands above.
-
-## Handoff notes
-
-For contributors or assistants picking up this work, see
-[`handoff/mission.md`](handoff/mission.md),
-[`handoff/conversation.md`](handoff/conversation.md), and
-[`handoff/progress.md`](handoff/progress.md).
-
-<!-- 
-move the handoff-files from the github-repository to the Obsidian Vault via MCP
-
-In general the entire vault is available to derive additional information, have man/machine interaction and structure your worl. However, find most specifically following sub-directories: 
- - ".../23_privateProjects/MediaPackage/" -> project directory corresponding with this github repository
- - ".../23_privateProjects/MediaSorter/" -> potential additional tool project for this github repository
- - ".../03_cleanup/" -> as reference project for structuring the vault files especially in respect to off-loading context data, and ease burden from AI memory; also space for reports and tooling for interaction between machine and human
-
-keep in mind that MediaPackage and MediaSorter do contain notes, but may be out-dated. You may update them with comments (especially with the newest real world experience), but should not change the original context (see 03_cleanup for reference). Instead build your own sub-directory/sub-directories so you don't interfere with human note-taking but still work in the same space.
-
-Whenever operating in the github repository, use the Obsidian Vault and your handoffs to ease your tasks. 
-
--->
