@@ -15,10 +15,10 @@
 // The first numbered content page follows the optional notice and blank reverse.
 
 #let category-inputs = (
-  ("cameras", "inventory_cameras_20261208.yaml"),
-  ("lenses", "inventory_lenses_20261208.yaml"),
-  ("filters", "inventory_filters_20261208.yaml"),
-  ("other", "inventory_other_20261208.yaml"),
+  ("cameras", "inventory_cameras.yaml"),
+  ("lenses", "inventory_lenses.yaml"),
+  ("filters", "inventory_filters.yaml"),
+  ("other", "inventory_other.yaml"),
 )
 #let legacy-inventory-name = sys.inputs.at("inventory", default: none)
 #let has-category-overrides = category-inputs.any(((key, _)) => sys.inputs.at(key, default: none) != none)
