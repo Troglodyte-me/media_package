@@ -3,10 +3,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="210"
      viewBox="0 0 320 210" role="img">
   <title>Depth of field at f/5.6</title>
-  <desc>Wide aperture, shallow depth of field; near foreground and distant scenery become sharper as the aperture closes.</desc>
+  <desc>Wide aperture, shallow depth of field; the subject stays sharp while foreground, tree, buildings and mountains progressively resolve as the aperture closes.</desc>
   <defs>
     <filter id="soft-focus" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <filter id="soft-focus-light" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="soft-focus-strong" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+    <filter id="motion-blur" x="-30%" y="-20%" width="160%" height="140%">
+      <feGaussianBlur stdDeviation="5 0.8"/>
     </filter>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4"
             orient="auto-start-reverse" markerUnits="strokeWidth">
@@ -15,11 +24,16 @@
   </defs>
   <g stroke="#111111" stroke-width="2.5" stroke-linecap="round"
      stroke-linejoin="round" fill="none">
-<g opacity="0.90">
-<path d="M20,145 L75,92 L118,132 L166,72 L224,134 L280,98 L320,142"/>
-<path d="M20,145 H302"/><path d="M246,144 V102 M233,119 L246,92 L259,119"/><path d="M25,170 H295"/>
-<g stroke-width="3"><circle cx="166" cy="96" r="10" fill="white"/><path d="M166,107 V137 M166,115 L151,126 M166,115 L181,126 M166,137 L154,154 M166,137 L179,154"/></g>
-</g>
-<text x="160" y="196" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" stroke="none">f/5.6</text>
+<rect x="12" y="10" width="296" height="176" fill="#E9F2F5" stroke="none"/>
+<g><path d="M13,106 L65,55 L96,88 L143,39 L190,91 L228,57 L307,108 Z" fill="#ADBFC6" stroke="#71848B" stroke-width="1.2"/><path d="M122,62 L143,39 L164,63 L148,57 L140,65 L134,57 Z" fill="#F7F7F2" stroke="none"/></g>
+<g><path d="M25,109 V84 L49,68 L74,84 V109 Z" fill="#D7C6A7" stroke="#746754" stroke-width="1.2"/><path d="M83,110 V91 L105,77 L128,91 V110 Z" fill="#C5D0C6" stroke="#66766D" stroke-width="1.2"/><path d="M33,94 H43 M56,94 H66 M91,96 H101 M111,96 H121" stroke="#71848B" stroke-width="2"/></g>
+<g><path d="M220,143 V74 M218,103 L191,74 M220,100 L246,68 M220,87 L211,57 M220,84 L236,48 M220,87 L280,53" stroke="#604A38" stroke-width="6"/><path d="M191,74 Q183,55 202,49 Q205,33 223,42 Q238,28 251,48 Q266,51 259,69 Q252,84 236,79 Q220,91 207,80 Z" fill="#617D63" stroke="#52684E" stroke-width="1.3"/><path d="M250,72 Q244,54 264,49 Q270,28 286,38 Q302,12 314,39 Q328,47 318,68 Q310,84 292,79 Q275,88 260,79 Z" fill="#617D63" stroke="#52684E" stroke-width="1.3"/></g>
+<path d="M13,126 Q47,117 81,126 T149,126 T217,126 T307,126 V186 H13 Z" fill="#AEBE9D" stroke="none"/>
+<path d="M13,161 H307" stroke="#7D8B74" stroke-width="1"/>
+<g stroke-width="2.8"><circle cx="160" cy="93" r="9" fill="#D3A27A" stroke="#70513C"/><path d="M151,92 Q159,78 169,88 L170,95 H151 Z" fill="#D04A35" stroke="#7B3027"/><path d="M151,104 Q160,99 169,104 L174,134 H146 Z" fill="#D04A35" stroke="#7B3027"/><path d="M152,110 L137,124 M168,110 L182,121 M151,134 L145,151 M169,134 L175,151" stroke="#303A3B" stroke-width="4"/><path d="M148,109 L140,114 M171,109 L178,115" stroke="#D3A27A" stroke-width="3"/></g>
+<g><path d="M13,186 Q21,160 34,151 Q33,170 49,178 Q50,158 65,149 Q62,173 78,186 Z" fill="#456B4A" stroke="#36553A"/><path d="M246,186 Q251,166 266,153 Q265,173 282,179 Q283,160 299,150 L307,186 Z" fill="#456B4A" stroke="#36553A"/><path d="M18,175 Q28,162 39,160 M252,174 Q268,164 281,160" stroke="#A8C28D" stroke-width="1.5"/></g>
+<rect x="12" y="10" width="296" height="176" fill="#15212A" opacity="0.16" stroke="none"/>
+<rect x="12" y="10" width="296" height="176" fill="none" stroke="#9DA6A8" stroke-width="1.4"/>
+<text x="160" y="204" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111111" stroke="none">f/5.6</text>
   </g>
 </svg>
