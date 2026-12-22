@@ -18,6 +18,9 @@ and corrections are welcome.
   [photo editor](#photo-editors) for layers, text or detailed retouching.
 - **I have JPEGs to adjust or combine:** go directly to
   [photo editors](#photo-editors).
+- **I am choosing software for a task or team:** compare
+  [software and licences](#choosing-software-and-licences) and
+  [publishing applications](#choose-a-publishing-application).
 - **I am preparing something to print or share online:** see
   [preparing a publication](#prepare-a-publication), then choose
   [print](#print-publications) or
