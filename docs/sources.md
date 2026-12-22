@@ -1,4 +1,18 @@
 # Preambel
+<!--
+Preamble: 
+    This file is supposed to list all used sources. 
+    As it does not make sense to translate titles and names or split by language, this file needs to be multilingual or non-lingual.
+    It also provides a selection of media channels as inspiration, that are meant to be kept separate from the sources.
+
+Change: 
+ - Collect all sources from all files in this project.
+   -- ignore Wikipedia articles
+   -- ignore sources directly used (like pictures from other sources), but ensure their original source is properly credited in place (readable for the user, not just as comment)
+ - 
+
+
+-->
 ## in English [🇬🇧]
 The following sources, repeat sources already mentioned elsewhere for further research or inspiration for you own projects.
 This project does not share the world views of the authors, nor can the quality and truthfulness of each statement be fully checked here. 
@@ -28,6 +42,15 @@ Diskussion und Feedback sind ausdrücklich wilkommen.
 ------
 
 # Sources / Quellen
+<!-- 
+Change:
+ - this applies not just for literature and online sources, but also the Software section
+ - there are currently no sources listed here
+   -- draw them in from all files
+   -- the list needs to be updated regularly
+   -- bring them into a common and proper scientific format, ideally harvard style
+ - all sources should provide an icon or similarly universal sign (e.g. two letter abbrivations like EN = English, DE = German), so that readers can research literature in a language of their preference
+-->
 * 
 
 # Software
@@ -58,6 +81,17 @@ Diskussion und Feedback sind ausdrücklich wilkommen.
 <!-- * Title (Country Code | Specialisations)
     * [Platform](URL)
     | [Platform](URL) -->
+
+<!-- 
+Change: 
+ - continue and enhance the list of inspirations according to the rules set
+   -- Name/Title of the contributer
+   -- Country and/or laguage of the content
+   -- icons representing the specialisation (fire fighting, medical, military, police, technical assistance (THW in Germany), etc)
+   -- Platform name and link to profile
+ - review list and research more 
+   -- suggest edits, but do not yet include it without human/my own  review and approval.
+-->
 
 * Bewerbsgruppe Glanz (🇩🇪 | 🔥)
     * [Instagram](https://www.instagram.com/bewerbsgruppe_glanz/)

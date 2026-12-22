@@ -1,4 +1,18 @@
 # Preambel
+<!-- 
+Change: 
+ - collect any and all abbreviations from or fixed terms that one can not expect being common knowledge. List them here and do... 
+   -- a full text version of abbreviation
+   -- if there is a chapter/section/sub-section dedicated to that topic link there
+      -> if that term is used in multiple languages (like MFT) and there is a dedicated section to explain it, link to each language version with a "speaking" link (having the language it points to in the display name)
+   -- try to link to a wikipedia article 
+   -- give an indication which language this abbreviation is in
+ - like the sources.md file, this file is supposed to be multilingual, so anyone can find everything
+ - I don't like the look and handling of the Glossary, yet.
+   -- It should be easy to read and scan on a PC as well as on mobile. 
+   -- Check different display and design options, in alignment with the requirements of "a" glossary and this one in particular
+   -- build the glossary accordingly 
+-->
 ## in English 🇬🇧
 This documentation serves to enable better orientation within this project. 
 

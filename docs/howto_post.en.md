@@ -1,4 +1,65 @@
 # HowTo: Post-Processing Photos
+<!-- 
+Preamble
+  This file sits intellectually between technically taking a picture ("howto_tech.en.md") and making it into something worth while for the human eye ("howto_aesthetics.en.md").
+  Post-Production - as done here - is everything from reading the SD card, opening and editing the material, publishing it and finally reaching the audience. 
+  In the old days, post-production was also done analog, through different techniques. Today its all done within the means of Software (relying a bit on hardware infrastructure).
+  Specific software packages should not be recommended, though free and open source solutions, being fair to users are clearly prioritized. 
+  
+
+Change: 
+ - Mention that there - once upon a time - there was analog post-production. But clearly focus on digital.
+ - If not already present, create chapters in this file for each stage of the post-processing pipeline.
+   -- Read out data (directly from SD card or connecting the device)
+      -> in the old days, that meant extracting the photosensitive film 
+      -> today this could be hardware/brand specific; keep it generic & reference the manual for further help
+   -- process the raw material
+      -> pack in the days, that meant creating a positive from a negative with many steps in-between
+      -> today in photography it is advised to shoot in RAW format and then use raw image processors (like RawTherapee or Darktable) to enhance the pictures before processing them in other (positive image) editors (like GIMP)
+   -- do the image enhancement on the positive (like clean pimples, add a person, delete a disturbing element, run filters, paint ontop the image, or create a completely new image from several pictures, etc)
+      -> in the old days, this could be done (e.g.) with scissors, paint and glue
+      -> today their is a multitude of tools available in all sorts of programs plus the latest capabilities of modern AI e.g. to anonymise faces and license plates 
+   -- publication
+      -> in the old days that most-likely meant printing and distribution as separate instances. Examples: 
+         > print leaflets and make the local newspaper add them to their current edition
+         > print posters and hang them in the region
+         > print a book and sell it in stores
+         > write a manual report and add developed photos glued to the pages, as a single issue to be kept in archive
+      -> today printing is a much more simple task and not the only distribution method next to online and/or other digital means. Examples:
+         > do any or all of the things as in the old days
+         > create a banner and distribute it as advertisement in websites
+         > create shorts (videos) and distribute through social networks (YouTube, Instagram, TicToc, etc.)
+         > create a snapshot and tweet it directly (skipping RAW processing, editing only in distribution app)
+         > create digital photobooks and invite users
+      -> when doing a publication - especially in the public domain - attribution of sources (who made the picture, who holds the copyright/trademark, what are limitations for redistribution)
+      -> todays distribution channels (usually) also provide feedback channels to be maintained and managed
+ - the text should contain general specifics, like how color is coded and how different applications/distribution channels might demands different formats/standards in how to process photos
+ - the file should orient itself/its sections broadly how images would be pipelined
+   -- it should give broad orientation what the basic line-of-thought is in each line of application (RAW processors think different, then photo editors like GIMP; GIMP does not think in terms of screenshot highlighting, a social network may have very different controls when focusing on text, photos or videos, etc)
+   -- it should explain the basic components and contexts 
+   -- it should highlight potential pitfall when using each line of programs
+ - cloud is a topic to be addressed: 
+   -- don't expect the cloud to be always on and doesn't leak information
+   -- keep jurisdictions in mind (the cloud is everywhere but it's servers and companies aren't)
+   -- show strategies for security and backup like the 3-backups rule
+      -> one original
+      -> one copy on a separate device
+      -> one copy on a separate and remote device
+      -> regular tests whether the setup is reliable
+      -> regular updates on hard and software
+      -> frequent data-syncs between versions
+ - AI is the latest sh*t and evolving on a daily rate
+   -- give a quick introduction
+      -> what is it good for, what you shouldn't do (risks VS opportunities)
+   -- point out it may hallucinate
+      -> feeding it photos for editing may add/subtract/change elements in surprising but maybe also hard to spot ways
+   -- AI is usually cloud and therefore hands potentially private/intimate/sensible information into other jurisdictions (see cloud)
+   -- give options in usage like 
+      -> chat window and directly feeding pictures there
+      -> using local models
+      -> using specialized services incl. AI but separate from the usual suppliers (like Photoshop's AI tools)
+      -> use local MCP servers (available for RawTherapee and GIMP3) with a local or cloud AI (like Claude) for working on pictures more close to editing rather than reimagining (though as of today; that's for IT tinkerers and not for beginners; packaged with additional risks)
+-->
 
 This introduction to photography post-processing serves as a quick start for beginners. 
 It focuses on enhancing on pre-made images for later publication via software.
@@ -13,7 +74,7 @@ Feedback and error correction always welcome.
 
 In order to understand how image processing software works one must know the basics of how they operate.
 
-Data Compression
+### Data Compression
 All images are stored in some form of compression. This is better known as file format like JPEG, GIF, PNG, BNP, and others. For illustration purposes there is the color space called RGB (red (R), green (G) and blue (B)) in which for each color a value is stored between 0 and 255. The reason for this crude number is that each color is represented by 8 binary numbers (aka bits) and kan therefore be stored as 1 Byte. That also allows representation in hex code in contrast to decimal numbers. 
 
 Example:

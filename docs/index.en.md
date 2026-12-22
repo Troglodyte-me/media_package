@@ -1,5 +1,17 @@
 ## 🇬🇧 Welcome to Media Package 
+<!-- 
+Preamble: 
+    This file is the intermediate between all other files in the documentation. Like a table of content.
+    It is also the first page people may land on, and therefore important to set the rules, give a first outlook and name alternative approaches (best alternative literate, as well as translations). 
+    The entire project is supposed to be free, therefore be humble and don't pretend to be more than you can deliver. 
 
+Change: 
+ - keep in mind everything needs to be translated. 
+   -- there is already a file "index.de.md" for German
+   -- any rule/change-comment set here, also applies for the translations
+   -- any change here needs to be transferred to the translations accordingly
+ 
+-->
 # Media Documentation (Overview)
 
 Welcome to the documentation for the Fire Department Media Package. This repository serves as a central hub for media-related tasks for volunteer firefighters and other related use cases.
@@ -36,4 +48,4 @@ A very special thank you to the local emergency services for their inspiration a
 *   [**Ortsfeuerwehr Dohren**](https://www.ff-sgtostedt.de/ortsfeuerwehr-dohren/) (Niedersachsen)
 
 
-**Lisence**: This Work is licenced under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
+**License**: This Work is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
