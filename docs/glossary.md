@@ -31,6 +31,10 @@ Diese Dokumentation bezweckt die bessere Orientierung innerhalb des Projektes.
 
 # Glossary
 
+> [!NOTE]
+> This shared English/German glossary is being built in one file. Entries, definitions and links may be incomplete.
+> Dieses gemeinsame englisch-deutsche Glossar wird in einer Datei aufgebaut. Einträge, Erklärungen und Verweise können noch unvollständig sein.
+
 # Abbrivations / Abkürzungen
 #### AA
 Alkaline battery (AA)

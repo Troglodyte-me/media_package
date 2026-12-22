@@ -14,14 +14,13 @@ Change:
 -->
 # Media Documentation (Overview)
 
+> [!NOTE]
+> **Documentation in progress.** German is the primary language for the intended audience. English is also a primary working language for technical material, so texts are drafted in English first and translated into German as soon as possible. Status varies by chapter; check each page's notice.
+
 Welcome to the documentation for the Fire Department Media Package. This repository serves as a central hub for media-related tasks for volunteer firefighters and other related use cases.
 This is a private project.
 
 Basic guidelines for photography and media handling for emergency services.
-
-Standard language is German. Only a basic version is provided in English for international audiences.
-
-Standard language is German. An English version for international audiences is provided, although in its most basic version only.
 
 # Navigation
 * **[Ethics & Legal](./ethics_legal.en.md)**
@@ -34,6 +33,7 @@ Standard language is German. An English version for international audiences is p
     * [Prints](../tools/prints/readme.md)
 * **[Disclaimer](./DISCLAIMER.en.md)**
 * **[Sources](./sources.md)** (multi-lingual)
+* **[Glossary](./glossary.md)** (multi-lingual)
 
 ---
 [Zur deutschen Version 🇩🇪](./index.de.md)

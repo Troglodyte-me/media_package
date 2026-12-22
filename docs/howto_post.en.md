@@ -1,4 +1,9 @@
 # HowTo: Post-Processing Photos
+
+> [!NOTE]
+> **Work in progress.** This English chapter is an evolving working draft; some sections, sources and examples remain under review. The German version is being prepared and may progress at a different pace.
+> [German version (in progress)](./howto_post.de.md).
+
 This guide follows digital photos from transfer and backup through editing and
 preparing them for print or online publication. It is an introduction, not a
 complete manual. The examples include open-source and proprietary tools;
@@ -16,8 +21,9 @@ and corrections are welcome.
 - **I have RAW files to develop:** start with
   [RAW processors](#raw-processors); use a
   [photo editor](#photo-editors) for layers, text or detailed retouching.
-- **I have JPEGs to adjust or combine:** go directly to
-  [photo editors](#photo-editors).
+- **I have a JPEG to edit or export:** go to
+  [photo editors](#photo-editors); for file types, see
+  [choose an image export](#choose-an-image-export).
 - **I am choosing software for a task or team:** compare
   [software and licences](#choosing-software-and-licences) and
   [publishing applications](#choose-a-publishing-application).

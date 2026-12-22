@@ -1,5 +1,8 @@
 # Taschenkarten für den Feuerwehrdienst
 
+> [!CAUTION]
+> **Arbeitsstand.** Diese deutschsprachige Fassung ist noch nicht abschließend geprüft. Die englische Fassung für ein weltweites Publikum wird gesondert ausgearbeitet; dieser Text ist keine Rechtsberatung.
+
 Dieses Repository enthält Informationsmaterialien und Checklisten für verschiedene Bereiche der Feuerwehrarbeit – von der Öffentlichkeitsarbeit bis hin zu feuerwehrtechnischen Tätigkeiten.
 
 ## Rechtliche Hinweise & Disclaimer

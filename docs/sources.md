@@ -42,6 +42,11 @@ Diskussion und Feedback sind ausdrücklich wilkommen.
 ------
 
 # Sources / Quellen
+
+> [!NOTE]
+> This shared source catalogue is under construction. Coverage and review status vary; check the relevant chapter for source-specific notices.
+> Dieses gemeinsame Quellenverzeichnis ist im Aufbau. Abdeckung und Prüfstatus sind unterschiedlich; beachte die Hinweise in den jeweiligen Kapiteln.
+
 <!-- 
 Change:
  - this applies not just for literature and online sources, but also the Software section

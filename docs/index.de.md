@@ -2,29 +2,29 @@
 
 ## Dokumentation (Übersicht)
 
+> [!NOTE]
+> **Dokumentation im Aufbau.** Deutsch ist die primäre Sprache der Zielgruppe. Englisch ist zugleich eine zentrale Arbeitssprache für technische Inhalte: Texte werden zuerst auf Englisch erstellt und anschließend so bald wie möglich ins Deutsche übersetzt. Der Bearbeitungsstand kann je Kapitel unterschiedlich sein; bitte die Hinweise am Anfang der einzelnen Seiten beachten.
+
 Willkommen bei der Dokumentation zum Medienpaket der Feuerwehr. Dieses Repository dient als zentrale Anlaufstelle für medienbezogene Aufgaben von freiwilligen Feuerwehrleuten und andere damit verbundene Anwendungsfälle.
 Dies ist ein privates Projekt.
 
 Grundlegende Richtlinien für Fotografie und den Umgang mit Medien im Rettungsdienst.
 
-Die Standardsprache ist Deutsch. Für ein internationales Publikum wird lediglich eine Basisversion in englischer Sprache bereitgestellt.
-
-Die Standardsprache ist Deutsch. Eine englische Version für ein internationales Publikum...
-
-# Navigation (EN)
-* **[Ethics & Legal](./ethics_legal.en.md)**
-* **HowTo**:
-    * [Shoot a Photo](./howto_tech.en.md)
-    * [Process Images](./howto_post.en.md) 
-    * [Picture Aesthetics](./howto_aesthetics.en.md)
+# Navigation
+* **[Ethik & Recht](./09_ethics+law/ethics_law.de.md)**
+* **Anleitungen**:
+    * [Fotografieren](./howto_tech.de.md)
+    * [Fotos nachbearbeiten](./howto_post.de.md)
+    * [Bildgestaltung](./howto_aesthetics.de.md)
 * **Tools & Prints**
     * GIMP PlugIn "Media Package" ([GIMP2](../tools/GIMP2/)|[GIMP3](../tools/GIMP3/plug-ins/kk_media_package/readme.md))
     * [Prints](../tools/prints/readme.md)
-* **[Disclaimer](./DISCLAIMER.en.md)**
-* **[Sources](./sources.md)** (multi-lingual)
+* **[Haftungshinweise](./DISCLAIMER.de.md)**
+* **[Quellen](./sources.md)** (mehrsprachig)
+* **[Glossar](./glossary.md)** (mehrsprachig)
 
 ---
-[Switch to English 🇬🇧](./index.en.md) 
+[Zur englischen Version 🇬🇧](./index.en.md)
 
 
 # Danksagungen

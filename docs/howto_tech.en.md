@@ -1,4 +1,9 @@
 # HowTo: Shoot a Photo
+
+> [!NOTE]
+> **Work in progress.** This English chapter is an incomplete working draft. A German version is planned and will be translated as soon as possible; some sections, sources and illustrations remain to be developed or reviewed.
+> [German version (in progress)](./howto_tech.de.md).
+
 <!-- 
 Change: 
  - all specific terminology should be introduced either here or - where thematically more relevant - in another file within the project, with valuable sources.

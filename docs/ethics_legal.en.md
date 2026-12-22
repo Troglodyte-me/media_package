@@ -35,6 +35,10 @@ Change:
 
 # Ethics and Legalities in Photography :classical_building:
 
+> [!NOTE]
+> **Work in progress.** This incomplete English chapter currently focuses on the German legal and cultural context. It is not legal advice; other countries and situations require separate review. A short German version is also in development.
+> [German draft](./09_ethics+law/ethics_law.de.md).
+
 This introduction to photography ethics and legal framework serves as a quick start for beginners. 
 It is by no means designed to replace legal advisory!
 

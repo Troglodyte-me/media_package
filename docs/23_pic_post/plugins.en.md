@@ -1,5 +1,9 @@
 # Plugins
 
+> [!NOTE]
+> **Work in progress.** This English plugin guide is incomplete; installation steps depend on the GIMP version and platform. A German version is planned.
+> [German version (in progress)](./plugins.de.md).
+
 Find the following plugins [here](../../tools/). Use at your own discretion: 
 
 ## GIMP 2 (legacy)

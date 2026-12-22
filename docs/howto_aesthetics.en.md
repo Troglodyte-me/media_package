@@ -1,4 +1,9 @@
 # Aesthetics
+
+> [!NOTE]
+> **Work in progress.** This English draft is incomplete; further composition, colour and distribution guidance is planned. A German version is being prepared and may progress at a different pace.
+> [German version (in progress)](./howto_aesthetics.de.md).
+
 <!-- 
 Preamble:
   This is a file concerning itself with aesthetics. Therefore less crafty (see "howto_tech.en.md" on shooting a photo and "howto_post.en.md" on post-production) and separate from legal and ethical/moral concerns (see "ethics_legal.en.md"). Though, highly interconnected.
