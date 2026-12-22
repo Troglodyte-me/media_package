@@ -316,6 +316,73 @@ combine material for print or online distribution.
 After shooting, see the [quick workflow](#quick-workflow) for how these
 categories fit together. A file explorer can also be enough to organise images.
 
+### Choosing software and licences
+
+<!-- Software-choice section written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
+
+**Start with the task and the team**, not just the price or licence. Try a
+small workflow using non-sensitive material: prepare a photo or leaflet,
+exchange the editable file with a colleague and check the exported result.
+Then consider training, support, privacy and whether the team can maintain
+the workflow.
+
+#### Open source, proprietary and free of charge
+
+- **Open-source software** comes with source code and a licence allowing
+  people to use, study, modify and share it under its terms. Access to code
+  alone is not enough. For example, [GIMP](#gimp) and [Scribus](#scribus)
+  are open source. If a project stops, its licence can allow others to
+  continue it, but that still requires people and resources.
+- **Proprietary software** does not grant all those freedoms. Its terms may
+  limit copying, modification or use; source code may or may not be
+  available. [Word](#microsoft-word) is one example. A vendor may offer
+  support and coordinated updates, subject to its terms, but that support
+  can also change or end.
+- **Free of charge** describes the price, not the rights. An open-source
+  program can be sold, and a proprietary program can be available at no
+  charge. *Freeware* generally means software offered without charge; it
+  does not necessarily grant open-source freedoms.
+
+Both kinds can be capable or limited, easy or difficult to learn, and
+supported by a company, a community or both. Neither the licence nor a
+no-charge download guarantees security, accessibility, support or a
+particular feature. Check the actual program and version.
+
+#### A volunteer team's checklist
+
+1. **Can we do the work?** Try the features, instructions and learning
+   resources needed for a typical task. Check which devices and operating
+   systems are supported.
+2. **Can we work together and hand it over?** Test editable files between
+   teammates and keep the original assets. Check whether more people or
+   devices can be added, how updates are handled, and whether someone else
+   can take over if a volunteer leaves. Exported PDFs or images are useful
+   copies, but may not preserve an editable project.
+3. **What are the terms and ongoing needs?** Check whether the organisation
+   and its intended use are covered, who may use the software and on which
+   devices, and what happens if access or support ends. A volunteer
+   organisation should not assume that a personal-use offer covers its
+   work. Consider possible costs for support, training, storage and
+   maintenance as well as any software fees.
+4. **What happens to our material?** Check where files are stored, who can
+   access them, and whether online services are approved before uploading
+   sensitive photos. A software licence does not automatically grant rights
+   to every font, template, stock image or other asset used with it.
+
+Licences differ, including among open-source programs. Check the applicable
+terms before copying, modifying or distributing software; additional
+conditions may apply. This is an introduction, **not legal advice**. Ask
+your organisation's responsible person or a qualified adviser when unsure;
+see also [Ethics and Legalities](./ethics_legal.en.md), an incomplete
+introduction.
+
+For definitions and further reading, see the Open Source Initiative's
+[Open Source Definition](https://opensource.org/osd) and
+[licensing FAQ](https://opensource.org/faq/), and the GNU project's
+[software categories](https://www.gnu.org/philosophy/categories.en.html).
+
+*External links added by AI; awaiting human review.*
+
 ## Image Organisation
 
 <!-- Image organisation section revised with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
@@ -704,6 +771,8 @@ vary with the GIMP version and language:
    linked when scaling; enlarging a small image does not restore detail.
    For print, ask the printer for its dimensions and resolution instead; see
    [pixels, print size and resolution](#pixels-print-size-and-resolution).
+   For online crops, see
+   [online dimensions and aspect ratios](#online-dimensions-and-aspect-ratios).
 3. **Check colour.** For an ordinary web image, sRGB is a common starting
    colour space unless the destination specifies otherwise. If the image has
    a different, correctly assigned profile, use **Image > Color Management >
@@ -990,7 +1059,9 @@ Before choosing, check what the team can use, the required file format and
 whether the work needs to be shared. Browser-based collaboration can be
 convenient, but check your organisation's rules before uploading sensitive
 material. Features and file compatibility vary by version; exchange a test
-file and check the exported result at its intended destination.
+file and check the exported result at its intended destination. See
+[choosing software and licences](#choosing-software-and-licences) for
+licensing and team considerations.
 
 These are examples, not endorsements or claims of firsthand testing.
 
@@ -1203,10 +1274,65 @@ the intended destination and preview the result on a phone before sharing.
 
 - **[PDF or email](#pdf-or-email):** share a document for reading or
   downloading.
+- **[Online dimensions and aspect ratios](#online-dimensions-and-aspect-ratios):**
+  choose a shape and size for an image or video.
 - **[Instagram photo post](#instagram-photo-post):** share an image with
   separate text and invite responses.
 - **[Other online channels](#online-channels-a-first-orientation):** consider
   video services and the Fediverse.
+
+#### Online dimensions and aspect ratios
+
+<!-- Online dimensions section written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
+
+**Start with the destination and post type.** A feed photo, Story, Reel and
+video can have different shapes and previews. Check the current instructions
+and preview each version before publishing.
+
+An **aspect ratio** describes the shape as width to height. **Pixel
+dimensions** describe the number of pixels across and down. Two files can
+have the same shape but different pixel dimensions. These are examples,
+not universal platform requirements:
+
+- **Square, 1:1:** 1080 × 1080 pixels.
+- **Portrait, 4:5:** 1080 × 1350 pixels.
+- **Landscape, 16:9:** 1920 × 1080 or 1280 × 720 pixels.
+- **Vertical, 9:16:** 1080 × 1920 pixels.
+
+For example, a 2400 × 1600 landscape photo has a 3:2 ratio. To make a 4:5
+portrait without stretching it, you could crop it to 1280 × 1600, then
+resize that copy to 1080 × 1350. The crop removes much of the sides: move
+the crop to keep the important subject, or choose another image. Enlarging
+a small crop does not restore lost detail; see
+[pixels and resolution](#pixels-print-size-and-resolution).
+
+**Check the destination:**
+
+- **YouTube video:** YouTube's
+  [resolution and aspect-ratio guide](https://support.google.com/youtube/answer/6375112?hl=en)
+  calls 16:9 the standard player ratio on a computer. For 16:9 it lists
+  1920 × 1080 and 1280 × 720 among its recommended resolutions, not as the
+  only accepted sizes. The player also adapts to other shapes. Its
+  [Shorts upload guide](https://support.google.com/youtube/answer/12779649?hl=en)
+  describes square or vertical video; check the current eligibility rules.
+- **Instagram and Facebook:** Feed posts, Stories and Reels need separate
+  checks. The full Instagram photo help page could not be read during
+  drafting, so the square in the
+  [photo example](#instagram-photo-post) is only a starting example. Meta's
+  [Facebook Feed](https://www.facebook.com/business/ads-guide/update/image/facebook-feed)
+  and [Instagram Feed](https://www.facebook.com/business/ads-guide/update/image/instagram-feed)
+  image **ad** guides recommend 4:5 and 1440 × 1800 pixels for those ad
+  placements. These are ad recommendations, not specifications for ordinary
+  posts or every placement.
+
+Keep the original and make a separate copy for each destination. Check
+whether faces, text and important details survive the crop and remain
+readable on a phone. Buttons, captions or other overlays may cover part of
+a video; preview before sharing. Add separate image descriptions or video
+captions where appropriate.
+
+The linked platform guidance was checked on 22 December 2026 and can change.
+New external links were added by AI and await human review.
 
 #### PDF or email
 
@@ -1242,7 +1368,8 @@ looking at a fire engine:
    mentions this square resolution in its page description, but the full
    guidance could not be checked during drafting. Check it and the current
    app preview before publishing: formats and crops can change, and posts,
-   Stories and Reels need not use the same layout.
+   Stories and Reels need not use the same layout. See
+   [online dimensions and aspect ratios](#online-dimensions-and-aspect-ratios).
 3. **Write the caption.** This text accompanies the image rather than
    forming part of it. Say what happened, where and when as appropriate,
    and add credits or a useful next step. For example: “Thank you to
