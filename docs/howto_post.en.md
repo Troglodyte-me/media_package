@@ -103,7 +103,169 @@ basics can help you choose the right tool.
 
 A raster pixel's colour can be described using **red, green and blue (RGB)**
 values. RGB is a colour model; a colour space such as sRGB defines a
-particular way to interpret those values.
+particular way to interpret those values. See
+[colour models and colour management](#colour-models-and-colour-management).
+
+### Pixels, print size and resolution
+
+A photo's **pixel dimensions** describe its width and height in pixels,
+for example 2400 × 3000 pixels. They do not by themselves say how many
+centimetres or metres wide the photo will be when printed. To relate pixels
+to a physical size, you also need a resolution or a chosen print size.
+
+**Pixels per inch (PPI)** describes how densely image pixels are placed
+across a printed length. One inch is 2.54 centimetres. For example, without
+changing the 2400 × 3000 pixel image:
+
+| Print resolution | Printed image size | Calculation |
+| --- | --- | --- |
+| 300 PPI | 8 × 10 inches (20.32 × 25.4 cm) | 2400 ÷ 300 = 8; 3000 ÷ 300 = 10 |
+| 150 PPI | 16 × 20 inches (40.64 × 50.8 cm) | 2400 ÷ 150 = 16; 3000 ÷ 150 = 20 |
+
+The same pixels cover a larger area at the lower PPI. These are examples,
+not universal quality requirements: viewing distance, image detail and the
+printer all matter. Ask the printer or print service what it needs. If a
+layout places an image at a particular size, that placed size determines
+its effective PPI; scaling it larger reduces the PPI.
+
+To estimate the pixel width needed for a print, divide its width in
+centimetres by 2.54, then multiply by the desired PPI. Do the same for
+height. For example, 20.32 cm ÷ 2.54 × 300 = 2400 pixels.
+
+**Dots per inch (DPI)** usually describes the density of a printer's dots,
+not the number of image pixels per inch. A printer may use multiple dots to
+reproduce an image pixel, so its advertised DPI is not directly interchangeable
+with image PPI. People sometimes use “DPI” loosely for image resolution; if
+a requirement is unclear, ask which measurement is meant.
+
+Changing the print size or PPI *without resampling* leaves the pixel dimensions
+unchanged. **Resampling** changes the pixel count: reducing it discards
+pixels, while enlarging it estimates new ones rather than recovering detail.
+In GIMP, [Print Size](https://docs.gimp.org/3.0/en/gimp-image-print-size.html)
+changes print dimensions without resampling;
+[Scale Image](https://docs.gimp.org/3.0/en/gimp-image-scale.html) can change
+the pixel count.
+
+On screen, many applications display images using their pixel dimensions
+independently of the embedded print-resolution setting. The physical size
+you see also depends on the display, zoom and scaling. For online delivery,
+check the destination's pixel dimensions and preview rather than relying on
+a PPI value alone.
+
+*External links added by AI; awaiting human review.*
+
+### Colour models and colour management
+
+<!-- Colour and output-media sections written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
+
+**Start here:** for an ordinary online image, sRGB is a common starting point.
+For printing, ask the provider what colour space and profile it expects:
+some services want RGB files, others request a particular CMYK workflow.
+Keep the original and check the exported copy.
+
+#### Colour models: RGB, CMYK and beyond
+
+A **colour model** describes colours using a set of components, or
+*channels*:
+
+- **RGB** combines red, green and blue light. It is common in digital images
+  and displays. Adding light makes the result lighter; full red, green and
+  blue together make white.
+- **CMYK** uses cyan, magenta, yellow and black. These inks or toners absorb
+  parts of the light falling on the paper. It is common in printing; black
+  also helps produce dark text and detail. The result depends on the inks
+  and paper.
+- **Lab** describes lightness and two colour axes. It is useful in some
+  colour-management and editing workflows, including conversion between
+  devices. Beginners do not need to switch to Lab to edit a photograph.
+
+Neither RGB nor CMYK is universally better. RGB is convenient for screens
+and many photo workflows; CMYK can describe the inks used in a print process.
+The best choice depends on the destination and its requirements. A RAW file
+contains device-dependent sensor data: its developer interprets that data
+and produces an image in a chosen output colour space.
+
+#### Values, bit depth and colour spaces
+
+In an **8-bit-per-channel RGB** image, each channel has 256 possible values,
+from 0 to 255. For example, `RGB(255, 0, 0)` is full red with no green or
+blue. Higher **bit depth** allows more steps per channel: 16-bit integers
+allow 65,536. This can make demanding edits less prone to visible banding,
+but needs more storage and compatible software. More bits do not by
+themselves add captured detail or make a picture look better.
+
+The numbers alone do not fully specify the intended colour. A **colour
+space**, such as sRGB or Display P3, defines how values in a model relate to
+colours. Different RGB spaces can interpret the same values differently.
+Their **gamut** is the range of colours they can represent; a display or
+printer has its own reproducible range. A wider space can retain more
+colours, but is not automatically better if the destination or software
+cannot handle it correctly.
+
+#### Profiles, conversion and proofing
+
+An **ICC profile** describes a colour space or device for colour-managed
+software. An embedded profile helps compatible programs interpret the
+image. When exporting, follow the destination's instructions about the
+profile; if the original profile is unknown, investigate before converting.
+
+**Converting** to another profile changes the values to preserve the
+appearance as closely as possible. Colours outside the destination's gamut
+must be adjusted. **Assigning** a profile instead changes how existing values
+are interpreted and may visibly change the image. Assign the correct profile
+when the file has none or has been tagged incorrectly; do not use assignment
+as a shortcut for conversion. See the
+[GIMP JPEG example](#example-export-a-jpeg-in-gimp-3).
+
+For print, a provider may supply a profile for **soft proofing**: a
+colour-managed preview of the intended output. Use the correct profile and
+a suitably calibrated display where possible. A screen cannot reproduce
+every paper and ink colour or viewing condition. A physical proof under
+suitable light is helpful before a large print run, but neither method
+guarantees an exact match.
+
+Further reading: [ICC introduction to profiles](https://www.color.org/iccprofile/),
+[RawPedia on colour management](https://rawpedia.pixls.us/color_management/),
+[bit depth](https://rawpedia.pixls.us/bit_depth/) and
+[RGB and Lab](https://rawpedia.pixls.us/rgb_and_lab/), and
+the GIMP 3 manual on
+[profile conversion](https://docs.gimp.org/3.0/en/gimp-image-color-profile-convert.html)
+and [soft proofing](https://docs.gimp.org/3.0/en/gimp-image-soft-proof-profile-assign.html).
+For differences between output media, see
+[why screens and prints look different](#why-screens-and-prints-look-different).
+
+*External links added by AI; awaiting human review.*
+
+### Why screens and prints look different
+
+The same photo can look different on a phone, an e-reader and a printed
+poster. They use different ways to show an image:
+
+- **OLED displays** produce light in their pixels. An **LCD** controls light
+  passing through it; many LCD screens use an LED backlight. Brightness,
+  settings and the colours a display can show vary by device.
+- **E-paper** such as electronic ink generally reflects surrounding light;
+  some devices add a front light. Many are monochrome, while colour models
+  have different colour and contrast limits from typical phone screens.
+- **Paper with ink or toner** reflects light. Paper colour and finish, inks,
+  the printer and the light used to view it all affect the result.
+- **Photographic film and prints** use light-sensitive materials and
+  chemical processing. A film negative, a backlit slide and a photographic
+  print are viewed differently from one another.
+- Older **CRT displays** use glowing phosphors, rather than an LCD backlight;
+  their appearance also depends on the individual display and its settings.
+
+For example, a bright phone display can make a poster photo look brighter
+than it does on paper under room light. Check important work on another
+device, and use the printer's profile and a proof when available. Choose
+legible contrast and do not rely on colour alone to convey information.
+See [before printing](#before-printing) for the practical checks.
+
+For more on the technologies, see
+[E Ink's explanation of electronic ink](https://www.eink.com/tech/detail/How_it_works)
+and [how LCDs work](https://www.explainthatstuff.com/lcdtv.html).
+
+*External links added by AI; awaiting human review.*
 
 ### Data Compression
 
@@ -232,7 +394,9 @@ film negatives into photographs. The processes are not identical.
 > update to support a particular model. Check its compatibility information.
 
 See [RAW, raster and vector images](#raw-raster-and-vector-images) and
-[data compression](#data-compression) for how these concepts differ.
+[data compression](#data-compression) for how these concepts differ. For
+sensor data, output colour spaces and profiles, see
+[colour models and colour management](#colour-models-and-colour-management).
 
 ### RAW, JPEG or both?
 
@@ -499,8 +663,79 @@ each element and credit it where needed.
 4. Export a separate copy for sharing. Exported images may not retain
    editable layers; check the result and keep the original and project.
 
-See [data compression](#data-compression) for why repeatedly saving a JPEG
-can reduce quality.
+See [image export](#choose-an-image-export) for choosing a file type and
+[data compression](#data-compression) for why repeatedly saving a JPEG can
+reduce quality.
+
+### Choose an image export
+
+Choose the destination first: a photo for a social post, an illustration for
+a website and an image for a printer may need different files. Keep the
+original and editable project; export a separate copy for the recipient.
+Check the recipient's format, size and colour requirements.
+
+| File type | Useful for | Keep in mind |
+| --- | --- | --- |
+| **JPEG** (`.jpg`, `.jpeg`) | Sharing photographs | Lossy compression; no transparency. Quality and file size depend on the export settings. |
+| **PNG** (`.png`) | Graphics, screenshots and images needing transparency | Lossless compression; photographs can result in large files. |
+| **TIFF** (`.tif`, `.tiff`) | An intermediate image for further editing or a printer, if supported | Can retain high bit depth; compression and compatibility vary. TIFF is not automatically lossless. |
+| **SVG** (`.svg`) | Scalable diagrams, icons and logos | Vector format, usually made in a [vector editor](#vector-graphics); not every destination accepts it. |
+| **GIMP project** (`.xcf`) | Continuing work in GIMP | Keeps editable layers and masks; most image viewers cannot open it. |
+
+These are starting points, not rules: check the destination. A file's
+extension alone does not guarantee its quality, colour or compatibility.
+For more on the different image types and compression, see
+[RAW, raster and vector images](#raw-raster-and-vector-images) and
+[data compression](#data-compression).
+
+#### Example: export a JPEG in GIMP 3
+
+Suppose you have an approved photograph for an online post. Menu names may
+vary with the GIMP version and language:
+
+1. **Keep the editable work.** Save your edited image as a GIMP project
+   (`.xcf`) without replacing the original photo. Use **Image > Duplicate**
+   to prepare a separate export; resizing this copy will not change the
+   saved project.
+2. **Crop and size the copy.** Check the destination's current guidance and
+   preview. For a square starting example, crop to a square and use
+   **Image > Scale Image** to set 1080 × 1080 pixels if the photo has enough
+   detail. This is an example, not a platform requirement. Keep proportions
+   linked when scaling; enlarging a small image does not restore detail.
+   For print, ask the printer for its dimensions and resolution instead; see
+   [pixels, print size and resolution](#pixels-print-size-and-resolution).
+3. **Check colour.** For an ordinary web image, sRGB is a common starting
+   colour space unless the destination specifies otherwise. If the image has
+   a different, correctly assigned profile, use **Image > Color Management >
+   Convert to Color Profile** to convert the copy to sRGB; do not simply
+   assign a different profile, which can change the appearance. If the
+   original profile is unknown, investigate before converting. See
+   [profiles and proofing](#profiles-conversion-and-proofing).
+4. **Export.** Choose **File > Export As**, enter a new `.jpg` filename and
+   location, and select **Export**. In the JPEG options, quality **85** is a
+   starting point suggested by the GIMP manual, not a universal setting.
+   Inspect the preview and adjust for the image and file-size needs; GIMP's
+   quality numbers do not necessarily match another program's.
+5. **Review metadata and the result.** In the JPEG options, review which
+   metadata to include: location or other personal information may need
+   removal, while required credits must still be provided as appropriate.
+   Keep the colour profile when needed for the destination. Export, reopen
+   the JPEG and check its appearance, dimensions and metadata; compare with
+   the project. A metadata viewer can help, but removing metadata alone does
+   not make the picture anonymous. See
+   [privacy before sharing](#check-privacy-before-sharing).
+
+For further detail, see the GIMP 3 manual on
+[saving and exporting](https://docs.gimp.org/3.0/en/gimp-images-out.html),
+[scaling](https://docs.gimp.org/3.0/en/gimp-image-scale.html),
+[colour-profile conversion](https://docs.gimp.org/3.0/en/gimp-image-color-profile-convert.html),
+[JPEG options](https://docs.gimp.org/3.0/en/file-jpeg-export.html),
+[PNG options](https://docs.gimp.org/3.0/en/file-png-export.html),
+[TIFF options](https://docs.gimp.org/3.0/en/file-tiff-export.html) and
+[viewing metadata](https://docs.gimp.org/3.0/en/plug-in-metadata-viewer.html).
+For web formats, see [MDN's image format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types).
+
+*External links added by AI; awaiting human review.*
 
 ### Check privacy before sharing
 
@@ -526,7 +761,8 @@ Its range of tools can take time to learn.
 **Start:** Download it from the [official site](https://www.gimp.org/downloads/).
 Open a JPEG or another supported image, try a crop or add a text layer, and
 save an editable GIMP project (`.xcf`). Use **Export As** with a different
-filename to create a separate JPEG or PNG copy. The
+filename to create a separate JPEG or PNG copy; see the
+[GIMP 3 JPEG example](#example-export-a-jpeg-in-gimp-3). The
 [GIMP community tutorials](https://www.gimp.org/tutorials/)
 include beginner and layer-mask exercises; instructions may differ between
 versions.
@@ -653,9 +889,10 @@ Start with what the reader will receive and how they will use it:
 
 For example, to make an open-day poster, choose its finished paper size and
 orientation, add a suitable photo and the event details, and arrange the
-heading and information for the intended viewing distance. A
-[page-layout application](#choose-a-publishing-application) can help position
-the elements; a word processor or vector editor may also suit a simple design.
+heading and information for the intended viewing distance.
+[Scribus](#scribus) can help position the elements; a
+[word processor](#libreoffice-writer) or [vector editor](#inkscape-and-other-editors)
+may also suit a simple design.
 
 #### Common print sizes
 
@@ -693,7 +930,9 @@ paper-size and Deutsche Post pages were checked on 22 December 2026.
    format, colour and image-resolution settings, margins and any *bleed*
    (extra artwork beyond the trim edge). Keep important text inside the
    printer's safe area; extend a background into the bleed if requested.
-   Do not assume every printer uses the same requirements.
+   Do not assume every printer uses the same requirements. See
+   [pixels, print size and resolution](#pixels-print-size-and-resolution) and
+   [colour management](#colour-models-and-colour-management).
 2. Check names, dates, locations, photo permissions and credits. Inspect
    photos and captions for sensitive details and follow your organisation's
    approval process. See [Ethics and Legalities](./ethics_legal.en.md), an
@@ -712,36 +951,247 @@ paper-size and Deutsche Post pages were checked on 22 December 2026.
 
 ### Choose a publishing application
 
-Tools overlap, so use one that suits the task and your team:
+<!-- Publishing software map written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
 
-- **Page layout:** [Scribus](https://www.scribus.net/) is an open-source
-  desktop publishing application for arranging text and images on pages,
-  such as a leaflet or poster. To try it, create a page, add a text frame and
-  an image frame, then insert your heading and photo. Save the project and
-  keep its source images; export a PDF to check the layout. Its frames and
-  print settings take practice; its [manual](https://wiki.scribus.net/canvas/Help:TOC)
-  provides more help, though some instructions refer to older versions.
-- **Documents and presentations:** LibreOffice Writer and Impress are
-  open-source options for reports and slides. Microsoft Word and PowerPoint
-  are proprietary alternatives. A presentation tool can also arrange a
-  simple graphic, but check the size and exported result for its destination.
-  See the [LibreOffice guides](https://books.libreoffice.org/).
-- **Text-based typesetting:** [Typst](https://typst.app/docs/tutorial/) and
-  [LaTeX](https://www.latex-project.org/about/) describe a document in text,
-  which software turns into a finished layout. This can help with consistent
-  reports or repeated templates, but requires learning the markup. LaTeX is
-  built on the TeX system. The Typst compiler is open source; its hosted web
-  app is separate, so check cloud rules before uploading sensitive material.
-  This project's [equipment checklist source](../tools/prints/checklist_equipment/checklist_equipment_EN.typ)
-  is a Typst example.
+Start with what you want to make. The applications overlap: a presentation
+slide can also become a simple online graphic, and a word processor can make
+a basic leaflet.
 
-Microsoft Publisher was another page-layout tool, but Microsoft
+- **Letter or report:** use flowing text across pages. Examples: LibreOffice
+  [Writer](#libreoffice-writer), Microsoft 365 [Word](#microsoft-word),
+  Google Workspace [Docs](https://workspace.google.com/intl/en/products/docs/)
+  and ArtCraft [WordCraft](https://getartcraft.com/apps/wordcraft).
+- **Talk or simple graphic:** arrange content on slides. Examples: LibreOffice
+  [Impress](#libreoffice-impress), Microsoft 365
+  [PowerPoint](#microsoft-powerpoint), Google Workspace
+  [Slides](https://workspace.google.com/intl/en/products/slides/) and
+  ArtCraft [DeckCraft](https://getartcraft.com/apps/deckcraft).
+- **Poster, leaflet or magazine:** arrange text and images on pages.
+  Examples: Adobe Creative Cloud
+  [InDesign](https://helpx.adobe.com/indesign/desktop.html), ArtCraft
+  [DesignCraft](https://getartcraft.com/apps/designcraft) and the independent
+  application [Scribus](#scribus).
+
+For a report, a word processor is often the simplest start. For a photo-rich
+leaflet or a multi-page magazine, a page-layout tool gives you frames and
+more control over placement, but may take more setup. For structured reports
+or reusable templates, text-based [Typst](#typst) and [LaTeX](#latex) are
+other options: you write markup rather than arranging the page directly.
+
+A *suite* groups applications; it does not mean every application is suited
+to every task. Google Docs and Slides are also part of Google Workspace;
+Google Drive is the associated file-storage service, not a page-layout
+application. ArtCraft lists WordCraft, DeckCraft and DesignCraft as
+**in development**; their suitability and reliability have not been tested
+here. Microsoft Publisher is an older, discontinued page-layout option; see
+the [migration note](#other-publishing-tools).
+
+Before choosing, check what the team can use, the required file format and
+whether the work needs to be shared. Browser-based collaboration can be
+convenient, but check your organisation's rules before uploading sensitive
+material. Features and file compatibility vary by version; exchange a test
+file and check the exported result at its intended destination.
+
+These are examples, not endorsements or claims of firsthand testing.
+
+*External links added by AI; awaiting human review.*
+
+#### Scribus
+
+[Scribus](https://www.scribus.net/) is a free, open-source desktop publishing
+application. It is useful when you want to position photos, text and shapes
+independently on a poster, leaflet or magazine page. It uses *frames* to
+hold text or images. For a mostly text-based letter or report, a word
+processor may be simpler.
+
+**Start:** Install a stable version from the
+[official download page](https://www.scribus.net/downloads/). To try an
+open-day poster:
+
+1. Create a document at the intended page size and orientation.
+2. Draw a text frame for the heading and an image frame for a photo. Insert
+   the text and image, then move and resize the frames. Check how the image
+   fits inside its frame.
+3. Add the event details in another text frame. Save the editable Scribus
+   project (`.sla`) and keep its linked source images together with it;
+   moving or renaming an image can break its link.
+4. Export a PDF and inspect it. For a print run, check the
+   [printer's requirements and a proof](#before-printing) rather than
+   assuming the default export settings are suitable.
+
+**Learning:** Frames, linked images and print settings take practice. The
+[Scribus manual](https://wiki.scribus.net/canvas/Help:TOC) has a quick-start
+guide and sections on text and images; some instructions refer to older
+versions.
+
+#### LibreOffice Writer
+
+Writer is the word processor in the free, open-source
+[LibreOffice suite](https://www.libreoffice.org/). It is suited to letters,
+reports and longer documents where text flows across pages. It can include
+photos and tables, but a frame-based layout tool may be more convenient when
+precise independent placement is the main task.
+
+**Start:** Install [LibreOffice](https://www.libreoffice.org/download/), open
+Writer and try a short open-day report:
+
+1. Add a title and a few paragraphs. Use heading styles for the title and
+   section headings rather than relying only on font size.
+2. Insert a photo and a caption. Check how the surrounding text flows and add
+   an image description where appropriate.
+3. Save an editable document (`.odt`), then export a PDF for sharing or
+   printing. Open the PDF and check its pages, links and accessibility.
+
+**Learning:** Basic typing is approachable if you have used a word processor;
+styles, images and longer documents take more practice. See the Writer guide
+in the [LibreOffice guide collection](https://books.libreoffice.org/).
+
+#### LibreOffice Impress
+
+Impress is LibreOffice's presentation application. It arranges text, photos
+and shapes on slides for a talk; a single slide can also be exported as a
+graphic for a post. It is less suited to a long report with text flowing
+across many pages than Writer.
+
+**Start:** Install [LibreOffice](https://www.libreoffice.org/download/) and
+open Impress. For a simple open-day announcement:
+
+1. Create a presentation and choose the slide size and orientation for its
+   destination before arranging the content.
+2. Add a photo and short event details on the slide. Keep text readable and
+   leave enough room around important content for possible cropping.
+3. Save the editable presentation (`.odp`). Export the slide as an image for
+   a social post, or export the presentation as a PDF when appropriate.
+   Inspect the exported result at its intended size and destination.
+
+**Learning:** A basic slide is approachable, but layout, readable text and
+export options take practice. See the Impress guide in the
+[LibreOffice guide collection](https://books.libreoffice.org/). An image
+export is not a substitute for a separate caption or image description; see
+the [Instagram photo example](#instagram-photo-post).
+
+#### Typst
+
+Typst is a text-based typesetting system: you write the content and
+*markup* (instructions describing its structure or appearance) in a text
+file. A program called a *compiler* turns that source into a finished
+document. Typst is useful for reports, checklists and reusable templates;
+for dragging a few items into place on one poster, a graphical layout tool
+may be quicker to learn.
+
+**Start:** Install the [open-source Typst compiler](https://typst.app/open-source/)
+and use a plain-text editor. In a new practice folder, save the following as
+`typst-example.typ`:
+
+```typst
+= Open day
+
+Visit our fire station.
+```
+
+In a terminal opened in that folder, run `typst compile typst-example.typ`.
+Open the resulting `typst-example.pdf`. Change the text, save and compile
+again to see the effect. Keep the source as well as the PDF.
+
+The project's [equipment checklist source](../tools/prints/checklist_equipment/checklist_equipment_EN.typ)
+is a more involved example: it imports a shared design and uses named
+functions for repeated items. It is not needed for the exercise above.
+The [Typst tutorial](https://typst.app/docs/tutorial/) introduces text,
+images and formatting.
+
+**Learning:** Simple text and headings are a starting point; templates and
+custom layouts need more practice. The hosted Typst web app is separate from
+the open-source compiler. Check your organisation's cloud rules before
+uploading documents or photos.
+
+#### LaTeX
+
+[LaTeX](https://www.latex-project.org/about/) is a document preparation
+system built on the TeX typesetting system. Like Typst, it uses marked-up
+source text rather than positioning everything directly on a page. It is
+useful for structured reports, books, references and repeated layouts;
+learning commands and resolving missing packages can take time.
+
+**Start:** Install a TeX distribution that includes LaTeX and a text editor;
+the [LaTeX project](https://www.latex-project.org/get/) lists options for
+different systems. In a new practice folder, save this as `latex-example.tex`:
+
+```latex
+\documentclass{article}
+\begin{document}
+\section{Open day}
+Visit our fire station.
+\end{document}
+```
+
+In a terminal opened in that folder, run `pdflatex latex-example.tex` using
+the installed distribution. Open `latex-example.pdf`; edit the source and
+run the command again to update it. Keep the source alongside the PDF.
+For more complex documents, additional compilation runs may be needed.
+
+**Learning:** Allow time to learn the structure, commands and packages.
+The LaTeX project links to [Learn LaTeX](https://www.learnlatex.org/), a
+beginner course with short lessons. Online editors are also available, but
+check cloud rules before uploading sensitive material.
+
+#### Microsoft Word
+
+[Word](https://www.microsoft.com/en-us/microsoft-365/word) is Microsoft's
+proprietary word processor. Like [Writer](#libreoffice-writer), it is useful
+for letters and reports with text, photos and tables. For a poster needing
+precise independent placement, a page-layout tool may be more convenient.
+Desktop and web versions have different features and access conditions; check
+the licence and your organisation's rules before using cloud storage.
+
+**Start:** Open Word and create a blank document or choose a template. Try
+a short open-day report:
+
+1. Add a title and paragraphs. Use heading styles to organise the document.
+2. Insert a photo and caption; check text flow and add alternative text where
+   appropriate.
+3. Save an editable document (`.docx`), then export a PDF. Check its pages,
+   links and accessibility before sharing.
+
+**Learning:** Basic editing may be familiar if you have used a word processor;
+styles and image placement take practice. Microsoft's
+[basic Word guide](https://support.microsoft.com/en-us/word/basic-tasks-in-word)
+and [accessibility guidance](https://support.microsoft.com/en-us/accessibility/word/make-your-word-documents-accessible-to-people-with-disabilities)
+provide further help. Check documents exchanged with other applications:
+formatting may change.
+
+#### Microsoft PowerPoint
+
+[PowerPoint](https://www.microsoft.com/en-us/microsoft-365/powerpoint) is
+Microsoft's proprietary presentation application. Like
+[Impress](#libreoffice-impress), it combines text, photos and shapes on
+slides for a talk or a simple graphic. A word processor is often more
+convenient for a long, flowing report. Desktop and web features and access
+conditions vary; check cloud rules before uploading sensitive material.
+
+**Start:** Open PowerPoint and create a presentation. For a short open-day
+announcement:
+
+1. Choose a slide size and orientation suitable for the destination.
+2. Add a photo and short event details. Check text size, contrast and whether
+   a crop could remove important information.
+3. Save the editable presentation (`.pptx`). Export a PDF for sharing, or
+   an image for a post if your version supports it; inspect the result at
+   its intended size. A post's caption and image description are separate
+   from text on the slide; see the [Instagram example](#instagram-photo-post).
+
+**Learning:** A basic slide is approachable, but layout and export settings
+take practice. See Microsoft's [PowerPoint basics](https://support.microsoft.com/en-us/powerpoint/basic-tasks-for-creating-a-powerpoint-presentation)
+and [accessibility guidance](https://support.microsoft.com/en-us/accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities).
+
+#### Other publishing tools
+
+Microsoft Publisher was a page-layout application, in the same broad
+category as [Scribus](#scribus) or Adobe InDesign, but Microsoft
 [ended its support on 13 October 2026](https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/products-versions-privacy-controls).
 Keep existing `.pub` originals safe and check migration options before
 changing them. A PDF copy can help preserve a view of the layout, but is not
 necessarily an editable replacement.
 
-These are examples, not recommendations or claims of firsthand testing.
 *External links added by AI; awaiting human review.*
 
 ### Online publications
@@ -761,8 +1211,8 @@ the intended destination and preview the result on a phone before sharing.
 #### PDF or email
 
 For a report or invitation, use a
-[document or page-layout application](#choose-a-publishing-application),
-then export a PDF. Keep the editable original and check the exported copy:
+[document](#libreoffice-writer) or [page-layout application](#scribus), then
+export a PDF. Keep the editable original and check the exported copy:
 are the text, links and images readable on a phone as well as a larger
 screen? Use document headings and image descriptions where appropriate, and
 export a tagged PDF if the application supports it. Check the exported
