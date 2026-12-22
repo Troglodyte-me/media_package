@@ -1,113 +1,135 @@
 # HowTo: Post-Processing Photos
-<!-- 
-Preamble
-  This file sits intellectually between technically taking a picture ("howto_tech.en.md") and making it into something worth while for the human eye ("howto_aesthetics.en.md").
-  Post-Production - as done here - is everything from reading the SD card, opening and editing the material, publishing it and finally reaching the audience. 
-  In the old days, post-production was also done analog, through different techniques. Today its all done within the means of Software (relying a bit on hardware infrastructure).
-  Specific software packages should not be recommended, though free and open source solutions, being fair to users are clearly prioritized. 
-  
-
-Change: 
- - Mention that there - once upon a time - there was analog post-production. But clearly focus on digital.
- - If not already present, create chapters in this file for each stage of the post-processing pipeline.
-   -- Read out data (directly from SD card or connecting the device)
-      -> in the old days, that meant extracting the photosensitive film 
-      -> today this could be hardware/brand specific; keep it generic & reference the manual for further help
-   -- process the raw material
-      -> pack in the days, that meant creating a positive from a negative with many steps in-between
-      -> today in photography it is advised to shoot in RAW format and then use raw image processors (like RawTherapee or Darktable) to enhance the pictures before processing them in other (positive image) editors (like GIMP)
-   -- do the image enhancement on the positive (like clean pimples, add a person, delete a disturbing element, run filters, paint ontop the image, or create a completely new image from several pictures, etc)
-      -> in the old days, this could be done (e.g.) with scissors, paint and glue
-      -> today their is a multitude of tools available in all sorts of programs plus the latest capabilities of modern AI e.g. to anonymise faces and license plates 
-   -- publication
-      -> in the old days that most-likely meant printing and distribution as separate instances. Examples: 
-         > print leaflets and make the local newspaper add them to their current edition
-         > print posters and hang them in the region
-         > print a book and sell it in stores
-         > write a manual report and add developed photos glued to the pages, as a single issue to be kept in archive
-      -> today printing is a much more simple task and not the only distribution method next to online and/or other digital means. Examples:
-         > do any or all of the things as in the old days
-         > create a banner and distribute it as advertisement in websites
-         > create shorts (videos) and distribute through social networks (YouTube, Instagram, TicToc, etc.)
-         > create a snapshot and tweet it directly (skipping RAW processing, editing only in distribution app)
-         > create digital photobooks and invite users
-      -> when doing a publication - especially in the public domain - attribution of sources (who made the picture, who holds the copyright/trademark, what are limitations for redistribution)
-      -> todays distribution channels (usually) also provide feedback channels to be maintained and managed
- - the text should contain general specifics, like how color is coded and how different applications/distribution channels might demands different formats/standards in how to process photos
- - the file should orient itself/its sections broadly how images would be pipelined
-   -- it should give broad orientation what the basic line-of-thought is in each line of application (RAW processors think different, then photo editors like GIMP; GIMP does not think in terms of screenshot highlighting, a social network may have very different controls when focusing on text, photos or videos, etc)
-   -- it should explain the basic components and contexts 
-   -- it should highlight potential pitfall when using each line of programs
- - cloud is a topic to be addressed: 
-   -- don't expect the cloud to be always on and doesn't leak information
-   -- keep jurisdictions in mind (the cloud is everywhere but it's servers and companies aren't)
-   -- show strategies for security and backup like the 3-backups rule
-      -> one original
-      -> one copy on a separate device
-      -> one copy on a separate and remote device
-      -> regular tests whether the setup is reliable
-      -> regular updates on hard and software
-      -> frequent data-syncs between versions
- - AI is the latest sh*t and evolving on a daily rate
-   -- give a quick introduction
-      -> what is it good for, what you shouldn't do (risks VS opportunities)
-   -- point out it may hallucinate
-      -> feeding it photos for editing may add/subtract/change elements in surprising but maybe also hard to spot ways
-   -- AI is usually cloud and therefore hands potentially private/intimate/sensible information into other jurisdictions (see cloud)
-   -- give options in usage like 
-      -> chat window and directly feeding pictures there
-      -> using local models
-      -> using specialized services incl. AI but separate from the usual suppliers (like Photoshop's AI tools)
-      -> use local MCP servers (available for RawTherapee and GIMP3) with a local or cloud AI (like Claude) for working on pictures more close to editing rather than reimagining (though as of today; that's for IT tinkerers and not for beginners; packaged with additional risks)
--->
-
 This introduction to photography post-processing serves as a quick start for beginners. 
 It focuses on enhancing on pre-made images for later publication via software.
 It's not meant to be a complete guide. 
 As there is plenty of software available and a constant evolution going on, this guide can only be a first start.
-This introduction will only show open-source programs as they are available for free with the same / similar capabilities as commercial products. 
+Examples focus on free and open-source programs; manufacturers and other
+providers also offer software.
 Please refer to named sources for more information, lookup device usage in their respective manuals or start your own research.
 
 Feedback and error correction always welcome.
 
+## Quick workflow
+
+<!-- Quick workflow written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
+
+Start here after taking your photos. You can skip the optional steps.
+
+1. **[Copy and back up](#transfer-and-backup).** Copy the photos from the
+   memory card or device to your computer. Check that the copies open, then
+   keep a separate backup before clearing the card. Consult the device manual
+   if you need help connecting it.
+2. **Choose your photos.** Review and [organise](#image-organisation) the
+   images. Pick the ones that tell the story without exposing more than
+   necessary.
+3. **Develop RAW files, if used.** A [RAW processor](#raw-processors) turns
+   the camera's RAW data into an image you can share or edit further. If you
+   shot JPEGs instead, you can work with those directly.
+4. **Edit, if needed.** Adjust or combine images in a
+   [photo editor](#photo-editors). Keep the originals so you can return to
+   them. For factual reports, take care not to misrepresent the scene.
+5. **Check and publish.** Export a copy suited to the intended website,
+   social network or print. Check the image, its caption, permissions and
+   credits before sharing; consider whether people or sensitive details are
+   identifiable. See [Ethics and Legalities](./ethics_legal.en.md). After
+   publishing, check and manage any responses.
+
+The [documentation overview](./index.en.md) links to the other chapters.
+
+## Transfer and backup
+
+<!-- Transfer and backup section written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
+
+### Copy photos to a computer
+
+In analog photography, you remove the film for development. With digital
+photography, you copy files instead. You can use a memory-card reader or
+connect the camera or phone directly. Connections and menus vary; consult
+the device manual if needed.
+
+1. Copy the files into a clearly named folder on the computer. Include both
+   RAW and JPEG files if you saved both.
+2. Compare the number of files with the source and open several copied images.
+   Check RAW files in a program that can read them.
+3. Make and check a separate backup before deleting anything from the card or
+   device. Safely disconnect the card or device after the transfer.
+
+### Keep recoverable copies
+
+For important photos, keep **three copies**, for example:
+
+1. The working original on your computer.
+2. A backup on a separate external drive.
+3. Another backup on a separate device at a different location.
+
+Update the backups as the working files change. Regularly test recovery by
+restoring a selection to a different folder and opening it. Keep devices and
+software updated. Consider keeping a backup disconnected between updates to
+reduce the risk of accidental changes or malware affecting every copy.
+
+A sync service can help transfer updates, but **sync is not a backup**:
+deletions or unwanted changes may also be synchronised. Keep recoverable
+earlier versions or separate backups.
+
+### Protect sensitive material
+
+Incident photos may contain people, addresses or other sensitive details.
+Limit access and follow your organisation's rules. Protect backup devices and
+consider encryption; keep recovery information safe and accessible to
+authorised people.
+
+A remote backup can be a drive stored elsewhere or an approved cloud service.
+Cloud access can fail, and uploading gives a provider access to stored data
+depending on the service and its encryption. Check your organisation's
+approval, provider, storage location and applicable rules before uploading.
+
 ## General Overview
 
-In order to understand how image processing software works one must know the basics of how they operate.
+Images and the programs that handle them use different kinds of data. These
+basics can help you choose the right tool.
+
+<!-- Image data and compression overview revised with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
+
+### RAW, raster and vector images
+
+- **RAW** files hold camera sensor data for development into an image. RAW
+  is a family of formats, not one universal file format.
+- **Raster** images are grids of tiny picture elements called *pixels*.
+  Photographs are usually viewed as raster images; JPEG and PNG are examples
+  of raster file formats.
+- **Vector** graphics describe shapes and paths. They are useful for
+  illustrations and logos that need to scale; SVG is a vector format.
+
+A raster pixel's colour can be described using **red, green and blue (RGB)**
+values. RGB is a colour model; a colour space such as sRGB defines a
+particular way to interpret those values.
 
 ### Data Compression
-All images are stored in some form of compression. This is better known as file format like JPEG, GIF, PNG, BNP, and others. For illustration purposes there is the color space called RGB (red (R), green (G) and blue (B)) in which for each color a value is stored between 0 and 255. The reason for this crude number is that each color is represented by 8 binary numbers (aka bits) and kan therefore be stored as 1 Byte. That also allows representation in hex code in contrast to decimal numbers. 
 
-Example:
-base color | binary | decimal | hexadecimal
---- | --- | --- | ---
-RED | 00000000 | 0 | #00
-GREEN | 11111111 | 255 | #FF
-BLUE | 01111111 | 127 | 7F
---- | --- | --- | ---
-final color |  | RGB(0, 255, 127) | #00FF7F
+Compression reduces the amount of data needed to store or transmit an image.
+A file format defines how data is stored; compression is a method that a
+format may use. Not every image file is compressed.
 
-As there are three base colors represented by one Byte each, there are a total 16.8 million colors in the RGB color space. For the human eye, that is – in most cases – good enough. In simple *raster images* like BMP this makes calculating the size of an image file pretty easy: Just multiply the dimensionen by 3 Byte and divide by 1024 to convert to KB and MB.
+- **Lossless** compression preserves the data it compresses. PNG normally uses
+  lossless compression; it cannot restore detail already lost earlier.
+- **Lossy** compression discards some information to reduce size. JPEG
+  commonly uses lossy compression. Repeatedly saving a JPEG can reduce
+  quality, so keep an original for further edits.
 
-```
-1920:1200
-(1920 pixels width * 1200 pixels height) * 3 Byte
-= 2,304,000 pixels * 3 Byte
-= 6,912,000 Bytes
-= 6,750 KiloBytes (KB)
-~ 6.6 MegaByte (MB)
-```
+RAW formats may also use lossless or lossy compression, or none at all.
+Compression and file type are separate from whether an image uses pixels or
+vector shapes.
 
+<details>
+<summary>Example: colour values and image size</summary>
 
-There are however, other color encodings running different schemes. Such are sRGB, ... 
-In either way, compression is the art to find the most efficient way to store the information one needs for the purpose at hand. Therefore, storing color information per pixel has proven to be a too crude method and other formats have been conceived being more sophisticated for certain jobs.
+In an 8-bit RGB image, each colour component can have a value from 0 to 255.
+For example, `RGB(0, 255, 127)` is also written as `#00FF7F`.
 
-
-
-
-
-When editing background algorithms tab into the numbers behind those colors and thereby calculate alteration to the image. This is especially relevant for changes in color space contrast white balance and other broad alterations of the image.
-
--------
+An uncompressed 1920 by 1200 image with three 8-bit components per pixel
+needs 1920 × 1200 × 3 = 6,912,000 bytes, about 6.6 MiB, for pixel data.
+File headers, metadata, extra channels and compression change the file size.
+</details>
 
 There are a number of classes of software available for different purposes with overlapping capabilities. 
 Main categories: 
@@ -116,10 +138,11 @@ Main categories:
 library tools to get an overview of your pictures; sort, filter and organize them; do minor tweaks. 
 
 * **RAW-processors**:
-picking up RAW files (more detailed data) and process them into flat-files (JPG, PNG, etc).
+develop RAW files and export images for sharing or further editing.
 
 * **Image Editors**:
-picking up flat image-files in order to edit them. 
+edit raster images; some can also open RAW files, sometimes with additional
+software.
 
 * **Vector-Image processors**
 Unlike photos, vector images largely consist of coordinates and shapes. 
@@ -127,32 +150,126 @@ They are usually used for abstract graphics like icons or visualisation.
 
 * **Publishing Tools and Channels**
 
-A normal workflow therefore looks like this:
-1. Shoot photos
-1. Load into library (using an Image Organisation tool)
-1. Select highlight and do RAW processing
-1. Do final tweaks in a photo editor
-1. Publish
+After shooting, see the [quick workflow](#quick-workflow) for how these
+categories fit together. A file explorer can also be enough to organise images.
 
 ## Image Organisation
-Images can be organized in many ways. 
-On the most basic level the usual file explorer is sufficient for that job. 
-Provided one is used to structure pictures purposefully in folders and sub-folders, in a meaningful way.
 
-If the stock gets bigger, using advanced methods gets more important. 
-The ability to search files by tags, elements in the picture, camera or other criteria often require something more sophisticated. 
+<!-- Image organisation section revised with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
 
-Often other programs bring basic image organization tools with them, as (other way around) image organization tools often provide simple editing features like cropping, turning or color filters, as well as features to directly publish to an online platform or print.
+Organising helps you find the right images and select a manageable set to
+edit. Start after you have [copied and backed up](#transfer-and-backup) your
+files.
 
-[open topic]
+### Group your files
+
+Avoid putting every photo into one folder. Choose a consistent structure that
+helps you find images later. For example, group them by year, then date and
+occasion, then camera or device:
+
+```text
+2026
++-- 2026-03-14 - Training
+    +-- Camera-1
+```
+
+Adapt the structure to your needs and avoid sensitive details in folder names.
+Keep related RAW and JPEG files together. If your editing software creates
+extra files alongside a photo, keep those with it too.
+
+<!-- TODO: Revisit MediaSorter as a possible sorting aid when it is ready. -->
+
+### Find your images
+
+A file explorer may be enough for a small collection. For a larger one, an
+image library can help you browse thumbnails, rate photos or search by date,
+camera and tags. Some also offer basic editing or publishing tools.
+
+Libraries differ in where they store tags and edits. Before moving files or
+changing computers, check the program's instructions and include its catalogue
+and any related files in your backups.
+
+### Work together
+
+A team can use an approved shared folder or a library that supports
+collaboration. For example, one person can add photos while another selects
+images for a report.
+
+- Agree on folder names, who edits which files and where finished versions go.
+- Give access only to authorised people; distinguish viewing from editing.
+- Check whether the library supports simultaneous use. Do not assume a
+  catalogue can safely be shared or synced between computers.
+- Keep separate [backups](#keep-recoverable-copies), and check the
+  [precautions for sensitive material](#protect-sensitive-material) before
+  sharing files or using cloud services.
+
+### Choose images to work on
+
+1. Browse the photos and mark the ones that tell the story clearly.
+2. Compare similar shots. Check the subject, focus and unwanted distractions.
+3. Review the background for people or sensitive details that should not be
+   shared. See [Ethics and Legalities](./ethics_legal.en.md) for considerations.
+4. Choose a small set for editing. A rating, tag or separate selection can
+   help you find it again.
+
+Selection does not mean you have to delete the other files. Check apparent
+duplicates carefully before deleting anything, and keep your originals and
+[backups](#keep-recoverable-copies).
 
 ## RAW processors
-RAW files act like negatives in analog photography: they require special techniques to handle them but output images for further editing or straight publication. 
-Unlike negatives however, RAW files have the benefit of a much deeper level of data allowing to enhance the look of a picture. 
-Therefore RAW processors and photo editors share a lot of features, but RAW processors are specifically chosen for RAW files and to edit the *overall appearance of the picture* (like colors, contrast, sharpness, etc.).
 
-Admittedly, RAW processors share a steep learning curve. 
-However, the results can be much more advanced then the out-of-the-box directly out of camera.
+<!-- RAW processing section revised with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
+
+A RAW file holds camera sensor data that needs to be interpreted to make an
+image. Processing it is often called *developing*, by analogy with turning
+film negatives into photographs. The processes are not identical.
+
+> [!NOTE]
+> RAW formats depend on the manufacturer and camera or device model.
+> Extensions include `.orf`, `.dng` and `.raw`; some formats are shared
+> across devices. A program that supports an extension may still need an
+> update to support a particular model. Check its compatibility information.
+
+See [RAW, raster and vector images](#raw-raster-and-vector-images) and
+[data compression](#data-compression) for how these concepts differ.
+
+### RAW, JPEG or both?
+
+A camera-made JPEG is already processed and can be ready to share quickly.
+RAW usually gives more flexibility to adjust brightness and white balance,
+but takes more time, storage and suitable software. It does not guarantee a
+better photo: details lost during capture cannot always be recovered.
+
+If your device supports it, you can save RAW, JPEG or both. Check the setting
+before shooting and allow space on the memory card. JPEG alone can be a
+practical choice when speed matters; RAW can be useful when you want more
+control later.
+
+### Develop a photo
+
+Choose a RAW processor that supports your camera's files. Camera manufacturers
+may provide their own software; general-purpose and professional alternatives
+also exist, including the open-source examples below.
+
+Many processors record adjustments separately from the original, in a
+catalogue or companion file. Check how your program saves them and include
+them in your backups.
+
+1. Open a selected RAW file. The program creates a preview and may apply
+   starting adjustments.
+2. Adjust the image as needed, for example brightness, white balance, contrast
+   or crop. Compare the result with your starting point.
+3. Export a copy for its purpose. JPEG is a common choice for sharing. For
+   further work in a [photo editor](#photo-editors), a high-bit-depth format
+   such as TIFF may preserve more editing information if both programs
+   support it.
+4. Keep the RAW file, its saved adjustments and the exported copy as needed.
+   The export does not replace the original or its backup.
+
+RAW processors focus on developing the whole image, although their tools
+overlap with photo editors. For factual reports, take care that adjustments
+do not misrepresent the scene. The tutorials below are examples, not
+recommendations; they have not been independently reviewed here.
 
 ### RawTherapee
 
@@ -173,6 +290,8 @@ However, the results can be much more advanced then the out-of-the-box directly 
   * ...
 
 ## Photo Editors
-Photo editors  share a lot of features with RAW processors, but photo editors are usually only able to edit flat files (like JPG, PNG, etc) and specialize in editing specifics such as adding/subtracting/replacing elements in the picture, or combining elements of several pictures. 
+Photo editors share features with RAW processors and can edit raster images.
+Some also open RAW files, sometimes with additional software. They can be used
+to change specific elements or combine parts of several pictures.
 
 ### GIMP
