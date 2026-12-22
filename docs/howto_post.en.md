@@ -316,27 +316,21 @@ needs 1920 × 1200 × 3 = 6,912,000 bytes, about 6.6 MiB, for pixel data.
 File headers, metadata, extra channels and compression change the file size.
 </details>
 
-There are a number of classes of software available for different purposes with overlapping capabilities. 
-Main categories: 
+Tools overlap, but choosing by task is a useful starting point:
 
-* **Image Organisation**:
-library tools to get an overview of your pictures; sort, filter and organize them; do minor tweaks. 
+* **[Organise images](#image-organisation):** browse, sort and select photos;
+  a file explorer or photo library may be enough.
+* **[Develop RAW photos](#raw-processors):** interpret camera RAW files and
+  export photos for sharing or further editing.
+* **[Edit photos](#photo-editors):** adjust or combine images; some editors can
+  also open RAW files, sometimes with additional software.
+* **[Create vector graphics](#vector-graphics):** make shapes, icons, diagrams
+  and other artwork that can scale to different sizes.
+* **[Prepare a publication](#prepare-a-publication):** combine photos and text
+  for print or online distribution.
 
-* **RAW-processors**:
-develop RAW files and export images for sharing or further editing.
-
-* **Image Editors**:
-edit raster images; some can also open RAW files, sometimes with additional
-software.
-
-* **[Vector graphics editors](#vector-graphics):**
-create and edit shapes, icons, diagrams and other scalable illustrations.
-
-* **[Publishing tools and channels](#prepare-a-publication):**
-combine material for print or online distribution.
-
-After shooting, see the [quick workflow](#quick-workflow) for how these
-categories fit together. A file explorer can also be enough to organise images.
+After shooting, the [quick workflow](#quick-workflow) shows how these tasks
+fit together.
 
 ### Choosing software and licences
 
