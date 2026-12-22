@@ -290,8 +290,51 @@ recommendations; they have not been independently reviewed here.
   * ...
 
 ## Photo Editors
+
+<!-- Photo editing basics written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
+
 Photo editors share features with RAW processors and can edit raster images.
 Some also open RAW files, sometimes with additional software. They can be used
-to change specific elements or combine parts of several pictures.
+to change specific elements or combine parts of several pictures. The
+[aesthetics guide](./howto_aesthetics.en.md) explores how such choices affect
+an image.
+
+### Choose the kind of edit
+
+- **Adjust the image:** crop, straighten or change brightness and colour.
+- **Edit details:** retouch a blemish, obscure a face or remove a distracting
+  object.
+- **Create a composition:** add text, paint, apply filters or combine
+  pictures. Collages can also be made by hand with scissors, paint and glue.
+
+For a report of a real event, changes should not give a misleading impression.
+A fictional training or advertising image may invite more creative changes;
+make its purpose clear to the audience. See
+[Ethics and Legalities](./ethics_legal.en.md) for further considerations.
+
+### Keep your options open
+
+1. Keep the original and work on a copy or in an editing project.
+2. Where available, use **layers** to organise parts of an image separately.
+   A **mask** can hide part of a layer without deleting the hidden content.
+3. Save the editable project in a format supported by your editor. It can
+   retain layers and other editing information for later work.
+4. Export a separate copy for sharing. Exported images may not retain
+   editable layers; check the result and keep the original and project.
+
+See [data compression](#data-compression) for why repeatedly saving a JPEG
+can reduce quality.
+
+### Check privacy before sharing
+
+Faces and number plates are not the only identifying details. Backgrounds,
+captions or file metadata may also reveal sensitive information. Use your
+organisation's approved methods to obscure or remove details, then inspect
+the exported image and its metadata. Automated tools, including AI-assisted
+ones, can miss things. Obscuring one detail does not guarantee anonymity.
+
+Keep the original and editing project secure: hidden layers or unedited copies
+can still contain the information. See
+[precautions for sensitive material](#protect-sensitive-material).
 
 ### GIMP
