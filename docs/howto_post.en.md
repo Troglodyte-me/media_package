@@ -245,6 +245,24 @@ before shooting and allow space on the memory card. JPEG alone can be a
 practical choice when speed matters; RAW can be useful when you want more
 control later.
 
+### Choose a RAW developer or photo editor
+
+The two types of program overlap: both may offer cropping, colour adjustments
+and local changes. Features vary between programs, and some photo editors can
+open RAW files with additional software.
+
+- Start with a **RAW developer**, such as [RawTherapee](#rawtherapee) or
+  [darktable](#darktable), when you want to interpret camera data and adjust
+  the photo's appearance. Some can also make local adjustments or apply
+  settings to groups of photos.
+- Use a **photo editor**, such as [GIMP](https://www.gimp.org/), when you
+  want to work with layers, text, detailed retouching or a composition. It can
+  also make many of the same colour and crop adjustments.
+
+You can use either type where it meets your needs, or develop a RAW file
+first and continue in an editor. See [photo editing](#photo-editors) for
+layers, masks and other editing tools.
+
 ### Develop a photo
 
 Choose a RAW processor that supports your camera's files. Camera manufacturers
@@ -266,10 +284,73 @@ them in your backups.
 4. Keep the RAW file, its saved adjustments and the exported copy as needed.
    The export does not replace the original or its backup.
 
-RAW processors focus on developing the whole image, although their tools
-overlap with photo editors. For factual reports, take care that adjustments
-do not misrepresent the scene. The tutorials below are examples, not
-recommendations; they have not been independently reviewed here.
+The following tools are common starting points. Their names and availability
+vary; use the **Look for** terms in your program's help or tutorials.
+
+### Check brightness and contrast
+
+A **histogram** is a graph of the image's tonal values, from dark on the left
+to bright on the right. Some programs can warn about **clipping**, where
+highlights or shadows have lost detail. The graph and warnings reflect the
+preview; they are guides, not a guarantee of recoverable detail.
+
+Try adjusting exposure, highlights, shadows and contrast in small steps.
+Compare the result with the original preview. Brightening deep shadows can
+also make noise more visible.
+
+**Look for:** histogram, clipping warning, exposure, highlights, shadows.
+
+### Correct colour
+
+**White balance** changes how warm or cool the colours appear. Try an
+automatic setting, a lighting preset or, where available, a neutral-colour
+picker. Compare the result with the scene and adjust carefully; mixed light
+may not have one perfect setting.
+
+Saturation and colour controls can change the mood, but strong adjustments
+can make colours look unnatural. For factual reports, avoid giving a
+misleading impression of the scene.
+
+**Look for:** white balance, temperature, tint, saturation.
+
+### Crop, straighten and correct the lens
+
+Use **crop** and **straighten** to choose the frame and correct a tilted
+horizon. Check what is lost at the edges: cropping can remove important
+context.
+
+Some programs offer **lens corrections** for distortion or colour fringes.
+Check that the detected camera and lens match your equipment, or choose a
+profile if available. Compare the result; a profile may not exist for every
+combination.
+
+**Look for:** crop, straighten, lens profile, distortion correction.
+
+### Reduce noise and sharpen
+
+Noise reduction can smooth grainy-looking areas but may also remove fine
+detail. Sharpening can make edges clearer but can exaggerate noise or create
+visible outlines. View the image at full size and make small changes rather
+than maximising either control.
+
+**Look for:** noise reduction, luminance noise, colour noise, sharpening.
+
+### Adjust part of an image
+
+Some RAW developers let you limit an adjustment to an area using a brush,
+gradient or mask. For example, gently brighten a shadowed part of a practice
+photo and compare it with the original. Check the edges of the affected area.
+
+An adjustment mask limits an effect; a
+[layer mask](#layers-and-masks) in a photo editor controls a layer's
+visibility. Neither by itself removes sensitive information. Some programs
+can also copy settings between similar photos, but check each result:
+different lighting may need different adjustments.
+
+**Look for:** local adjustments, brush, gradient, mask, copy settings.
+
+The tutorials below are examples, not recommendations; they have not been
+independently reviewed here.
 
 ### RawTherapee
 
@@ -312,6 +393,73 @@ A fictional training or advertising image may invite more creative changes;
 make its purpose clear to the audience. See
 [Ethics and Legalities](./ethics_legal.en.md) for further considerations.
 
+The steps below use common tool names. Names and availability vary between
+programs; use the **Look for** terms in your editor's help or in tutorials.
+
+### Layers and masks
+
+Think of **layers** as sheets stacked over a photograph. A layer can hold
+text, another picture or paint. Layers above can cover those below; transparent
+parts let the lower layers show through. Change their order to change what
+appears in front.
+
+A **layer mask** controls which parts of *one layer* are visible. Try this
+with a practice image and a second picture:
+
+1. Open the image, add the second picture as a new layer above it, and find
+   the layers panel. Select the upper layer.
+2. Add a layer mask that initially reveals the whole layer. Select the mask
+   thumbnail, not the picture thumbnail.
+3. In many editors, painting black on the mask hides that part of the upper
+   layer and reveals the layer below. Painting white reveals it again; grey
+   gives partial visibility. Check your editor's mask settings if this differs.
+4. Toggle the layer's visibility to compare. Save the editable project if
+   you want to change the layers or mask later.
+
+If painting changes the picture instead of the mask, check which thumbnail is
+selected. A mask hides content in the project; it does not delete it or by
+itself anonymise it.
+
+**Look for:** layers panel, layer order, layer mask, brush, layer visibility.
+
+### Adjust the image
+
+Start with a copy or editable project. Use **crop** to choose the edges of
+the image and **straighten** or **rotate** to correct a tilted horizon.
+Cropping removes context as well as distractions: check what the result
+communicates.
+
+For brightness and colour, look for **exposure**, **brightness**, **contrast**
+or **white balance** controls. Change one setting at a time and compare with
+the original. These controls can improve an image, but cannot always recover
+detail lost when it was taken.
+
+**Look for:** crop, straighten, exposure, contrast, white balance.
+
+### Edit details
+
+A **selection** marks an area where an action should apply. Try a rectangle
+or freehand selection around the area, apply a small adjustment, then
+**deselect** it. If a tool seems to affect only part of the image, check
+whether an old selection is still active.
+
+For retouching, a **clone** tool copies pixels from a chosen source area;
+a **healing** tool usually blends copied detail with its surroundings. On a
+practice copy, choose a nearby source as your editor instructs, work in small
+strokes and inspect the edges. Removing an object from a factual report can
+change its meaning.
+
+**Look for:** selection, deselect, clone tool, healing brush.
+
+### Combine pictures and text
+
+To make a training poster, place a photo and text on separate layers. Move,
+resize and reorder them until the message is clear. A mask can help blend
+another picture into the composition; check that you have permission to use
+each element and credit it where needed.
+
+**Look for:** import as layer, text tool, move, scale, layer mask.
+
 ### Keep your options open
 
 1. Keep the original and work on a copy or in an editing project.
@@ -335,6 +483,8 @@ ones, can miss things. Obscuring one detail does not guarantee anonymity.
 
 Keep the original and editing project secure: hidden layers or unedited copies
 can still contain the information. See
-[precautions for sensitive material](#protect-sensitive-material).
+[precautions for sensitive material](#protect-sensitive-material) and
+[Ethics and Legalities](./ethics_legal.en.md) for ethical and legal
+considerations.
 
 ### GIMP
