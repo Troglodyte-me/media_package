@@ -354,10 +354,38 @@ independently reviewed here.
 
 ### RawTherapee
 
+RawTherapee is a free, open-source RAW developer. It offers detailed colour,
+exposure and image-quality controls, and saves development settings separately
+from the RAW file. Back up the associated `.pp3` sidecar files as well as the
+photos. Its many controls take time to learn; for a complex composition with
+text and layers, a photo editor may be more convenient.
+
+**Start:** Download it from the [official site](https://rawtherapee.com/).
+In its File Browser, open the folder containing your photos and open one in
+the Editor. Try white balance, exposure and crop, then save an exported copy.
+The [RawPedia getting-started guide](https://rawpedia.pixls.us/getting_started/)
+explains the steps and settings.
+
+*Official links added by AI; awaiting human review.*
+
 ##### Collection of tutorials on YouTube
 * [RawTherapee in JUST 12 Minutes! | Complete Tutorial](https://www.youtube.com/watch?v=QOzPg1HwmkE) by [Jason Polak Photography](https://www.youtube.com/@JasonPolakPhotography)
 
 ### Darktable
+
+darktable is a free, open-source RAW developer with a photo library. Its
+lighttable helps organise and select images; its darkroom provides
+non-destructive editing. Its many modules and workflow concepts take practice.
+Back up the library database and associated `.xmp` sidecar files along with the
+photos; a photo editor may be more convenient for text and complex compositions.
+
+**Start:** Use the [official installation page](https://www.darktable.org/install/).
+In the lighttable, import a photo and open it in the darkroom. Try an exposure
+or colour adjustment, then export a copy. The
+[official workflow guide](https://docs.darktable.org/usermanual/stable/en/overview/workflow/)
+covers import, editing and export.
+
+*Official links added by AI; awaiting human review.*
 
 ##### Collection of tutorials on YouTube
 * [10 Step Darktable Workflow (Start to Finish)](https://youtu.be/0RLv8NeJc2Q?si=_BULpqL3hlTvu5HU) by [Tony Photo Pilot](https://www.youtube.com/@TonyPhotoPilot) (incl. Free Darktable Workflow Guide)
@@ -488,3 +516,25 @@ can still contain the information. See
 considerations.
 
 ### GIMP
+
+GIMP is a free, open-source raster image editor for retouching, text and
+compositions with layers and masks. It is not primarily a photo-library or RAW
+development tool; opening a camera RAW file may require a separate developer.
+Its range of tools can take time to learn.
+
+**Start:** Download it from the [official site](https://www.gimp.org/downloads/).
+Open a JPEG or another supported image, try a crop or add a text layer, and
+save an editable GIMP project (`.xcf`). Use **Export As** with a different
+filename to create a separate JPEG or PNG copy. The
+[GIMP community tutorials](https://www.gimp.org/tutorials/)
+include beginner and layer-mask exercises; instructions may differ between
+versions.
+
+*Official links added by AI; awaiting human review.*
+
+### Other options
+
+Other examples include Krita (open source) and the commercial products Adobe
+Lightroom Classic and Adobe Photoshop. They are mentioned for orientation,
+not as recommendations; no user evaluation of these examples is recorded
+here.
