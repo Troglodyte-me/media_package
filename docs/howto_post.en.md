@@ -1,13 +1,35 @@
 # HowTo: Post-Processing Photos
-This introduction to photography post-processing serves as a quick start for beginners. 
-It focuses on enhancing on pre-made images for later publication via software.
-It's not meant to be a complete guide. 
-As there is plenty of software available and a constant evolution going on, this guide can only be a first start.
-Examples focus on free and open-source programs; manufacturers and other
-providers also offer software.
-Please refer to named sources for more information, lookup device usage in their respective manuals or start your own research.
+This guide follows digital photos from transfer and backup through editing and
+preparing them for print or online publication. It is an introduction, not a
+complete manual. The examples include open-source and proprietary tools;
+instructions for particular programs are examples, not endorsements. For
+device-specific controls or connections, consult the device manual. Feedback
+and corrections are welcome.
 
-Feedback and error correction always welcome.
+## Choose a route
+
+- **I want to follow the whole process:** start with the
+  [quick workflow](#quick-workflow).
+- **I need to copy, back up or select photos:** see
+  [transfer and backup](#transfer-and-backup) and
+  [image organisation](#image-organisation).
+- **I have RAW files to develop:** start with
+  [RAW processors](#raw-processors); use a
+  [photo editor](#photo-editors) for layers, text or detailed retouching.
+- **I have JPEGs to adjust or combine:** go directly to
+  [photo editors](#photo-editors).
+- **I am preparing something to print or share online:** see
+  [preparing a publication](#prepare-a-publication), then choose
+  [print](#print-publications) or
+  [online](#online-publications).
+- **I need to check privacy before sharing:** see
+  [check privacy before sharing](#check-privacy-before-sharing) and
+  [Ethics and Legalities](./ethics_legal.en.md).
+- **I am looking up image and colour basics:** go directly to
+  [RAW, raster and vector images](#raw-raster-and-vector-images),
+  [pixels, print size and resolution](#pixels-print-size-and-resolution),
+  [colour management](#colour-models-and-colour-management) or
+  [data compression](#data-compression).
 
 ## Quick workflow
 
