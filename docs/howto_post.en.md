@@ -28,11 +28,12 @@ Start here after taking your photos. You can skip the optional steps.
 4. **Edit, if needed.** Adjust or combine images in a
    [photo editor](#photo-editors). Keep the originals so you can return to
    them. For factual reports, take care not to misrepresent the scene.
-5. **Check and publish.** Export a copy suited to the intended website,
-   social network or print. Check the image, its caption, permissions and
-   credits before sharing; consider whether people or sensitive details are
-   identifiable. See [Ethics and Legalities](./ethics_legal.en.md). After
-   publishing, check and manage any responses.
+5. **[Check and publish](#prepare-a-publication).** Export a copy suited to
+   the intended website, social network or print. Check the image, its caption,
+   permissions and credits before sharing; consider whether people or
+   sensitive details are identifiable. See
+   [Ethics and Legalities](./ethics_legal.en.md). After publishing, check and
+   manage any responses.
 
 The [documentation overview](./index.en.md) links to the other chapters.
 
@@ -147,7 +148,8 @@ software.
 * **[Vector graphics editors](#vector-graphics):**
 create and edit shapes, icons, diagrams and other scalable illustrations.
 
-* **Publishing Tools and Channels**
+* **[Publishing tools and channels](#prepare-a-publication):**
+combine material for print or online distribution.
 
 After shooting, see the [quick workflow](#quick-workflow) for how these
 categories fit together. A file explorer can also be enough to organise images.
@@ -612,5 +614,220 @@ text format, see [MDN's SVG introduction](https://developer.mozilla.org/en-US/do
 Other examples are LibreOffice Draw (open source) and Adobe Illustrator
 (commercial). They are mentioned for orientation, not as recommendations;
 no user evaluation of these examples is recorded here.
+
+*External links added by AI; awaiting human review.*
+
+## Prepare a publication
+
+<!-- Publication section written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
+
+Publishing can mean a printed poster, a report on a website or a photo on
+social media. Decide who should see it and where before choosing the layout:
+a page made for printing may not be readable on a phone.
+
+### Make and check a publication
+
+Choose the destination first:
+
+- **[Print](#print-publications):** prepare a physical page, such as a
+  poster, leaflet, postcard or report.
+- **[Online](#online-publications):** share a digital document, photo or
+  video through a website, email or social network.
+
+The same information may need different layouts and checks for each.
+
+### Print publications
+
+Start with what the reader will receive and how they will use it:
+
+- **Poster:** for an open day, put the event, date, time and location where
+  they can be noticed quickly. Check the finished print from the distance
+  at which it will be seen.
+- **Leaflet or postcard:** keep the essential information readable when held
+  in the hand. For a folded leaflet, check the panel order and folds with a
+  paper mock-up. If mailing a postcard, leave room for the address and postage.
+- **Letter, report or book:** choose a page size suitable for reading and
+  binding. Check page order, captions, margins and any space needed at the
+  binding edge. A letter also needs an envelope that fits its folded or
+  unfolded pages.
+
+For example, to make an open-day poster, choose its finished paper size and
+orientation, add a suitable photo and the event details, and arrange the
+heading and information for the intended viewing distance. A
+[page-layout application](#choose-a-publishing-application) can help position
+the elements; a word processor or vector editor may also suit a simple design.
+
+#### Common print sizes
+
+These are finished sheet dimensions, **short side × long side** in
+millimetres; a landscape design uses the same dimensions turned around.
+The A and B series are paper sizes, not fixed rules for a particular product.
+
+| Size | Dimensions (mm) | Possible use |
+| --- | --- | --- |
+| A6 | 105 × 148 | Postcard or small handout |
+| A5 | 148 × 210 | Leaflet or booklet page |
+| A4 | 210 × 297 | Letter or report page |
+| A3 | 297 × 420 | Small poster |
+| A2 | 420 × 594 | Poster |
+| A1 | 594 × 841 | Larger poster |
+| A0 | 841 × 1189 | Large poster |
+| B5 | 176 × 250 | Book or booklet page |
+| B2 | 500 × 707 | Poster |
+| C5 envelope | 162 × 229 | A4 sheet folded once |
+| C4 envelope | 229 × 324 | Unfolded A4 sheet |
+| US Letter | 216 × 279, rounded | Letter or document page |
+
+A6 is one possible postcard size, not the only one. Before mailing, check
+the postal service's current dimensions, card stock and addressing rules.
+For Germany, see [Deutsche Post's letter and postcard requirements](https://www.deutschepost.de/de/b/brief_postkarte.html).
+For the size families, see the independent
+[paper-size reference](https://www.papersizes.de/en/). For the A and B
+standard, see [ISO 216](https://www.iso.org/standard/36631.html); its page
+could not be accessed during drafting and needs human verification. The
+paper-size and Deutsche Post pages were checked on 22 December 2026.
+
+#### Before printing
+
+1. Ask the printer or print service for its required finished size, file
+   format, colour and image-resolution settings, margins and any *bleed*
+   (extra artwork beyond the trim edge). Keep important text inside the
+   printer's safe area; extend a background into the bleed if requested.
+   Do not assume every printer uses the same requirements.
+2. Check names, dates, locations, photo permissions and credits. Inspect
+   photos and captions for sensitive details and follow your organisation's
+   approval process. See [Ethics and Legalities](./ethics_legal.en.md), an
+   incomplete introduction rather than legal advice.
+3. Check readability at the **final size and viewing distance**. A small
+   handout and a poster viewed across a room need different checks. An
+   11-point setting printed at 100% has the same physical size on either
+   sheet, but scaling a layout also scales its text. Use contrast and do
+   not rely on colour alone.
+4. Save the editable project and its source images. Export a separate
+   print-ready copy according to the printer's instructions. Inspect the
+   exported file, then make a test print or request a proof before a larger
+   print run; check the result at its intended size.
+
+*External links added by AI; awaiting human review.*
+
+### Choose a publishing application
+
+Tools overlap, so use one that suits the task and your team:
+
+- **Page layout:** [Scribus](https://www.scribus.net/) is an open-source
+  desktop publishing application for arranging text and images on pages,
+  such as a leaflet or poster. To try it, create a page, add a text frame and
+  an image frame, then insert your heading and photo. Save the project and
+  keep its source images; export a PDF to check the layout. Its frames and
+  print settings take practice; its [manual](https://wiki.scribus.net/canvas/Help:TOC)
+  provides more help, though some instructions refer to older versions.
+- **Documents and presentations:** LibreOffice Writer and Impress are
+  open-source options for reports and slides. Microsoft Word and PowerPoint
+  are proprietary alternatives. A presentation tool can also arrange a
+  simple graphic, but check the size and exported result for its destination.
+  See the [LibreOffice guides](https://books.libreoffice.org/).
+- **Text-based typesetting:** [Typst](https://typst.app/docs/tutorial/) and
+  [LaTeX](https://www.latex-project.org/about/) describe a document in text,
+  which software turns into a finished layout. This can help with consistent
+  reports or repeated templates, but requires learning the markup. LaTeX is
+  built on the TeX system. The Typst compiler is open source; its hosted web
+  app is separate, so check cloud rules before uploading sensitive material.
+  This project's [equipment checklist source](../tools/prints/checklist_equipment/checklist_equipment_EN.typ)
+  is a Typst example.
+
+Microsoft Publisher was another page-layout tool, but Microsoft
+[ended its support on 13 October 2026](https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/products-versions-privacy-controls).
+Keep existing `.pub` originals safe and check migration options before
+changing them. A PDF copy can help preserve a view of the layout, but is not
+necessarily an editable replacement.
+
+These are examples, not recommendations or claims of firsthand testing.
+*External links added by AI; awaiting human review.*
+
+### Online publications
+
+A digital report can be shared as a PDF on a website or by email; a social
+post may instead pair a photo or video with a separate caption. Text placed
+inside an image is not the same as its caption or image description. Check
+the intended destination and preview the result on a phone before sharing.
+
+- **[PDF or email](#pdf-or-email):** share a document for reading or
+  downloading.
+- **[Instagram photo post](#instagram-photo-post):** share an image with
+  separate text and invite responses.
+- **[Other online channels](#online-channels-a-first-orientation):** consider
+  video services and the Fediverse.
+
+#### PDF or email
+
+For a report or invitation, use a
+[document or page-layout application](#choose-a-publishing-application),
+then export a PDF. Keep the editable original and check the exported copy:
+are the text, links and images readable on a phone as well as a larger
+screen? Use document headings and image descriptions where appropriate, and
+export a tagged PDF if the application supports it. Check the exported
+document's reading order and accessibility; selectable text alone does not
+guarantee that a screen reader can interpret it.
+
+For email, write a useful subject and a short message explaining the
+attachment; check the recipient addresses and file size before sending.
+For a website, give the link a meaningful label and check that the intended
+audience can open it. Review names, photos and other sensitive details
+before sharing: an attachment or download may be copied or forwarded.
+
+#### Instagram photo post
+
+For example, after an open day, share an approved photo showing visitors
+looking at a fire engine:
+
+1. **Choose and prepare the photo.** Check the subject and background for
+   identifiable people, sensitive details and anything misleading. Follow
+   your organisation's rules for permissions, credits and approval; when
+   unsure, ask before publishing. See [Ethics and Legalities](./ethics_legal.en.md)
+   for an incomplete introduction, not legal advice.
+2. **Crop for the post.** A crop changes which parts of the image are kept;
+   preview it so that faces and important details are not cut off. A square
+   image of 1080 × 1080 pixels is one starting example, not a requirement for
+   every post. Instagram's [photo-resolution guidance](https://help.instagram.com/1631821640426723)
+   mentions this square resolution in its page description, but the full
+   guidance could not be checked during drafting. Check it and the current
+   app preview before publishing: formats and crops can change, and posts,
+   Stories and Reels need not use the same layout.
+3. **Write the caption.** This text accompanies the image rather than
+   forming part of it. Say what happened, where and when as appropriate,
+   and add credits or a useful next step. For example: “Thank you to
+   everyone who visited our open day and explored the fire engine with us.”
+   If the image itself contains text, keep it short and readable on a phone;
+   put essential details in the caption too.
+4. **Describe the image.** Alternative text describes meaningful visual
+   information for someone using a screen reader. For this example: “A
+   firefighter shows visitors the equipment on a fire engine.” Adjust it
+   to what the image actually shows. Use Instagram's
+   [alternative-text instructions](https://help.instagram.com/503708446705527)
+   and check your description rather than relying solely on automatic text.
+   The description is different from the caption and does not replace it.
+5. **Preview, approve and follow up.** Check the image, caption, credits and
+   description on a phone, then obtain any required approval before posting.
+   Comments are responses separate from the caption: agree who will monitor
+   them and how to handle questions or sensitive information.
+
+The Instagram help pages above were checked on 22 December 2026; their
+descriptions were accessible, but their full instructions were not.
+
+#### Online channels: a first orientation
+
+Besides [Instagram](#instagram-photo-post), proprietary examples include
+Facebook for posts and events, and YouTube or TikTok for video. They can
+reach different audiences and have their own formats; add captions or
+subtitles to video and check the result.
+
+The **Fediverse** offers another way to reach people: independent servers
+running compatible services can communicate with one another. Open-source
+examples include [Pixelfed](https://docs.pixelfed.org/) for photo sharing and
+[Mastodon](https://docs.joinmastodon.org/) for short posts with media. You can
+join a server without running your own. Server rules, moderation and
+connections vary, so reaching someone elsewhere is not guaranteed. Choose
+channels for the audience and your organisation's rules; a post on one service
+does not automatically appear on another.
 
 *External links added by AI; awaiting human review.*
