@@ -345,11 +345,11 @@ fit together.
 
 <!-- Software-choice section written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
 
-**Start with the task and the team**, not just the price or licence. Try a
-small workflow using non-sensitive material: prepare a photo or leaflet,
-exchange the editable file with a colleague and check the exported result.
-Then consider training, support, privacy and whether the team can maintain
-the workflow.
+**Start with the task and the team**, not just the price or licence. The
+checklist below is a first pass: check the permissions and compatibility you
+actually need, without trying to learn every kind of licence at once. Try a
+small workflow using non-sensitive material, then consider training, support,
+privacy and whether the team can maintain the workflow.
 
 #### Open source, proprietary and free of charge
 
@@ -377,22 +377,64 @@ particular feature. Check the actual program and version.
 
 1. **Can we do the work?** Try the features, instructions and learning
    resources needed for a typical task. Check which devices and operating
-   systems are supported.
+   systems are supported; see
+   [sharing work with teammates](#sharing-work-with-teammates)
+   for a practical test.
 2. **Can we work together and hand it over?** Test editable files between
    teammates and keep the original assets. Check whether more people or
    devices can be added, how updates are handled, and whether someone else
    can take over if a volunteer leaves. Exported PDFs or images are useful
    copies, but may not preserve an editable project.
-3. **What are the terms and ongoing needs?** Check whether the organisation
-   and its intended use are covered, who may use the software and on which
-   devices, and what happens if access or support ends. A volunteer
-   organisation should not assume that a personal-use offer covers its
-   work. Consider possible costs for support, training, storage and
+3. **What terms and ongoing needs apply to the software?** Check whether the
+   organisation and its intended use are covered, who may use the software
+   and on which devices, and what happens if access or support ends. A
+   volunteer organisation should not assume that a personal-use offer covers
+   its work. Consider possible costs for support, training, storage and
    maintenance as well as any software fees.
-4. **What happens to our material?** Check where files are stored, who can
-   access them, and whether online services are approved before uploading
-   sensitive photos. A software licence does not automatically grant rights
-   to every font, template, stock image or other asset used with it.
+4. **Can we use the fonts and other design items?** The software licence does
+   not automatically cover fonts, templates, photos or icons. Check their
+   source and terms; see
+   [choosing fonts and other design items](#choosing-fonts-and-other-design-items).
+5. **Where will our files go?** Check where files are stored, who can access
+   them, and whether online services are approved before uploading sensitive
+   photos.
+
+#### Choosing fonts and other design items
+
+Fonts, photos, templates and icons are separate assets: the application's
+licence does not automatically grant rights to them. Fonts may be proprietary
+or open-licensed, and bundled fonts may have their own terms. Check where each
+item came from and whether its terms allow the way your group plans to use it.
+Keep the source and licence information with the project.
+
+For a fire brigade or volunteer group, do not assume that a licence's
+"personal use" covers a publication made on the group's behalf. Licence terms
+may describe organisational, personal or commercial use differently. Check
+the terms for your situation; if they are unclear, choose an item with clearer
+terms or ask the organisation's responsible person. You do not need to learn
+every licensing category, but do check the permissions relevant to your use.
+
+For fonts in particular, check separately before modifying or sharing the
+font file, embedding it in a PDF, or serving it as a web font. These uses may
+have different terms from using the font to make an image or document.
+
+#### Sharing work with teammates
+
+First decide whether another person needs to edit the project or only view
+the finished result. If they need to edit it, exchange a small sample file
+and check that it opens with the right fonts and features in the application
+they will use. If a font is substituted or the layout changes, agree on a
+font and application all editors can use before finishing the design. If
+teammates only need to view it, export a PDF or image and check that result
+on a recipient's device.
+
+When choosing software for a group, check support for the devices and system
+versions members actually use—for example Windows, macOS, Linux, iOS, Android
+or a web browser. Browser-based tools may require a particular browser or
+internet access. Installed software may also specify processor architecture
+(such as x86, x86-64 or ARM), accounts or other dependencies. Requirements
+vary by product and release, so check the provider's current information and
+test the team's workflow before relying on it.
 
 Licences differ, including among open-source programs. Check the applicable
 terms before copying, modifying or distributing software; additional
