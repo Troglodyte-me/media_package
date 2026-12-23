@@ -52,6 +52,33 @@ between places and situations.
 
 <!-- Practical ethics checks written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
 
+## Choose your situation
+
+- **I am taking or sharing a photo:** start with
+  [before photographing or sharing](#before-photographing-or-sharing).
+- **I am being photographed or have a concern:** see
+  [if you are photographed or have a concern](#if-you-are-photographed-or-have-a-concern).
+- **Someone else may need help:** see
+  [help protect another person's privacy](#help-protect-another-persons-privacy).
+
+## Four ways to think about a decision
+
+These questions overlap, but they are not interchangeable:
+
+- **Morals:** What do I and my community consider right or wrong?
+- **Ethics:** How can I reason about the people affected, their dignity and
+  competing responsibilities, including viewpoints different from my own?
+- **Law:** What rights, duties and limits apply to this action, here and in
+  these circumstances? Taking, storing and publishing a photo may raise
+  different questions. This unfinished chapter cannot answer them for you.
+- **Practicality:** What can I safely do now, and what are the likely
+  consequences? Convenience alone does not settle the ethical or legal
+  questions.
+
+An action can feel acceptable but still need legal or organisational review;
+something that is allowed is not necessarily considerate. When in doubt, use
+the relevant route below and ask the appropriate person for help.
+
 ## Before photographing or sharing
 
 These are ethical and practical checks, not a substitute for the applicable
@@ -78,6 +105,23 @@ Keep sensitive originals and editing projects protected; an obscured export
 does not make the originals anonymous. See
 [protect sensitive material](./howto_post.en.md#protect-sensitive-material).
 
+The context matters. A photo taken for an authorised operational record may
+have a different purpose, audience and handling process from one used in
+advertising, training or a private chat. Working on or off duty, photographing
+the public or colleagues, and taking or publishing an image can also raise
+different questions. Do not assume approval for one purpose covers another;
+check the applicable process before reusing a photo.
+
+For example:
+
+- **A training or social event:** explain the planned use and give colleagues
+  and visitors a way to raise concerns. Do not assume that attending an event
+  or wearing a uniform settles whether a picture should be shared publicly.
+- **An incident image for an advertisement:** an image kept for an
+  operational record is not automatically suitable for a poster. Check its
+  purpose, sensitivity, permissions and the organisation's approval process
+  before using it elsewhere.
+
 ## If you are photographed or have a concern
 
 If it is safe to do so, tell the photographer or the responsible organisation
@@ -86,9 +130,31 @@ where you saw a published image and contact the organisation responsible for
 it. This is a practical starting point, not a statement of your legal rights
 or a promise that an image can be removed from every copy.
 
+This applies whether you are on or off duty, in ordinary clothes, uniform or
+protective equipment. The person wearing a uniform still has individual
+circumstances and concerns. Avoid assuming that a person's role, the number
+of people pictured or a public location settles every question about an
+image. If the situation occurs during an operation, keep your own and others'
+safety first and tell the appropriate lead when practical.
+
 If a concern is raised about material your organisation shared, pause further
 sharing and refer it to the responsible person. Follow your organisation's
 process before changing or deleting records; copies may already exist elsewhere.
+
+## Help protect another person's privacy
+
+Someone who is injured, distressed or otherwise unable to speak for
+themselves may need support. If safe and appropriate, raise the concern with
+the operation lead or the person responsible for their care. Follow their
+instructions and your organisation's process. If authorised, help with
+existing privacy measures without delaying care or blocking responders.
+
+Do not threaten anyone, touch their equipment or put yourself or others in
+danger. Avoid escalating a confrontation; seek help from the responsible lead
+or, where appropriate, the relevant authorities. Do not assume that a uniform
+gives you authority to stop photography or require deletion. If there is a
+concern about an image already shared, report it through the organisation's
+process rather than forwarding it more widely.
 
 Feedback and corrections are welcome.
 
