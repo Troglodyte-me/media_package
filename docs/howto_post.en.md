@@ -18,12 +18,19 @@ and corrections are welcome.
 - **I need to copy, back up or select photos:** see
   [transfer and backup](#transfer-and-backup) and
   [image organisation](#image-organisation).
+- **I need to plan storage space:** see
+  [estimate storage needs](#estimate-storage-needs).
+- **I need to share work with my team:** see
+  [work together](#work-together) and
+  [share files using cloud storage](#share-files-using-cloud-storage).
 - **I have RAW files to develop:** start with
   [RAW processors](#raw-processors); use a
   [photo editor](#photo-editors) for layers, text or detailed retouching.
 - **I have a JPEG to edit or export:** go to
   [photo editors](#photo-editors); for file types, see
   [choose an image export](#choose-an-image-export).
+- **I am considering an AI-assisted edit:** see
+  [using AI-assisted editing](#using-ai-assisted-editing).
 - **I am choosing software for a task or team:** compare
   [software and licences](#choosing-software-and-licences) and
   [publishing applications](#choose-a-publishing-application).
@@ -115,10 +122,101 @@ Cloud access can fail, and uploading gives a provider access to stored data
 depending on the service and its encryption. Check your organisation's
 approval, provider, storage location and applicable rules before uploading.
 
+### Estimate storage needs
+
+Before choosing a drive or service, estimate how much you will save, for how
+long, and how many working copies and backups you need. **Start with your own
+files:** check their sizes, multiply by how many you expect to keep, and allow
+extra space for edits, exports, versions and future growth. Plan the capacity
+of each backup location separately.
+
+The tables below are examples for quick calculation, not promises about actual
+files. Here **1 kB = 1,000 bytes**, **1 MB = 1,000 kB**, and
+**1 GB = 1,000 MB**. Devices may display binary units such as MiB or GiB, so
+their numbers can differ (1 MiB = 1,048,576 bytes). One byte contains eight
+bits: **MB** means megabytes, while **kbit/s** and **Mbit/s** mean thousands
+and millions of bits per second, respectively.
+
+#### Text and graphics
+
+| Example | Approximate size | What is counted |
+| --- | ---: | --- |
+| One plain ASCII character | 1 byte | Text only; other characters may need more bytes. |
+| One page of 1,800 ASCII characters | 1.8 kB | About 2 kB; no formatting or images. |
+| 1,000 such pages | 1.8 MB | Plain text only. |
+| One SVG illustration | Example: 50 kB | SVG describes shapes and text; complexity and embedded images change its size. |
+
+ASCII is a basic character set; text using other characters can take more
+space. **SVG** (Scalable Vector Graphics) describes shapes rather than a fixed
+grid of pixels. Documents and PDFs with fonts, formatting or photos can be
+much larger than plain text.
+
+#### Photos
+
+| Example | Approximate size | What is counted |
+| --- | ---: | --- |
+| One RGB pixel | 3 bytes | Uncompressed, 8 bits each for red, green and blue. |
+| 1080 × 720 pixels | 2.33 MB | 777,600 pixels × 3 bytes; uncompressed 8-bit RGB. |
+| 6000 × 4000 pixels | 72 MB | 24 million pixels × 3 bytes; uncompressed 8-bit RGB. |
+| One JPEG photo | Example: 6 MB | A compressed image; actual size varies with the picture and settings. |
+| One RAW photo | Example: 25 MB | A camera data file, for example `.orf`; actual size varies by device and settings. |
+
+The uncompressed examples count pixel data, not a JPEG or RAW file.
+Compression, bit depth, metadata and additional channels change file sizes.
+If you keep both RAW and JPEG, count both, plus editing projects and exports.
+For example, 100 pairs at the example sizes above need about **3.1 GB** for
+one set; three complete copies need about **9.3 GB** in total across their
+separate locations, before allowing for growth and versions.
+
+#### Audio
+
+| Example | Approximate size | What is counted |
+| --- | ---: | --- |
+| 1 minute of MP3 at 128 kbit/s | 0.96 MB | About 1 MB, using a constant audio bit rate. |
+| 1 hour of MP3 at 128 kbit/s | 57.6 MB | Same bit rate throughout. |
+| 1 hour of stereo WAV, 44.1 kHz / 16-bit | 635 MB | Uncompressed audio data. |
+| 1 hour of FLAC from the same audio | Example: 318 MB | If compression halves the audio data; the saving varies. |
+| 1 hour of stereo WAV, 96 kHz / 24-bit | 2.07 GB | Uncompressed higher-resolution audio data. |
+
+**MP3** is an audio format that uses lossy compression. **WAV** is an audio
+container, a file format that holds audio; the examples above contain
+uncompressed pulse-code modulation (PCM) audio. The sample rate in kHz counts
+thousands of measurements per second per channel; bit depth describes the
+bits used for each measurement. Stereo has two channels. **FLAC** (Free
+Lossless Audio Codec) is a lossless compressed audio format: its size depends
+on the recording and compression, so measure an example rather than assuming
+a fixed saving. Lossless compression preserves the decoded audio data.
+
+#### Video
+
+| Example | Approximate size | What is counted |
+| --- | ---: | --- |
+| 1 hour of 1080p HD video at 2 Mbit/s | 0.9 GB | Video stream only; about 1 GB. |
+| 1 hour of 4K UHD video at 25 Mbit/s | 11.25 GB | Video stream only. |
+| 1 hour of 8K UHD video at 80 Mbit/s | 36 GB | Video stream only. |
+| 2 hours of 8K UHD video at 250 Mbit/s | 225 GB | Video stream only. |
+
+The dimensions here are 1920 × 1080 pixels for 1080p HD (high definition),
+3840 × 2160 for 4K UHD (ultra-high definition) and 7680 × 4320 for 8K UHD;
+other definitions also exist. These labels do not determine file size. The
+bit rates above are chosen examples, **not quality recommendations or format
+limits**. Actual rates can be much higher or lower; frame rate, image content,
+codec and settings matter. For a rough estimate at a constant bit rate,
+multiply Mbit/s by seconds and divide by eight to get MB. Add audio, container
+overhead and space for editing copies. Variable bit rate files cannot be
+predicted exactly this way.
+
+**MP4** and **MOV** are containers that can hold video and audio streams;
+**H.264** and **H.265/HEVC** are examples of video codecs that compress and
+decode video. The container name or a resolution such as 8K alone does not
+tell you the bit rate or the storage needed. Check your recording settings and
+measure a sample from your actual workflow.
+
 ## General Overview
 
 Images and the programs that handle them use different kinds of data. These
-basics can help you choose the right tool.
+basics can help you choose the right tool. To go straight to the options, see
+[choose software by task](#choose-software-by-task).
 
 <!-- Image data and compression overview revised with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
 
@@ -314,6 +412,17 @@ RAW formats may also use lossless or lossy compression, or none at all.
 Compression and file type are separate from whether an image uses pixels or
 vector shapes.
 
+**If a photo is too large to send:** keep the original and export a separate
+copy in a format the recipient accepts. If necessary, reduce the copy's pixel
+dimensions for its intended use or, when exporting a JPEG, adjust its quality.
+Check the file size and inspect important details at the intended size.
+Reducing dimensions discards pixels, and stronger JPEG compression can
+introduce visible defects. If another attempt is needed, export again from the
+original or editable project rather than repeatedly re-saving the previous JPEG.
+
+See [choose an image export](#choose-an-image-export) for format choices and
+[estimate storage needs](#estimate-storage-needs) for planning space.
+
 <details>
 <summary>Example: colour values and image size</summary>
 
@@ -324,6 +433,8 @@ An uncompressed 1920 by 1200 image with three 8-bit components per pixel
 needs 1920 × 1200 × 3 = 6,912,000 bytes, about 6.6 MiB, for pixel data.
 File headers, metadata, extra channels and compression change the file size.
 </details>
+
+### Choose software by task
 
 Tools overlap, but choosing by task is a useful starting point:
 
@@ -499,6 +610,56 @@ images for a report.
 - Keep separate [backups](#keep-recoverable-copies), and check the
   [precautions for sensitive material](#protect-sensitive-material) before
   sharing files or using cloud services.
+
+#### Share files using cloud storage
+
+Cloud storage keeps files on a service accessed over a network. Cloud services
+can also provide software to edit photos or documents; software used through
+an online service is often called **software as a service (SaaS)**. Online
+print services can receive files for printing. Uploading to any of these
+services also shares data with it. An approved service can let teammates work
+from different places, but it is not the only way to share files. For incident
+photos or other sensitive material, first ask your organisation which service
+and files are permitted. If unsure, do not upload them; ask the responsible
+person for an approved alternative.
+
+Files can also be hosted locally on a **network-attached storage (NAS)** device:
+a storage device available to authorised users on a local network. Remote
+access over the internet is possible, but exposing a device adds risks and
+requires careful setup, maintenance, updates and access control. Ask an
+experienced administrator to assess and manage it; a NAS is not automatically
+a backup or private just because it is on-site.
+
+For an approved shared folder, try this with non-sensitive sample files first:
+
+1. **Agree on access.** Invite only the people who need the files and give
+   viewing or editing rights as appropriate. Check whether a shared link can
+   be forwarded, and remove access when it is no longer needed; this cannot
+   recall copies already downloaded. Follow the organisation's account-security
+   rules, including multi-factor authentication where required.
+2. **Agree on handovers.** Say who is editing a file and when it is ready for
+   someone else. Unless the tool supports editing together, avoid working on
+   the same file at the same time. Wait for uploads or synchronisation to
+   finish before the next person opens it. Check the service's instructions
+   for offline work.
+3. **Check the result.** Open a shared sample on another device. If a
+   conflicting copy appears or an edit seems missing, stop editing that file;
+   keep the copies and compare them with your teammate before deciding which
+   changes to keep. Do not overwrite or delete a copy to resolve the conflict
+   without checking it.
+
+Access may depend on the internet, an account or the provider's availability;
+plan how authorised teammates can continue if access fails. Before choosing a
+service, ask the organisation to check who can access the data, where it is
+stored or processed, and which rules and provider terms apply, including
+possible rules in other countries. Encryption and who controls the keys affect
+who may be able to read it; follow your organisation's guidance. Check the
+contract, pricing and fine print too: is a free tier sufficient for the
+expected capacity and users, and what happens if limits, fees or terms change?
+Check charges or limits for restoring, transferring or retaining files.
+Estimate space using [storage needs](#estimate-storage-needs). A synced folder
+is **not a separate backup**: keep and test
+[recoverable copies](#keep-recoverable-copies).
 
 ### Choose images to work on
 
@@ -723,6 +884,100 @@ make its purpose clear to the audience. See
 The steps below use common tool names. Names and availability vary between
 programs; use the **Look for** terms in your editor's help or in tutorials.
 
+### Using AI-assisted editing
+
+**Artificial intelligence (AI)** can help select a subject, reduce noise,
+describe a picture or create new image content. It can also introduce
+incorrect or invented details. The way you encounter it affects what you
+can control and check:
+
+- **[Image chat](#ask-an-ai-image-chat):** ask a tool in words to create or
+  change an image.
+- **[AI inside an editor](#use-ai-inside-an-editor):** use an editing feature
+  or plug-in, sometimes with a written instruction.
+- **[AI in a camera or phone](#check-camera-and-phone-processing):** the device
+  may process an image as it is captured, before you open it in an editor.
+
+These are routes, not separate technologies: a single product may combine
+them, and not every automated adjustment is AI.
+
+#### Checks for any AI-assisted content
+
+1. **Decide what the image is for.** A factual incident report must not
+   misrepresent what happened. For a fictional illustration, make its purpose
+   clear. Follow your organisation's rules for edits, approval and disclosure;
+   when unsure, ask before publishing.
+2. **Protect the inputs.** Check approval, access, retention, possible reuse
+   and where data is processed before sharing photos or instructions with a
+   service. Do not send sensitive material to an unapproved or unclear
+   service. Installed tools can also have online features; check the specific
+   feature. Check permissions for your inputs and the terms for using the
+   output. See [sharing and cloud services](#share-files-using-cloud-storage).
+3. **Keep and check your work.** Start with a non-sensitive practice image
+   and keep the original file. Compare the output, including small details,
+   with what you know. A plausible image or description is not proof of what
+   happened. Automated obscuring can miss identifying details: inspect the
+   exported copy as well. See [privacy checks](#check-privacy-before-sharing).
+4. **Review before publication.** Obtain required approval and explain
+   AI-generated or altered content where appropriate so the audience is not
+   misled. Check the rules for the intended use and audience; the incomplete
+   [Ethics and Legalities](./ethics_legal.en.md) chapter is not legal advice.
+
+#### Ask an AI image chat
+
+Some image-capable chat tools accept written instructions, called **prompts**,
+and can generate a picture or transform an uploaded one. Some accept multiple
+reference images; capabilities differ. For example, OpenAI describes using
+uploaded images and conversation to guide
+[image generation in ChatGPT](https://openai.com/index/introducing-4o-image-generation/).
+
+Try a fictional poster idea with a non-sensitive practice image and a short
+prompt. Check names, text, people and background details in the result: the
+tool may invent or change them even if you did not ask it to. A generated
+picture is not a record of the event in a reference photo. Before uploading,
+check the service's terms and your organisation's rules; prompts and reference
+images may also contain sensitive information.
+
+#### Use AI inside an editor
+
+An editor may provide AI through a built-in feature or a plug-in. You might
+select part of a photo and ask for a change, or use a tool that works without
+a text prompt. Adobe describes
+[Generative Fill in Photoshop](https://www.adobe.com/products/photoshop/generative-fill.html)
+as a way to generate changes to an image. As a video example,
+[CorridorKey](https://corridorkey.com/) helps separate a foreground subject
+from a green or blue background for compositing; its provider describes it
+as running locally.
+
+For a practice edit, select an area and compare the result with the original.
+Inspect edges, people and important details; a mask or generated replacement
+may include, omit or invent content. Check whether the specific feature sends
+data online, what it costs and whether its licence covers your group's use.
+An installed application or plug-in is not by itself proof that every feature
+works offline.
+
+#### Check camera and phone processing
+
+A camera or phone may process an image automatically when saving it; some
+features use AI, while others use different processing. This can happen
+without a prompt or a later editing step. A saved JPEG is therefore the
+camera's output, not necessarily an unprocessed record of the scene.
+
+Before an important factual shoot, check the device's camera modes and
+processing settings in its manual. Test a non-sensitive scene with the
+available settings and compare the results; keep the original files and note
+the settings where practical. If RAW is available, retain it where useful, but
+do not assume that choosing RAW disables all processing or guarantees an
+exact record.
+
+For further discussion, c't 3003's
+[German-language video about Galaxy S23 Ultra moon photos](https://www.youtube.com/watch?v=0N3FO3X4HwE)
+illustrates questions about smartphone image processing. Its title and
+description were checked, but the full video has not yet been reviewed here.
+
+*External links added by AI; awaiting human review. Product pages were checked
+on 23 December 2026; features, terms and availability may change.*
+
 ### Layers and masks
 
 Think of **layers** as sheets stacked over a photograph. A layer can hold
@@ -905,6 +1160,15 @@ versions.
 
 *Official links added by AI; awaiting human review.*
 
+**Optional project plug-ins:** These are not needed for the beginner steps
+above. The repository includes an
+[Enhance Image script for GIMP 2](../tools/GIMP2/plug-ins/enhance_image.py);
+(status: stable but out of maintanance). A separate [GIMP 3 plug-in package](../tools/GIMP3/plug-ins/kk_media_package/)
+also exists; its current development status and compatibility have not been
+verified here, and it may need more work. The two versions are not
+interchangeable. Keep your original image safe and check any result before
+using it.
+
 ### Other options
 
 Other examples include Krita (open source) and the commercial products Adobe
@@ -1007,6 +1271,27 @@ Choose the destination first:
   video through a website, email or social network.
 
 The same information may need different layouts and checks for each.
+Printed leaflets, posters and books can reach readers without an internet
+connection; digital reports and posts can be shared remotely and may invite
+responses. Neither format guarantees that it reaches everyone. Once something
+is distributed, printed copies and forwarded or downloaded files can be
+difficult to correct or recall.
+
+For either route, use this first check:
+
+1. **Plan the message.** Decide what the reader needs to know or do, and
+   choose the layout and [application](#choose-a-publishing-application).
+2. **Check content and rights.** Review facts, names, dates, captions and
+   sensitive details. Check permissions and any required credits for photos,
+   fonts and other material for each intended use; a credit alone is not
+   necessarily permission. Follow your organisation's approval process.
+3. **Make and check the output.** Keep the editable original, then export a
+   copy for the destination. Check readability, accessibility and the actual
+   exported result; use the [print](#before-printing) or
+   [online](#online-publications) checks for details.
+4. **Follow up.** Agree who handles corrections and responses. If information
+   changes, update the places you control and consider how to reach people
+   who received an earlier copy.
 
 ### Print publications
 

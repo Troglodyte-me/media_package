@@ -36,25 +36,63 @@ Change:
 # Ethics and Legalities in Photography :classical_building:
 
 > [!NOTE]
-> **Work in progress.** This incomplete English chapter currently focuses on the German legal and cultural context. It is not legal advice; other countries and situations require separate review. A short German version is also in development.
+> **Work in progress.** This incomplete English chapter began with a German context, but jurisdiction-specific legal guidance still needs to be developed and reviewed. It is not legal advice. A short German version is also in development.
 > [German draft](./09_ethics+law/ethics_law.de.md).
 
-This introduction to photography ethics and legal framework serves as a quick start for beginners. 
-It is by no means designed to replace legal advisory!
+This incomplete introduction offers practical questions for people making,
+appearing in or concerned about photographs. The project began with a German
+context; laws, organisational rules and cultural expectations can differ
+between places and situations.
 
 > [!CAUTION]
-> **No legal council was part in the conception of below text.**
-> If you are in a different part of the world, please take extra caution and double-check. 
-> Furthermore, perspectives on right-and-wrong change over time.
-> Use with caution, and make up your own mind in a situation-to-situation basis.
-> In doubt, take legal council.
-> No guarantees granted.
+> **This is not legal advice.** No legal review is recorded for this chapter.
+> It does not establish whether photographing, keeping or publishing an image
+> is permitted or required. Check your organisation's rules and seek qualified
+> advice for your situation when needed.
 
-This is not meant to be a complete guide. 
-The focus here lies with understanding basic concepts within the German legal system and cultural perceptions of photography. 
-Please refer to named sources for more information or start your own research.
-In doubt, consult an expert/layer! 
+<!-- Practical ethics checks written with AI assistance: AI assistant using Copilot SDK in VS Code; model/version not supplied. -->
 
-Feedback and error correction always welcome.
+## Before photographing or sharing
+
+These are ethical and practical checks, not a substitute for the applicable
+rules:
+
+1. **Put people and the operation first.** Do not obstruct responders or put
+   yourself or others at risk for a photograph. Consider the dignity and
+   situation of anyone affected; a photo is not always necessary.
+2. **Pause and consider identification.** Faces and number plates are not
+   the only clues: locations, uniforms, backgrounds and captions may identify
+   someone too. Consider who could be affected if the image is copied or
+   shared. See
+   [privacy before sharing](./howto_post.en.md#check-privacy-before-sharing).
+3. **Check permission and purpose.** Follow your organisation's process for
+   photographs, approval and publication. Consider whether asking someone at
+   an emergency scene could put pressure on them. Do not assume that a photo
+   credit alone grants permission to use an image.
+4. **Review what the image communicates.** Check that the crop, editing and
+   caption do not give a misleading impression. Ask who might be harmed and
+   whether you could explain the decision to those affected. If unsure, pause
+   and ask the responsible person before sharing.
+
+Keep sensitive originals and editing projects protected; an obscured export
+does not make the originals anonymous. See
+[protect sensitive material](./howto_post.en.md#protect-sensitive-material).
+
+## If you are photographed or have a concern
+
+If it is safe to do so, tell the photographer or the responsible organisation
+what concerns you and ask how the image will be used. You may want to note
+where you saw a published image and contact the organisation responsible for
+it. This is a practical starting point, not a statement of your legal rights
+or a promise that an image can be removed from every copy.
+
+If a concern is raised about material your organisation shared, pause further
+sharing and refer it to the responsible person. Follow your organisation's
+process before changing or deleting records; copies may already exist elsewhere.
+
+Feedback and corrections are welcome.
 
 ## Sources
+
+Legal sources and jurisdiction-specific guidance still need to be collected
+and reviewed.
