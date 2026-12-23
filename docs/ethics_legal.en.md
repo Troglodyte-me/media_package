@@ -1,38 +1,3 @@
-<!-- 
-Preamble
-  This section is dedicated not towards how to make photos, or how to make them better, or any other technicality; but solely towards "Should I do that?" or "Am I allowed to do that?" or "Am I actually obliged to do that?"
-  Basically this comes in two by two dimensions: 
-   - Legal considerations (hard law) and Ethical/Moral considerations (soft ideals)
-   - Considerations as the creator (active) VERSUS considerations as the Subject (passive/defensive)
-  
-  As there is no lawyer available to this project, this project can not give any legal advice. 
-  Seeking professional help is in the entirety of this project always a good idea, but here most specifically! 
-  Law and Ethics/Moral are also bound to legal systems / nations as well as culture; and would therefore differ in other parts of the world in general but also from place, point in time and situational context to the other. 
-
-  Basically this text is currently focusing on Firefighters doing some public relations, reporting and social media for themselves and a rather small crowd (but potentially world wide). Especially via images.
-  However, this would also apply for any other situation and will most likely also stretch into print, audio, video and interactive media (games); within as well as beyond actual rescue operations, general duties (like training) or in civil times (like a tour or party); whether its the active part of the troupe, or the passive (e.g. youth and senior organizations)
-
-  The AI is asked to put itself in the proverbial shoes of an ordinary person, when a photo is taken. Without studying law, does this text provide it with information whether any legal or ethical obligation was harmed, how it should behave to mitigate risks, and what to do as a bystander? 
-
-Change: 
- - this text needs extensive work! 
-   -- every criteria mentioned in the preamble has to be followed (in part) and established here for the reader so they are transparently informed. The DISCLAIMER.md should not be changed but - where there is conflict - be aligned with or commented on. 
-   -- 
- - similar to other works, there should be sources for every claim here. Especially because we are talking legals here.
-   -- the specific language versions should focus on locally applicable rules but also give an outlook on universal rights as well as notable exceptions to keep in mind
- - this section should also provide links to pre-prints and forms necessary to apply for certain things (like approval to be photographed) 
-   -- also giving guidance, who to fill the forms and how to use them in the greater context
- - I got one good advice from another context: in corporate compliance training a set of personal questions, are suggested for reviewing ones own decisions before setting them in stone. This would also apply for creating media as well as being confronted with media or observing media being made of others. A shorthand to be advanced on: 
-   -> The Rules/Authority lens: Does this violate our core principles, laws, or what my leadership/team would stand behind?
-   -> The Public/Transparency lens: If this were made completely public tomorrow, could I defend it?
-   -> The Personal/Relational lens: Would someone I respect (a mentor, friend, or family member) be proud of this?
-   -> The Impact lens: Who could be harmed by this, and is that harm justifiable?
-   -- I have the whole idea in my Obsidian notes.
-
-
--->
-
-
 # Ethics and Legalities in Photography :classical_building:
 
 > [!NOTE]
@@ -56,6 +21,8 @@ between places and situations.
 
 - **I am taking or sharing a photo:** start with
   [before photographing or sharing](#before-photographing-or-sharing).
+- **I want to ask someone about a photo:** see
+  [asking someone about a photo](#asking-someone-about-a-photo).
 - **I need to handle a photo at different stages:** see
   [taking, keeping and sharing](#taking-keeping-and-sharing).
 - **Someone objects to a photo I made:** see
@@ -64,6 +31,36 @@ between places and situations.
   [if you are photographed or have a concern](#if-you-are-photographed-or-have-a-concern).
 - **Someone else may need help:** see
   [help protect another person's privacy](#help-protect-another-persons-privacy).
+- **I need to consider different roles:** see
+  [people and their roles](#people-and-their-roles).
+
+## People and their roles
+
+This project primarily helps people making and handling media for rescue and
+safety organisations. When a photograph is taken or shared, consider the
+people involved and what they are doing:
+
+- **Members of the public:** A bystander, patient, relative or other person
+  may be photographed or may be making a photograph. Consider their safety,
+  privacy and circumstances; see
+  [if you are photographed or have a concern](#if-you-are-photographed-or-have-a-concern).
+- **Rescue and safety personnel:** Firefighters, police officers and
+  emergency medical personnel may be responding, recording an operation or
+  making material for public relations. Put the response first and check the
+  organisation's process for the particular purpose. They may also be
+  photographed themselves.
+- **Press and other journalists:** People reporting a story may be present
+  alongside responders and the public. Journalism is not this project's
+  primary audience; the rules relevant to reporting may differ from those
+  for organisational publicity or private photography. Do not assume what
+  those rules permit in a particular situation or try to resolve a dispute
+  by force; see
+  [help protect another person's privacy](#help-protect-another-persons-privacy).
+
+These are perspectives, not fixed legal categories. People can have more than
+one role, and a responder may also be off duty. Consider the activity,
+purpose, location and circumstances rather than relying on a label or uniform
+alone. This chapter does not determine anyone's rights or authority.
 
 ## Four ways to think about a decision
 
@@ -125,6 +122,33 @@ For example:
   operational record is not automatically suitable for a poster. Check its
   purpose, sensitivity, permissions and the organisation's approval process
   before using it elsewhere.
+
+## Asking someone about a photo
+
+For a planned, non-urgent photo, a conversation can help people understand
+what you intend and raise concerns before you take or share it:
+
+1. **Explain the plan.** Say who you are, why you want the photo, who will
+   see it and where it may appear. If the photo already exists, explain
+   which image you mean and what you want to do with it.
+2. **Make room for a genuine choice.** Ask without pressure and listen if
+   the person is unsure or says no. A colleague, child or person in distress
+   may find it difficult to disagree; consider whether it is appropriate to
+   ask at all. Do not delay care or an emergency response.
+3. **Discuss what happens next.** Explain whom to contact about a later
+   concern. If the person is uncomfortable, consider a different image or
+   framing, or leave the photo out. Do not promise that every copy of a
+   published image can be recalled.
+4. **Follow the relevant process.** Ask the responsible person what
+   permissions, records or forms are needed for the planned use. Check again
+   before using the image for a different purpose or audience.
+
+This is a respectful starting point, not a consent form or a determination
+that consent is the applicable legal basis. A conversation or someone's
+agreement does not by itself settle every legal or organisational question.
+If the image is needed for an operational record, follow the applicable
+process rather than assuming this route resolves the issue. See also
+[respond to a concern about your photo](#respond-to-a-concern-about-your-photo).
 
 ## Taking, keeping and sharing
 
@@ -211,5 +235,7 @@ Feedback and corrections are welcome.
 
 ## Sources
 
-Legal sources and jurisdiction-specific guidance still need to be collected
-and reviewed.
+Sources for the practical, ethical and legal guidance in this chapter still
+need to be collected and reviewed. The shared
+[source catalogue](./sources.md) is also incomplete. Jurisdiction-specific
+legal guidance requires particular care and qualified review.

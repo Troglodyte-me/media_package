@@ -7,7 +7,7 @@ Preamble:
 
 Change: 
  - Collect all sources from all files in this project.
-   -- ignore Wikipedia articles
+   -- ignore singular Wikipedia articles, and just quote the entire portal
    -- ignore sources directly used (like pictures from other sources), but ensure their original source is properly credited in place (readable for the user, not just as comment)
  - 
 
