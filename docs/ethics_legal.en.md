@@ -56,6 +56,10 @@ between places and situations.
 
 - **I am taking or sharing a photo:** start with
   [before photographing or sharing](#before-photographing-or-sharing).
+- **I need to handle a photo at different stages:** see
+  [taking, keeping and sharing](#taking-keeping-and-sharing).
+- **Someone objects to a photo I made:** see
+  [respond to a concern about your photo](#respond-to-a-concern-about-your-photo).
 - **I am being photographed or have a concern:** see
   [if you are photographed or have a concern](#if-you-are-photographed-or-have-a-concern).
 - **Someone else may need help:** see
@@ -122,6 +126,51 @@ For example:
   purpose, sensitivity, permissions and the organisation's approval process
   before using it elsewhere.
 
+## Taking, keeping and sharing
+
+Each stage can have a different purpose, audience and set of rules. A
+decision at one stage does not automatically settle the next:
+
+1. **Taking:** Decide why the photo is needed, who may be affected and whether
+   the situation is appropriate. For a non-urgent photo, pause and ask the
+   responsible person if the applicable rules or purpose are unclear. Do not
+   delay an emergency response to resolve a photography question.
+2. **Keeping and handling:** Use the organisation's approved devices and
+   storage where its process requires them. Limit access and avoid transferring
+   sensitive photos to an unapproved personal account or chat. Check how long
+   the material should be kept and what to do with it afterwards; do not
+   assume immediate deletion is appropriate. See
+   [protect sensitive material](./howto_post.en.md#protect-sensitive-material).
+3. **Sharing or publishing:** Check the intended recipient, purpose, content,
+   permissions and approval again. A photo suitable for a restricted record
+   is not automatically suitable for a public post, even if a colleague
+   requests it. Follow the [checks before sharing](#before-photographing-or-sharing).
+
+If a sensitive photo is sent to the wrong person or a concern is raised after
+sharing, stop further distribution and notify the responsible person through
+the organisation's process. Give them the relevant details without forwarding
+the image more widely. Follow their instructions about records and next steps;
+do not assume you can recall every copy.
+
+## Respond to a concern about your photo
+
+If someone is uncomfortable about being photographed or about an image being
+shared, listen without pressuring them to explain or agree. When safe and no
+urgent duty requires otherwise, pause further non-essential photos of that
+person and do not share the disputed image while you seek guidance. Do not
+delay care or an emergency response to discuss the photograph.
+
+Explain the intended purpose if you can. For a poster or social post, another
+image or a different framing may be suitable; still check it for identifying
+details. If the photo is part of an operational record, follow your
+organisation's process and ask the responsible lead. Do not promise
+immediate deletion or refuse a request without checking what should happen to
+the record.
+
+Tell the person how to follow up with the responsible organisation if
+appropriate. Treat this as a practical, respectful response—not a decision
+about either person's legal rights.
+
 ## If you are photographed or have a concern
 
 If it is safe to do so, tell the photographer or the responsible organisation
@@ -152,9 +201,11 @@ existing privacy measures without delaying care or blocking responders.
 Do not threaten anyone, touch their equipment or put yourself or others in
 danger. Avoid escalating a confrontation; seek help from the responsible lead
 or, where appropriate, the relevant authorities. Do not assume that a uniform
-gives you authority to stop photography or require deletion. If there is a
-concern about an image already shared, report it through the organisation's
-process rather than forwarding it more widely.
+gives you authority to stop photography or require deletion. Journalists and
+other people may also be documenting matters of public interest; do not assume
+their purpose or resolve a dispute by force. If there is a concern about an
+image already shared, report it through the organisation's process rather
+than forwarding it more widely.
 
 Feedback and corrections are welcome.
 
