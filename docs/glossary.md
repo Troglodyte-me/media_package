@@ -35,6 +35,35 @@ Diese Dokumentation bezweckt die bessere Orientierung innerhalb des Projektes.
 > This shared English/German glossary is being built in one file. Entries, definitions and links may be incomplete.
 > Dieses gemeinsame englisch-deutsche Glossar wird in einer Datei aufgebaut. Einträge, Erklärungen und Verweise können noch unvollständig sein.
 
+## Ethics and law
+
+**EN:** These are brief starting points, not legal advice. See the
+[English working draft](./ethics_legal.en.md#four-ways-to-think-about-a-decision).
+
+**DE:** Diese kurzen Erklärungen sind keine Rechtsberatung. Siehe den
+[deutschen Entwurf](./09_ethics+law/ethics_law.de.md).
+
+#### Ethics / Ethik
+
+- **EN:** Ethics examines questions about what is right and how people should
+  act. [Wikipedia: Ethics](https://en.wikipedia.org/wiki/Ethics)
+- **DE:** Ethik befasst sich mit der Frage, was richtiges Handeln ausmacht.
+  [Wikipedia: Ethik](https://de.wikipedia.org/wiki/Ethik)
+
+#### Law / Recht
+
+- **EN:** Law concerns rules within a legal system. Which rules apply depends
+  on the situation and place. [Wikipedia: Law](https://en.wikipedia.org/wiki/Law)
+- **DE:** Recht umfasst Regeln einer Rechtsordnung. Welche Regeln gelten,
+  hängt von Ort und Situation ab. [Wikipedia: Recht](https://de.wikipedia.org/wiki/Recht)
+
+#### Morality / Moral
+
+- **EN:** Morality concerns ideas and standards about right and wrong.
+  [Wikipedia: Morality](https://en.wikipedia.org/wiki/Morality)
+- **DE:** Moral betrifft Vorstellungen und Maßstäbe von richtig und falsch.
+  [Wikipedia: Moral](https://de.wikipedia.org/wiki/Moral)
+
 # Abbrivations / Abkürzungen
 #### AA
 Alkaline battery (AA)

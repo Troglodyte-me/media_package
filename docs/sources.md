@@ -50,13 +50,15 @@ Diskussion und Feedback sind ausdrücklich wilkommen.
 <!-- 
 Change:
  - this applies not just for literature and online sources, but also the Software section
- - there are currently no sources listed here
+ - the sources listed here are incomplete
    -- draw them in from all files
    -- the list needs to be updated regularly
    -- bring them into a common and proper scientific format, ideally harvard style
  - all sources should provide an icon or similarly universal sign (e.g. two letter abbrivations like EN = English, DE = German), so that readers can research literature in a language of their preference
 -->
-* 
+- Wikipedia contributors (n.d.) *Wikipedia: The Free Encyclopedia*.
+  Available at: https://www.wikipedia.org/ (Accessed: 23 December 2026).
+  🇬🇧 🇩🇪 and other languages.
 
 # Software
 ## RAW Image processing

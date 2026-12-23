@@ -80,6 +80,9 @@ An action can feel acceptable but still need legal or organisational review;
 something that is allowed is not necessarily considerate. When in doubt, use
 the relevant route below and ask the appropriate person for help.
 
+For background on these terms, see
+[ethics, morality and law in the glossary](./glossary.md#ethics-and-law).
+
 ## Before photographing or sharing
 
 These are ethical and practical checks, not a substitute for the applicable
